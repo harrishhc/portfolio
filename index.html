@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harris Product Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a quiet single-column reading site; the one bold moment is a stained-slide QC illustration in the hero.
+   Palette from H&E staining: hematoxylin (indigo ink) and eosin (pink accent). */
+:root {
+  --bg: #F7F5FA;
+  --surface: #FFFFFF;
+  --ink: #241C3A;
+  --muted: #655E7C;
+  --line: #E3DDEE;
+  --accent: #B83B73;
+  --accent-soft: #F6E3EC;
+  --hema: #4B3C8F;
+  --hema-soft: #ECE9F7;
+  --body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: var(--body);
+  --mono: var(--body);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16121F; --surface: #1E1930; --ink: #EDE8F7; --muted: #A59DBD;
+    --line: #2E2745; --accent: #E27AA5; --accent-soft: #33202D; --hema: #9D8FE0; --hema-soft: #25203D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16121F; --surface: #1E1930; --ink: #EDE8F7; --muted: #A59DBD;
+  --line: #2E2745; --accent: #E27AA5; --accent-soft: #33202D; --hema: #9D8FE0; --hema-soft: #25203D;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+html[data-lang="en"] .zh { display: none; }
+html[data-lang="zh"] .en { display: none; }
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+/* header */
+header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 5; }
+header.site .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-size: 26px; text-decoration: none; letter-spacing: .01em; margin-right: auto; }
+nav.main { display: flex; gap: 4px; }
+nav.main a { text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 15px; color: var(--muted); }
+nav.main a:hover { color: var(--ink); background: var(--accent-soft); }
+nav.main a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lang button { font: 500 13px var(--mono); padding: 5px 10px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* views */
+.view { display: none; padding: 48px 0 72px; }
+.view.active { display: block; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; line-height: 1.12; }
+html[data-lang="zh"] h1, html[data-lang="zh"] h2, html[data-lang="zh"] h3 { font-weight: 700; line-height: 1.3; }
+h1 { font-size: clamp(38px, 7vw, 64px); letter-spacing: -.01em; }
+h2 { font-size: clamp(26px, 4vw, 34px); }
+h3 { font-size: 24px; }
+h4 { font-family: var(--body); font-size: 15px; font-weight: 600; line-height: 1.4; }
+p { margin: 0 0 1em; max-width: 65ch; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.eyebrow a { text-decoration: none; border-bottom: 1px solid currentColor; }
+.lead { font-size: 19px; color: var(--muted); max-width: 60ch; margin-top: 22px; }
+
+/* hero */
+.slide-art { margin: 40px 0 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px; }
+.slide-art svg { display: block; width: 100%; height: auto; }
+.slide-art figcaption { font: 400 12px var(--mono); color: var(--muted); padding: 10px 6px 2px; }
+
+/* card lists */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 64px 0 20px; border-top: 1px solid var(--line); padding-top: 28px; flex-wrap: wrap; }
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .products { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .cases { grid-template-columns: minmax(0, 1fr); } }
+a.case, a.product {
+  display: flex; flex-direction: column; gap: 10px; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--hema);
+  border-radius: 4px 4px 10px 10px; padding: 22px 22px 20px; min-width: 0;
+  transition: transform .15s ease, border-color .15s ease;
+}
+a.product { border-top-color: var(--accent); }
+a.case:hover, a.product:hover { transform: translateY(-2px); border-top-color: var(--accent); }
+a.product:hover { border-top-color: var(--hema); }
+a.case p, a.product p { color: var(--muted); font-size: 15px; margin: 0; }
+.tag { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--hema); }
+.more { margin-top: auto; padding-top: 6px; font: 500 13px var(--mono); color: var(--accent); }
+
+/* principles strip */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 640px) { .principles { grid-template-columns: minmax(0, 1fr); } }
+.principles div { border-left: 2px solid var(--accent); padding-left: 14px; font-size: 15px; color: var(--muted); }
+.principles b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+
+/* detail pages */
+.back { display: inline-block; font: 500 13px var(--mono); color: var(--muted); text-decoration: none; margin-bottom: 28px; }
+.back:hover { color: var(--accent); }
+.case-body { margin-top: 40px; }
+.block { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 32px; padding: 26px 0; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .block { grid-template-columns: minmax(0, 1fr); } }
+.block > .label { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+.block ul { margin: 0 0 1em; padding-left: 1.1em; max-width: 65ch; }
+.block li { margin-bottom: .6em; }
+.block li::marker { color: var(--accent); }
+.block > div > :last-child { margin-bottom: 0; }
+.principle { background: var(--accent-soft); border-radius: 10px; padding: 22px 24px; margin-top: 16px; }
+.principle .label { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.principle p { font-family: var(--display); font-size: 24px; line-height: 1.3; margin: 0; max-width: 46ch; }
+html[data-lang="zh"] .principle p { font-family: var(--body); font-weight: 500; font-size: 19px; line-height: 1.6; max-width: 34em; }
+/* ch is the width of "0", about half a CJK glyph, so ch-based limits wrap Chinese far too early */
+html[data-lang="zh"] p { max-width: 44em; text-wrap: pretty; }
+html[data-lang="zh"] .lead { max-width: 44em; }
+html[data-lang="zh"] .block ul { max-width: 44em; }
+html[data-lang="zh"] .facts dd { max-width: 44em; }
+html[data-lang="zh"] .source { font-family: var(--body); font-size: 13px; max-width: 44em; }
+html[data-lang="zh"] footer.site p { max-width: none; }
+p, .lead, li { text-wrap: pretty; }
+
+/* workflow steps */
+.flow { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; counter-reset: step; }
+.flow li { counter-increment: step; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 14px 16px; font-size: 14px; color: var(--muted); line-height: 1.5; position: relative; }
+.flow li::before { content: counter(step, decimal-leading-zero); display: block; font: 500 11px var(--mono); color: var(--accent); margin-bottom: 6px; letter-spacing: .06em; }
+.flow li b { display: block; color: var(--ink); font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+.flow-cap { font: 400 12px var(--mono); color: var(--muted); margin-top: 10px; }
+
+/* two-panel comparison */
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 4px 0 16px; }
+@media (max-width: 640px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+.compare > div { border-radius: 10px; padding: 18px 18px 6px; border: 1px solid var(--line); background: var(--surface); }
+.compare > div.risk { border-color: var(--accent); background: var(--accent-soft); }
+.compare .kicker { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--hema); margin-bottom: 4px; }
+.compare .risk .kicker { color: var(--accent); }
+.compare h4 { margin-bottom: 10px; }
+.compare dl { margin: 0; font-size: 14px; }
+.compare dt { font-weight: 600; color: var(--ink); }
+.compare dd { margin: 0 0 12px; color: var(--muted); }
+
+/* tiers / phases */
+.tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 16px; }
+@media (max-width: 640px) { .tiers { grid-template-columns: minmax(0, 1fr); } }
+.tiers > div { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 16px; font-size: 14px; color: var(--muted); }
+.tiers .kicker { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--hema); margin-bottom: 6px; }
+.tiers b { display: block; color: var(--ink); font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.tiers .gate { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.tiers .gate::before { content: "GATE →"; display: block; font: 500 10px var(--mono); letter-spacing: .1em; color: var(--accent); margin-bottom: 2px; }
+.tiers > div:nth-child(1) { border-top: 3px solid var(--hema); }
+.tiers > div:nth-child(2) { border-top: 3px solid color-mix(in srgb, var(--hema) 55%, var(--accent)); }
+.tiers > div:nth-child(3) { border-top: 3px solid var(--accent); }
+
+/* role + evidence strip */
+.meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--line); border-left: 3px solid var(--hema); border-radius: 8px; background: var(--surface); }
+@media (max-width: 640px) { .meta { grid-template-columns: minmax(0, 1fr); } }
+.meta.single { grid-template-columns: minmax(0, 1fr); }
+.meta.single dd { font-size: 15px; max-width: 70ch; }
+html[data-lang="zh"] .meta.single dd { max-width: none; }
+.meta dt { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.meta dd { margin: 0; font-size: 14px; line-height: 1.55; }
+.glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+@media (max-width: 860px) { .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .glance { grid-template-columns: minmax(0, 1fr); } }
+.glance div { border-top: 2px solid var(--accent); padding-top: 10px; font-size: 14px; color: var(--muted); }
+.glance b { display: block; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--ink); }
+html[data-lang="zh"] .glance b { font-family: var(--body); font-weight: 600; font-size: 24px; }
+.group-label { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 10px; }
+.products.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .products.three { grid-template-columns: minmax(0, 1fr); } }
+
+/* milestone strip */
+.milestones { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+.milestones li { position: relative; display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 500; line-height: 1.4; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+.milestones li::before { content: "✓"; color: var(--hema); font-weight: 700; font-size: 13px; }
+.milestones li:not(:last-child)::after { content: "→"; position: absolute; right: -20px; color: var(--muted); font-weight: 400; }
+.milestones li.key { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
+.milestones li.key::before { color: var(--accent); }
+
+/* experience timeline */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 32px; padding: 20px 0; border-top: 1px solid var(--line); }
+.timeline li:first-child { border-top: 0; padding-top: 0; }
+@media (max-width: 640px) { .timeline li { grid-template-columns: minmax(0, 1fr); } }
+.timeline .when { font-size: 13px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+.timeline h3 { font-size: 17px; margin-bottom: 6px; }
+.timeline p { color: var(--muted); font-size: 15px; margin: 0; }
+
+/* resume download */
+.resume-dl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.btn { font: 600 15px var(--body); padding: 10px 18px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn::before { content: "↓"; font-weight: 700; }
+.dl-msg { font-size: 13px; color: var(--muted); }
+
+/* data tables */
+.table-wrap { overflow-x: auto; margin: 4px 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table.data { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.data th { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+table.data td.num { text-align: right; }
+table.data th.num { text-align: right; }
+table.data tr:last-child td { border-bottom: 0; }
+table.data.wrap td { white-space: normal; vertical-align: top; min-width: 220px; line-height: 1.55; }
+.big-stat { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.big-stat b { font-family: var(--display); font-size: 48px; font-weight: 400; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.big-stat span { color: var(--muted); font-size: 15px; }
+.source { font: 400 12px var(--mono); color: var(--muted); line-height: 1.6; max-width: 70ch; }
+
+.related { margin-top: 48px; }
+.related h2 { font-size: 26px; margin-bottom: 16px; }
+
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 24px; flex-wrap: wrap; }
+.pager a { text-decoration: none; max-width: 45%; min-width: 0; }
+.pager small { display: block; font: 500 12px var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.pager span.t { font-family: var(--display); font-size: 21px; }
+html[data-lang="zh"] .pager span.t { font-family: var(--body); font-weight: 600; font-size: 17px; }
+.pager a:hover span.t { color: var(--accent); }
+.pager a.next { text-align: right; margin-left: auto; }
+
+/* about */
+.facts { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 32px; margin: 0; }
+@media (max-width: 640px) { .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; } .facts dd { margin-bottom: 14px; } }
+.facts dt { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 5px; }
+.facts dd { margin: 0; max-width: 62ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips > span { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 12px; font-size: 14px; }
+
+footer.site { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+footer.site p { margin: 0; max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) { a.case, a.product { transition: none; } html { scroll-behavior: auto; } }
+/* single type family: weights and sizes carry the hierarchy */
+h1, h2, h3, h4, html[data-lang="zh"] h1, html[data-lang="zh"] h2, html[data-lang="zh"] h3 { font-weight: 700; line-height: 1.3; letter-spacing: 0; }
+h1 { font-size: clamp(32px, 5.5vw, 48px); }
+h2 { font-size: clamp(22px, 3.2vw, 28px); }
+h3 { font-size: 19px; }
+.brand { font-weight: 700; font-size: 21px; }
+.principle p, html[data-lang="zh"] .principle p { font-weight: 500; font-size: 19px; line-height: 1.65; max-width: 44em; }
+.pager span.t, html[data-lang="zh"] .pager span.t { font-weight: 600; font-size: 16px; }
+.glance b, html[data-lang="zh"] .glance b { font-weight: 700; font-size: 22px; }
+.big-stat b { font-weight: 700; }
+.eyebrow, .tag, .more, .back, .lang button, .block > .label, .facts dt, .meta dt, .compare .kicker, .tiers .kicker, .principle .label, .group-label, table.data th, .pager small, .flow li::before, .source, .flow-cap, .slide-art figcaption { letter-spacing: .02em; }
+.source, .flow-cap, .slide-art figcaption { font-size: 13px; }
+.diagram { margin: 0; }
+.block.block-wide { grid-template-columns: minmax(0, 1fr); }
+.diagram-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 12px; }
+.diagram-scroll svg { min-width: 640px; }
+.diagram figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; max-width: 70ch; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#work">Harris</a>
+    <nav class="main" aria-label="Main">
+      <a href="#work" data-nav="work"><span class="en">Work</span><span class="zh">作品</span></a>
+      <a href="#about" data-nav="about"><span class="en">About</span><span class="zh">關於</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="btn-en" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" id="btn-zh" data-set-lang="zh" aria-pressed="true">中文</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="view active" id="view-work">
+  <p class="eyebrow"><span class="en">AI product manager · Medical imaging AI · Taipei</span><span class="zh">AI 產品經理 · 醫療影像 AI · 台北</span></p>
+  <h1 tabindex="-1">
+    <span class="en">Product decisions for AI in the pathology lab.</span>
+    <span class="zh">為病理實驗室裡的 AI，做對產品決策。</span>
+  </h1>
+  <p class="lead">
+    <span class="en">I'm Harris, an AI product manager with 9+ years across AI, B2B SaaS, consumer software and hardware. At AetherAI I built AI products for the pathology lab, from slide quality control and lab robotics to biopsy diagnosis, where a small design mistake can affect a patient's diagnosis.</span>
+    <span class="zh">我是 Harris，擁有 9 年以上 AI、B2B SaaS、消費性軟體與硬體的產品經驗。在雲象科技擔任 AI 產品經理期間，負責病理實驗室的 AI 產品，從玻片品質管控、實驗室機器人到切片診斷輔助。在這個領域，產品設計上的一個小錯，就可能影響病人的診斷。</span>
+  </p>
+  <div class="glance">
+    <div><b>9+</b><span class="en">years in product management: AI, B2B SaaS, consumer software and hardware</span><span class="zh">年產品管理經驗：AI、B2B SaaS、消費性軟體與硬體</span></div>
+    <div><b>6</b><span class="en">product lines across lab automation, robotics and diagnostic AI</span><span class="zh">條產品線，涵蓋實驗室自動化、機器人與診斷輔助 AI</span></div>
+    <div><b><span class="en">5 AI methods</span><span class="zh">5 類 AI 技術</span></b><span class="en">computer vision, deep learning, foundation models, OCR and LLM agents, plus robotic automation</span><span class="zh">電腦視覺、深度學習、基礎模型、OCR、LLM agent，以及機械手臂自動化</span></div>
+    <div><b><span class="en">TW · JP · EU · US</span><span class="zh">台 · 日 · 歐 · 美</span></b><span class="en">hospital and lab markets in Taiwan, Japan, Europe and the US</span><span class="zh">醫院與檢驗所市場涵蓋台灣、日本、歐洲與美國</span></div>
+  </div>
+
+
+  <div class="section-head">
+    <h2><span class="en">Products</span><span class="zh">產品</span></h2>
+    <span class="tag"><span class="en">6 products</span><span class="zh">6 個產品</span></span>
+  </div>
+  <p class="group-label"><span class="en">Lab automation</span><span class="zh">實驗室自動化</span></p>
+  <div class="products">
+    <a class="product" href="#product-bot">
+      <span class="tag"><span class="en">Lab automation · Robotics</span><span class="zh">實驗室自動化 · 機器人</span></span>
+      <h3>aetherBot</h3>
+      <p><span class="en">A robot arm that feeds up to four scanners around the clock and, with QC, rescans flagged slides automatically. Won orders in the US and Germany.</span><span class="zh">機械手臂全天候為最多 4 台掃描儀上下片；搭配 QC，不合格玻片自動重掃。已取得美國與德國訂單。</span></p>
+      <span class="more"><span class="en">View product →</span><span class="zh">查看產品 →</span></span>
+    </a>
+    <a class="product" href="#product-qc">
+      <span class="tag"><span class="en">Lab quality control</span><span class="zh">實驗室品質管控</span></span>
+      <h3>aetherSlide QC</h3>
+      <p><span class="en">Screens every scanned slide for scan and specimen defects, then routes each flagged slide to rescan or recut.</span><span class="zh">在判讀前篩檢每張掃描玻片的掃描與檢體瑕疵，並把被標記的玻片導向重掃或重切。</span></p>
+      <span class="more"><span class="en">View product →</span><span class="zh">查看產品 →</span></span>
+    </a>
+    <a class="product" href="#product-ocr">
+      <span class="tag"><span class="en">Lab automation · Ingestion</span><span class="zh">實驗室自動化 · 資料匯入</span></span>
+      <h3>Slide Label Reader</h3>
+      <p><span class="en">Reads the physical slide label at scan time and matches the slide to its study, with the lab confirming each match.</span><span class="zh">掃描時讀取玻片實體標籤，把玻片對應到所屬病例，並由實驗室確認每一筆配對。</span></p>
+      <span class="more"><span class="en">View product →</span><span class="zh">查看產品 →</span></span>
+    </a>
+    <a class="product" href="#product-idconv">
+      <span class="tag"><span class="en">Lab automation · Ingestion</span><span class="zh">實驗室自動化 · 資料匯入</span></span>
+      <h3>ID Converter</h3>
+      <p><span class="en">Converts label text into each hospital's study ID format through per-site rules, split out from the OCR app.</span><span class="zh">以各院規則把標籤文字轉成該院病例編號格式，從 OCR app 拆出的獨立產品線。</span></p>
+      <span class="more"><span class="en">View product →</span><span class="zh">查看產品 →</span></span>
+    </a>
+  </div>
+  <p class="group-label" style="margin-top:22px"><span class="en">Diagnostic AI</span><span class="zh">診斷輔助 AI</span></p>
+  <div class="products">
+    <a class="product" href="#product-colon">
+      <span class="tag"><span class="en">Diagnostic AI</span><span class="zh">診斷輔助 AI</span></span>
+      <h3>Biopsy · Colon</h3>
+      <p><span class="en">Triages colon biopsy cases, highlights lesions and drafts the report, so pathologists spend time where it matters.</span><span class="zh">為大腸切片病例分流、標示病灶並預填報告，讓病理醫師把時間花在真正需要的地方。</span></p>
+      <span class="more"><span class="en">View product →</span><span class="zh">查看產品 →</span></span>
+    </a>
+    <a class="product" href="#product-prostate">
+      <span class="tag"><span class="en">Diagnostic AI</span><span class="zh">診斷輔助 AI</span></span>
+      <h3>Biopsy · Prostate</h3>
+      <p><span class="en">Flags suspicious prostate needle-biopsy studies and slides before the pathologist opens them.</span><span class="zh">在病理醫師開片前，標出可疑的攝護腺穿刺切片病例與玻片。</span></p>
+      <span class="more"><span class="en">View product →</span><span class="zh">查看產品 →</span></span>
+    </a>
+  </div>
+
+  <div class="section-head">
+    <h2><span class="en">Working system</span><span class="zh">工作系統</span></h2>
+    <span class="tag">Context engineering · Harness</span>
+  </div>
+  <div class="products" style="grid-template-columns:minmax(0,1fr)">
+    <a class="product" href="#system">
+      <span class="tag"><span class="en">How I run my portfolio with AI agents</span><span class="zh">我如何用 AI agent 管理產品組合</span></span>
+      <h3>AI Product Organization</h3>
+      <p><span class="en">A Git-based operating system: shared rules, one memory repo per product, and a tested runtime, so AI agents can do product work across my portfolio without losing context between sessions or tools.</span><span class="zh">一套以 Git 為基礎的工作系統：共用規則、每個產品一個記憶 repo、經過測試的 runtime，讓 AI agent 處理整個產品組合時，不會在對話或工具之間遺失脈絡。</span></p>
+      <span class="more"><span class="en">View system →</span><span class="zh">查看系統 →</span></span>
+    </a>
+  </div>
+
+  <div class="section-head">
+    <h2><span class="en">Selected decisions</span><span class="zh">精選決策案例</span></h2>
+    <span class="tag"><span class="en">10 case studies</span><span class="zh">10 個案例</span></span>
+  </div>
+  <div class="cases">
+    <a class="case" href="#case-thresholds">
+      <span class="tag"><span class="en">Across products · Threshold strategy</span><span class="zh">跨產品 · 閾值策略</span></span>
+      <h3><span class="en">Thresholds follow the use case: lower for screening, higher for QC</span><span class="zh">閾值跟著使用情境走：篩檢調低，QC 調高</span></h3>
+      <p><span class="en">Same models, opposite threshold choices, set by which mistake each product's users can afford.</span><span class="zh">同樣是設閾值，不同產品方向相反，取決於使用者承擔得起哪一種錯誤。</span></p>
+    </a>
+    <a class="case" href="#case-decision-layer">
+      <span class="tag">QC · <span class="en">Architecture</span><span class="zh">產品架構</span></span>
+      <h3><span class="en">Two models, one QC result per slide</span><span class="zh">兩個模型，每張玻片一個 QC 結果</span></h3>
+      <p><span class="en">Two independent QC models, one go/no-go screen for lab staff.</span><span class="zh">兩個獨立的 QC 模型，對實驗室人員只呈現一個放行／退件畫面。</span></p>
+    </a>
+    <a class="case" href="#case-metrics">
+      <span class="tag">QC · <span class="en">Evaluation</span><span class="zh">模型評估</span></span>
+      <h3><span class="en">Metrics and thresholds set by what happens next</span><span class="zh">依後續處置決定指標與閾值</span></h3>
+      <p><span class="en">Each defect gets the metric and threshold that fit the fix it triggers.</span><span class="zh">每種瑕疵依其觸發的處置，決定對應的指標與閾值。</span></p>
+    </a>
+    <a class="case" href="#case-roadmap">
+      <span class="tag">QC · <span class="en">Roadmap</span><span class="zh">路線圖</span></span>
+      <h3><span class="en">QC roadmap: each phase starts only after its validation conditions are met, not on a launch date</span><span class="zh">QC 路線圖：每一階段先達成驗證條件才往下走，不排上線日期</span></h3>
+      <p><span class="en">Each phase opens only when set conditions are met, and each capability is labeled by the evidence it actually has.</span><span class="zh">每個階段要達到指定條件才能進入，並依每項功能實際累積的證據標示成熟度。</span></p>
+    </a>
+    <a class="case" href="#case-retrieval">
+      <span class="tag">OCR · <span class="en">Problem framing</span><span class="zh">問題重構</span></span>
+      <h3><span class="en">From reading text to matching known studies</span><span class="zh">從辨識文字改成比對既有病例</span></h3>
+      <p><span class="en">Matching a label against studies that already exist, instead of reading any text perfectly.</span><span class="zh">把標籤和已存在的病例比對，而不是要求完美辨識任意文字。</span></p>
+    </a>
+    <a class="case" href="#case-human-review">
+      <span class="tag">OCR · <span class="en">Scope &amp; AC</span><span class="zh">範疇與驗收</span></span>
+      <h3><span class="en">Human review is part of the design</span><span class="zh">人工確認是設計的一部分</span></h3>
+      <p><span class="en">Two kinds of slides, two acceptance criteria, and a review step designed on purpose.</span><span class="zh">兩種玻片、兩套驗收條件，以及刻意設計的人工確認步驟。</span></p>
+    </a>
+    <a class="case" href="#case-id-split">
+      <span class="tag">ID Converter · <span class="en">Architecture</span><span class="zh">產品架構</span></span>
+      <h3><span class="en">Split per-site ID rules out of the OCR app</span><span class="zh">把各院編號規則從 OCR app 拆出來</span></h3>
+      <p><span class="en">Site rules change yearly; the OCR app shouldn't have to.</span><span class="zh">各院規則每年都在變，OCR app 不應該跟著改。</span></p>
+    </a>
+    <a class="case" href="#case-negative-majority">
+      <span class="tag">Colon · <span class="en">Workflow</span><span class="zh">流程設計</span></span>
+      <h3><span class="en">Spend less pathologist time on benign cases</span><span class="zh">讓良性病例少花醫師時間</span></h3>
+      <p><span class="en">Most biopsies are benign. The workflow should spend expert time on the rest.</span><span class="zh">大多數切片是良性的，流程應該把專家時間留給其餘的病例。</span></p>
+    </a>
+    <a class="case" href="#case-model-knows">
+      <span class="tag">Prostate · <span class="en">UX &amp; claims</span><span class="zh">介面與宣稱</span></span>
+      <h3><span class="en">A triage flag, not a diagnosis</span><span class="zh">定位成分流提示，而不是診斷</span></h3>
+      <p><span class="en">The model says which slides look suspicious. The interface says exactly that, and nothing about tumor boundaries or grade.</span><span class="zh">模型只判斷哪些玻片可疑，介面也只說這件事，不暗示腫瘤邊界或分級。</span></p>
+    </a>
+    <a class="case" href="#case-testset">
+      <span class="tag">Prostate · <span class="en">Evaluation</span><span class="zh">模型評估</span></span>
+      <h3><span class="en">A test-set catalog that makes model results traceable</span><span class="zh">建立測試集清冊，讓模型結果可追溯、可比較</span></h3>
+      <p><span class="en">Test set, model version and threshold in one place, so results can be compared.</span><span class="zh">把測試集、模型版本與閾值整理在一起，讓結果可以比較。</span></p>
+    </a>
+  </div>
+
+  <div class="section-head">
+    <h2><span class="en">How I work</span><span class="zh">工作方式</span></h2>
+    <a class="back" style="margin:0" href="#about"><span class="en">About me →</span><span class="zh">關於我 →</span></a>
+  </div>
+  <div class="principles">
+    <div><b><span class="en">Conclusion first</span><span class="zh">結論先行</span></b><span class="en">Written for the reader in front of me: ML team, executive or client.</span><span class="zh">依讀者調整：ML 團隊、主管或客戶。</span></div>
+    <div><b><span class="en">Challenge early</span><span class="zh">及早質疑</span></b><span class="en">Test assumptions before they become misleading outputs.</span><span class="zh">在假設變成誤導性的產出之前先檢驗。</span></div>
+    <div><b><span class="en">Small, then proven</span><span class="zh">先小後證</span></b><span class="en">Ship the smallest version that works, then let usage justify more.</span><span class="zh">先交付最小可用版本，再讓使用情況決定要不要加。</span></div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT: AETHERBOT ============ -->
+<article class="view" id="view-product-bot" data-kind="product">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product · Lab automation · Robotics</span><span class="zh">產品 · 實驗室自動化 · 機器人</span></p>
+  <h1 tabindex="-1">aetherBot</h1>
+  <p class="lead"><span class="en">A collaborative robot arm that loads slides into digital pathology scanners around the clock. With the QC module, a slide flagged for poor image quality is rescanned automatically, with no one reloading it by hand.</span><span class="zh">以協作型機械手臂全天候為數位病理掃描儀上下片。搭配 QC 模組時，影像品質不合格的玻片會自動重掃，不需要人工重新上片。</span></p>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en">A Techman collaborative robot arm with built-in vision, driven by an air-gapped edge controller. aetherSlide schedules the work and connects to the hospital's LIS (HL7) and PACS (DICOM). The optional AI QC module closes the loop: a flagged slide triggers a rescan through an API. A driver abstraction layer is designed to support scanner brands beyond Hamamatsu.</span><span class="zh">搭載視覺能力的達明（Techman）協作型機械手臂，由實體隔離的邊緣控制器驅動。aetherSlide 負責排程，並以 HL7、DICOM 與醫院 LIS、PACS 介接。選配的 AI QC 模組形成閉環：被標記的玻片經 API 觸發重掃。驅動層採抽象化設計，可擴充支援 Hamamatsu 以外的掃描儀品牌。</span></dd></div></dl>
+
+  <ol class="flow" aria-label="aetherBot workflow">
+    <li><b><span class="en">Load</span><span class="zh">放片</span></b><span class="en">Staff drop baskets into the rack; urgent cases go to the priority zone.</span><span class="zh">人員把玻片籃放進料架；急件放進優先區。</span></li>
+    <li><b><span class="en">Feed</span><span class="zh">上片</span></b><span class="en">The robot loads the next basket while the scanner is still scanning.</span><span class="zh">掃描進行中，手臂同步準備下一籃玻片。</span></li>
+    <li><b><span class="en">Scan</span><span class="zh">掃描</span></b><span class="en">One robot serves two to four scanners.</span><span class="zh">一支手臂可服務 2 到 4 台掃描儀。</span></li>
+    <li><b>AI QC</b><span class="en">Each slide is checked for focus, coverage, folds and bubbles.</span><span class="zh">逐片檢查失焦、掃描完整度、摺疊與氣泡。</span></li>
+    <li><b><span class="en">Rescan or isolate</span><span class="zh">重掃或隔離</span></b><span class="en">Flagged slides are rescanned; repeat failures go to the exception zone for recut.</span><span class="zh">被標記的玻片自動重掃；重掃仍失敗就移到異常區等待重切。</span></li>
+  </ol>
+
+  <div class="case-body">
+    <div class="block block-wide"><div class="label"><span class="en">Milestones</span><span class="zh">里程碑</span></div><div>
+      <ol class="milestones">
+        <li><span class="en">Internal validation done</span><span class="zh">完成內部驗證</span></li>
+        <li><span class="en">Shown at the German pathology congress</span><span class="zh">德國病理年會展出</span></li>
+        <li><span class="en">On-site demos for US customers</span><span class="zh">美國客戶現場 demo</span></li>
+        <li class="key"><span class="en">Orders won in the US and Germany</span><span class="zh">取得美國與德國訂單</span></li>
+      </ol>
+    </div></div>
+    <div class="block"><div class="label"><span class="en">Problem</span><span class="zh">問題</span></div><div>
+      <ul>
+        <li><span class="en"><b>Scanners sit idle.</b> Loading is manual, so expensive scanners stop when technicians go home, every night and weekend.</span><span class="zh"><b>掃描儀閒置。</b>上下片靠人工，醫檢師下班後，昂貴的掃描儀就停機，夜間與假日都是如此。</span></li>
+        <li><span class="en"><b>Staff shortages.</b> Pathology labs lack technicians, and loading and finding slides takes up their time.</span><span class="zh"><b>人力短缺。</b>病理實驗室缺醫檢師，上下片、找片又佔掉他們的時間。</span></li>
+        <li><span class="en"><b>Urgent cases interrupt everything.</b> A frozen section means someone stops the queue by hand.</span><span class="zh"><b>急件打亂排程。</b>遇到冰凍切片，就得有人手動中斷排程。</span></li>
+      </ul></div></div>
+
+    <div class="block"><div class="label"><span class="en">What it offers</span><span class="zh">提供的價值</span></div><div>
+      <ul>
+        <li><span class="en"><b>Up to 200 slides an hour</b> with two to four scanners, without adding staff.</span><span class="zh"><b>每小時最多約 200 張玻片</b>（搭配 2 到 4 台掃描儀），不需增加人力。</span></li>
+        <li><span class="en"><b>Unattended overnight scanning,</b> because slide changes happen while the scanner works and throughput is limited only by scan speed.</span><span class="zh"><b>夜間無人值守掃描</b>：換片與掃描平行進行，整體產出只受掃描速度限制。</span></li>
+        <li><span class="en"><b>A priority zone</b> so urgent slides jump the queue without manual intervention.</span><span class="zh"><b>優先區設計</b>，急件可直接插隊，不需人工介入。</span></li>
+        <li><span class="en"><b>Start small:</b> one scanner first, up to four later, with a robotics-as-a-service subscription option.</span><span class="zh"><b>可從小規模開始：</b>先接一台掃描儀，之後擴充到四台，並提供機器人即服務（RaaS）訂閱選項。</span></li>
+      </ul></div></div>
+
+    <div class="block"><div class="label"><span class="en">Product structure</span><span class="zh">產品結構</span></div><div>
+      <p><span class="en">QC is an optional module, not a dependency: aetherBot runs loading, overnight scanning and multi-scanner scheduling on its own, and QC adds the automatic-rescan loop. Hardware-plus-software closed-loop QC is what separates it from software-only QC products.</span><span class="zh">QC 是選配模組，而非必要條件：aetherBot 自己就能完成上下片、夜間掃描與多機排程，加上 QC 才形成自動重掃閉環。這種軟硬整合的 QC 閉環，是它和純軟體 QC 產品的差異。</span></p>
+      <p><span class="en">The robot never touches patient data, and the controller sits on an isolated network, which simplifies hospital security review.</span><span class="zh">機械手臂不接觸病患資料，控制器位於隔離網路，讓醫院的資安審查更單純。</span></p></div></div>
+
+    <div class="block block-wide"><div class="label"><span class="en">Closed loop</span><span class="zh">閉環流程</span></div><div>
+      <figure class="diagram"><div class="diagram-scroll"><svg viewBox="0 0 760 420" role="img" aria-label="aetherBot and QC closed loop: the robot loads slides into scanners, AI QC grades each image, and flagged slides are either rescanned by the robot or moved to the exception zone for recut." style="width:100%;height:auto;display:block"><defs><marker id="bot-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker><marker id="bot-ah-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs><text class="en" x="20" y="26" font-size="10" letter-spacing="1" fill="var(--muted)">PHYSICAL</text><text class="zh" x="20" y="26" font-size="11" fill="var(--muted)">實體流程</text><text class="en" x="20" y="196" font-size="10" letter-spacing="1" fill="var(--muted)">SOFTWARE</text><text class="zh" x="20" y="196" font-size="11" fill="var(--muted)">軟體判定</text><text class="en" x="20" y="316" font-size="10" letter-spacing="1" fill="var(--muted)">SLIDE STATUS</text><text class="zh" x="20" y="316" font-size="11" fill="var(--muted)">玻片狀態</text><rect x="20" y="40" width="130" height="54" rx="8" fill="var(--hema-soft)" stroke="var(--hema)" stroke-width="1.3"/><text class="en" x="85.0" y="64.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Slide rack</text><text class="zh" x="85.0" y="64.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">玻片料架</text><text class="en" x="85.0" y="80.0" text-anchor="middle" font-size="11" fill="var(--muted)">priority · import</text><text class="zh" x="85.0" y="80.0" text-anchor="middle" font-size="11" fill="var(--muted)">優先區 · 匯入區</text><rect x="200" y="40" width="130" height="54" rx="8" fill="var(--hema-soft)" stroke="var(--hema)" stroke-width="1.3"/><text class="en" x="265.0" y="64.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">aetherBot</text><text class="zh" x="265.0" y="64.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">aetherBot</text><text class="en" x="265.0" y="80.0" text-anchor="middle" font-size="11" fill="var(--muted)">robot arm</text><text class="zh" x="265.0" y="80.0" text-anchor="middle" font-size="11" fill="var(--muted)">機械手臂</text><rect x="380" y="40" width="130" height="54" rx="8" fill="var(--hema-soft)" stroke="var(--hema)" stroke-width="1.3"/><text class="en" x="445.0" y="64.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Scanners</text><text class="zh" x="445.0" y="64.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">掃描儀</text><text class="en" x="445.0" y="80.0" text-anchor="middle" font-size="11" fill="var(--muted)">2–4 units</text><text class="zh" x="445.0" y="80.0" text-anchor="middle" font-size="11" fill="var(--muted)">2 到 4 台</text><rect x="560" y="40" width="80" height="54" rx="8" fill="var(--hema-soft)" stroke="var(--hema)" stroke-width="1.3"/><text class="en" x="600.0" y="71.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Export</text><text class="zh" x="600.0" y="71.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">匯出區</text><rect x="660" y="40" width="80" height="54" rx="8" fill="var(--hema-soft)" stroke="var(--hema)" stroke-width="1.3"/><text class="en" x="700.0" y="71.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Exception</text><text class="zh" x="700.0" y="71.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">異常區</text><polyline points="150,67 196,67" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#bot-ah)"/><text class="en" x="173" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">pick</text><text class="zh" x="173" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">取片</text><polyline points="330,67 376,67" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#bot-ah)"/><text class="en" x="353" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">load</text><text class="zh" x="353" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">上片</text><polyline points="510,67 556,67" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#bot-ah)"/><text class="en" x="533" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">done</text><text class="zh" x="533" y="60" text-anchor="middle" font-size="11" fill="var(--muted)">完成</text><rect x="380" y="206" width="130" height="58" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3"/><text class="en" x="445.0" y="232.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">AI QC</text><text class="zh" x="445.0" y="232.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">AI QC</text><text class="en" x="445.0" y="248.0" text-anchor="middle" font-size="11" fill="var(--muted)">type × location × area</text><text class="zh" x="445.0" y="248.0" text-anchor="middle" font-size="11" fill="var(--muted)">類型 × 位置 × 面積</text><polyline points="445,94 445,202" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#bot-ah)"/><text class="en" x="452" y="150" text-anchor="start" font-size="11" fill="var(--muted)">upload image</text><text class="zh" x="452" y="150" text-anchor="start" font-size="11" fill="var(--muted)">上傳影像</text><rect x="20" y="330" width="130" height="54" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3"/><text class="en" x="85.0" y="361.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Pass → Ready</text><text class="zh" x="85.0" y="361.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">通過 → Ready</text><rect x="200" y="330" width="130" height="54" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3"/><text class="en" x="265.0" y="361.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">To review</text><text class="zh" x="265.0" y="361.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">待人工確認</text><rect x="380" y="330" width="130" height="54" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text class="en" x="445.0" y="354.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Pending rescan</text><text class="zh" x="445.0" y="354.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">待重掃</text><text class="en" x="445.0" y="370.0" text-anchor="middle" font-size="11" fill="var(--muted)">full rescan + focus</text><text class="zh" x="445.0" y="370.0" text-anchor="middle" font-size="11" fill="var(--muted)">整片重掃・補對焦點</text><rect x="560" y="330" width="130" height="54" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.3"/><text class="en" x="625.0" y="361.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Pending recut</text><text class="zh" x="625.0" y="361.0" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">待重切</text><polyline points="400,264 85,326" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#bot-ah)"/><text class="en" x="205" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">below threshold</text><text class="zh" x="205" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">低於閾值</text><polyline points="420,264 265,326" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#bot-ah)"/><text class="en" x="330" y="312" text-anchor="middle" font-size="11" fill="var(--muted)">flagged</text><text class="zh" x="330" y="312" text-anchor="middle" font-size="11" fill="var(--muted)">標記</text><polyline points="445,264 445,326" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#bot-ah)"/><text class="en" x="452" y="300" text-anchor="start" font-size="11" fill="var(--muted)">focus / coverage</text><text class="zh" x="452" y="300" text-anchor="start" font-size="11" fill="var(--muted)">失焦／掃描不完整</text><polyline points="490,264 610,326" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#bot-ah)"/><text class="en" x="560" y="286" text-anchor="start" font-size="11" fill="var(--muted)">fold / bubble on tissue</text><text class="zh" x="560" y="286" text-anchor="start" font-size="11" fill="var(--muted)">組織區摺疊／氣泡</text><polyline points="510,357 556,357" fill="none" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#bot-ah)"/><text class="en" x="533" y="404" text-anchor="middle" font-size="11" fill="var(--muted)">fails again</text><text class="zh" x="533" y="404" text-anchor="middle" font-size="11" fill="var(--muted)">重掃仍失敗</text><polyline points="380,345 360,345 360,140 265,140 265,98" fill="none" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#bot-ah-accent)"/><text class="en" x="270" y="132" text-anchor="start" font-size="11" fill="var(--accent)">robot pulls slide and rescans</text><text class="zh" x="270" y="132" text-anchor="start" font-size="11" fill="var(--accent)">手臂取片自動重掃</text><polyline points="700,330 700,98" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#bot-ah)"/><text class="en" x="694" y="220" text-anchor="end" font-size="11" fill="var(--muted)">technician recuts</text><text class="zh" x="694" y="220" text-anchor="end" font-size="11" fill="var(--muted)">技師取片重切</text></svg></div>
+      <figcaption><span class="en">QC results drive the robot: the slide is rescanned in full, with focus points added where it was blurred; a second failure escalates to recut, and problem slides are isolated in the exception zone.</span><span class="zh">QC 結果驅動機械手臂：整片重掃，並在失焦區域加對焦點；重掃仍失敗就升級為重切，問題玻片隔離到異常區。</span></figcaption></figure>
+    </div></div>
+    <div class="block"><div class="label"><span class="en">Market</span><span class="zh">市場</span></div><div>
+      <p><span class="en">Built for labs in Japan, Europe and the US, with the scanner partner Hamamatsu. Research use only at this stage.</span><span class="zh">目標市場為日本、歐洲與美國，與掃描儀夥伴 Hamamatsu 合作。現階段為研究用途（RUO）。</span></p></div></div>
+
+    <div class="block"><div class="label"><span class="en">My part</span><span class="zh">我的參與</span></div><div>
+      <ul>
+        <li><span class="en"><b>Pilot production:</b> on site at the factory to supervise inspection of the full workflow; found hardware issues, got the vendor to fix them in time, and drafted the follow-up improvement plan.</span><span class="zh"><b>試產：</b>出差到工廠監督整體流程檢測；抓出硬體問題並及時請廠商調整，再研擬後續改善計畫。</span></li>
+        <li><span class="en"><b>Training the US FAE lead:</b> the head of US field application engineering came to Taiwan, and I trained him on operating the full solution.</span><span class="zh"><b>訓練美國 FAE 主管：</b>美國 FAE 主管來台，由我帶著他完整訓練整套解決方案的操作。</span></li>
+        <li><span class="en"><b>Multi-site demos:</b> coordinated demo logistics across US sites with the scanner partner and the Taiwan team.</span><span class="zh"><b>多站點展示：</b>協調美國多個站點的展示事宜，串接掃描儀夥伴與台灣團隊。</span></li>
+        <li><span class="en"><b>QC loop design:</b> defined how QC results drive the robot: full-slide rescan with focus points added on blurred areas, escalation to recut on a repeat failure, and isolation of problem slides.</span><span class="zh"><b>QC 閉環設計：</b>定義 QC 結果如何驅動手臂：整片重掃並在失焦區域補對焦點、重掃仍失敗就升級為重切、問題玻片隔離。</span></li>
+      </ul></div></div>
+  </div>
+
+  <div class="related">
+    <h2><span class="en">Related</span><span class="zh">相關</span></h2>
+    <div class="cases">
+      <a class="case" href="#product-qc"><span class="tag"><span class="en">Product</span><span class="zh">產品</span></span><h3>aetherSlide QC</h3></a>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Products"></nav>
+</article>
+
+<!-- ============ PRODUCT: QC ============ -->
+<article class="view" id="view-product-qc" data-kind="product">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product · Lab quality control</span><span class="zh">產品 · 實驗室品質管控</span></p>
+  <h1 tabindex="-1">aetherSlide QC</h1>
+  <p class="lead"><span class="en">Automated quality control for digital pathology: every slide screened before it is read, and every flagged slide routed to its fix.</span><span class="zh">數位病理的自動化品質管控：每張玻片在判讀前先篩檢，每張被標記的玻片都導向對應的處置。</span></p>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en">Most defects are detected with classical computer-vision (CV) methods. For folds and air bubbles, where CV performance was hard to push further, we researched and adopted lightweight deep-learning (DL) models. A model reading the macro image (a low-resolution overview photo of the whole slide) detects incomplete scans; whole-slide detectors outline each defect's region; severity is graded from defect type, location and coverage.</span><span class="zh">多數瑕疵以傳統電腦視覺（CV）方法偵測；摺疊與氣泡因 CV 方法的表現難以再提升，研究後改採輕量深度學習（DL）模型。讀取 macro 影像（整張玻片的低解析度全景照）的模型偵測掃描不完整；全玻片偵測模型標出各瑕疵的區域；嚴重度依瑕疵類型、位置與覆蓋面積分級。</span></dd></div></dl>
+
+  <ol class="flow" aria-label="QC workflow">
+    <li><b><span class="en">Scan</span><span class="zh">掃描</span></b><span class="en">Whole-slide and macro images come in from the lab's scanners.</span><span class="zh">從實驗室既有掃描儀取得全玻片影像與 macro 影像。</span></li>
+    <li><b>AI QC</b><span class="en">Defects detected on the macro image and the full slide.</span><span class="zh">在 macro 影像與全玻片上偵測瑕疵。</span></li>
+    <li><b><span class="en">Grade</span><span class="zh">分級</span></b><span class="en">Defect type × location × coverage gives a severity.</span><span class="zh">瑕疵類型 × 位置 × 覆蓋面積 → 嚴重度。</span></li>
+    <li><b><span class="en">Triage</span><span class="zh">分流</span></b><span class="en">AI- and user-flagged slides land in one QC work zone.</span><span class="zh">AI 與人工標記的玻片集中到同一個 QC 工作區。</span></li>
+    <li><b><span class="en">Disposition</span><span class="zh">處置</span></b><span class="en">Rescan or recut, with a viewer warning and an audit log.</span><span class="zh">重掃或重切，並有檢視器警示與稽核紀錄。</span></li>
+  </ol>
+  <p class="flow-cap"><span class="en">The pathologist keeps diagnostic authority at every step. Paired with <a href="#product-bot">aetherBot</a>, rescans happen automatically.</span><span class="zh">每個步驟中，診斷權都留在病理醫師手上。搭配 <a href="#product-bot">aetherBot</a> 時，重掃會自動執行。</span></p>
+  <figure class="slide-art">
+    <svg viewBox="0 0 560 250" role="img" aria-label="Illustration of a pathology glass slide with a tissue section and three quality problems marked: a fold, an air bubble, and tissue cut off at the scan boundary.">
+      <rect x="8" y="24" width="544" height="202" rx="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="8" y="24" width="96" height="202" rx="12" fill="var(--accent-soft)"/>
+      <rect x="92" y="24" width="12" height="202" fill="var(--accent-soft)"/>
+      <text x="22" y="52" font-size="10" fill="var(--muted)">SLIDE</text>
+      <rect x="22" y="62" width="60" height="60" rx="3" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="2 3"/>
+      <path d="M150 120 C150 70 215 52 270 66 C320 40 392 58 412 100 C440 118 446 172 404 196 C360 214 318 200 276 204 C220 214 150 190 150 120 Z" fill="var(--accent)" fill-opacity=".22" stroke="var(--accent)" stroke-opacity=".7" stroke-width="1.5"/>
+      <path d="M190 118 C196 92 238 84 266 98 C300 82 346 92 360 122 C372 150 340 172 300 168 C262 180 206 160 190 118 Z" fill="var(--hema)" fill-opacity=".28"/>
+      <path d="M412 100 C470 104 486 160 450 188 C436 198 420 198 404 196" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 4"/>
+      <line x1="432" y1="36" x2="432" y2="214" stroke="var(--hema)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="440" y="50" font-size="10" fill="var(--hema)">scan boundary</text>
+      <rect x="436" y="108" width="100" height="70" rx="3" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="442" y="196" font-size="10" fill="var(--accent)" dy="12">incomplete scan</text>
+      <path d="M232 82 C246 108 244 134 226 160" fill="none" stroke="var(--hema)" stroke-width="5" stroke-opacity=".5" stroke-linecap="round"/>
+      <rect x="214" y="72" width="44" height="100" rx="3" fill="none" stroke="var(--hema)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="206" y="188" font-size="10" fill="var(--hema)" dy="12">fold</text>
+      <circle cx="328" cy="150" r="17" fill="var(--surface)" fill-opacity=".55" stroke="var(--muted)" stroke-width="1.5"/>
+      <circle cx="323" cy="145" r="4" fill="var(--surface)" fill-opacity=".8"/>
+      <text x="296" y="192" font-size="10" fill="var(--muted)" dy="12">air bubble</text>
+    </svg>
+    <figcaption><span class="en">Illustration: three ways a slide fails quality control, and why each needs a different next step.</span><span class="zh">示意圖：玻片 QC 失敗的三種情況，每一種需要不同的下一步。</span></figcaption>
+  </figure>
+
+  <div class="case-body">
+    <div class="block block-wide"><div class="label"><span class="en">Milestones</span><span class="zh">里程碑</span></div><div>
+      <ol class="milestones">
+        <li><span class="en">QC product decisions defined</span><span class="zh">定義 QC 產品決策</span></li>
+        <li><span class="en">Requirements and specs completed</span><span class="zh">完成需求與規格</span></li>
+        <li><span class="en">Handed to development</span><span class="zh">交付開發</span></li>
+        <li class="key"><span class="en">Models improved with new data</span><span class="zh">模型持續以新資料優化</span></li>
+      </ol>
+    </div></div>
+    <div class="block"><div class="label"><span class="en">Problem</span><span class="zh">問題</span></div><div>
+      <ul>
+        <li><span class="en"><b>Manual QC doesn't scale.</b> Checking every whole-slide image by eye becomes a full-time job in a busy lab.</span><span class="zh"><b>人工 QC 無法擴展。</b>在忙碌的實驗室裡，逐張目視檢查全玻片影像等於一個全職人力。</span></li>
+        <li><span class="en"><b>Some defects are invisible.</b> A blurred slide interrupts the reader; a scan that missed tissue looks perfectly normal.</span><span class="zh"><b>有些瑕疵看不出來。</b>失焦的玻片會打斷判讀；漏掃組織的玻片卻看起來完全正常。</span></li>
+        <li><span class="en"><b>Late is expensive.</b> A defect caught at the scanner costs minutes. Caught mid-read, it costs pathologist time and turnaround.</span><span class="zh"><b>越晚越貴。</b>在掃描端發現只花幾分鐘；判讀中才發現，耗的是病理醫師時間與報告時效。</span></li>
+      </ul></div></div>
+
+    <div class="block"><div class="label"><span class="en">Core insight</span><span class="zh">核心洞察</span></div><div>
+      <p><span class="en">The question that shaped the product was which defects the normal reading flow already surfaces. That decides how reliable the human backstop is, and where AI adds the most.</span><span class="zh">形塑這個產品的關鍵問題是：哪些瑕疵在正常判讀流程中本來就會被看見？這決定了人工把關有多可靠，也決定 AI 最能補位的地方。</span></p>
+      <div class="compare">
+        <div>
+          <div class="kicker"><span class="en">Self-evident</span><span class="zh">自明型</span></div>
+          <h4><span class="en">Out of focus · Fold · Air bubble</span><span class="zh">失焦 · 摺疊 · 氣泡</span></h4>
+          <dl>
+            <dt><span class="en">Surfaces during the read</span><span class="zh">判讀時就會出現</span></dt><dd><span class="en">The defect is in the image being read.</span><span class="zh">瑕疵就在正在判讀的影像裡。</span></dd>
+            <dt><span class="en">Miss costs workflow</span><span class="zh">漏掉的代價是流程</span></dt><dd><span class="en">Interruption and turnaround time.</span><span class="zh">判讀中斷與時效延誤。</span></dd>
+          </dl>
+        </div>
+        <div class="risk">
+          <div class="kicker"><span class="en">Needs a cross-check</span><span class="zh">需要交叉比對</span></div>
+          <h4><span class="en">Incomplete scan · Truncated tissue</span><span class="zh">掃描不完整 · 組織被截斷</span></h4>
+          <dl>
+            <dt><span class="en">The slide image looks clean</span><span class="zh">玻片影像看起來正常</span></dt><dd><span class="en">Catching it means comparing against the macro image, a step easy to skip under volume.</span><span class="zh">要抓到它必須和 macro 影像比對，量大時很容易被省略。</span></dd>
+            <dt><span class="en">Miss costs diagnosis</span><span class="zh">漏掉的代價是診斷</span></dt><dd><span class="en">Missing tissue can mean a missed lesion.</span><span class="zh">漏掉的組織可能藏著漏掉的病灶。</span></dd>
+          </dl>
+        </div>
+      </div>
+      <p><span class="en">Because a missed incomplete scan costs more than other defects, detecting it matters most, and the cross-check that used to be optional becomes a systematic step.</span><span class="zh">因為掃描不完整一旦漏掉，代價比其他瑕疵更高，所以偵測它的重要性也更高；產品也把原本可有可無的交叉比對，變成系統化的步驟。</span></p>
+    </div></div>
+
+    <div class="block"><div class="label"><span class="en">Users</span><span class="zh">使用者</span></div><div>
+      <ul>
+        <li><span class="en"><b>Medical technologist</b> carries out rescans and recuts.</span><span class="zh"><b>醫檢師</b>執行重掃與重切。</span></li>
+        <li><span class="en"><b>QA lead or lab director</b> owns quality and throughput.</span><span class="zh"><b>QA 負責人或實驗室主管</b>對品質與產能負責。</span></li>
+        <li><span class="en"><b>Pathologist</b> keeps diagnostic authority and can flag defects while reading.</span><span class="zh"><b>病理醫師</b>保有診斷權，並可在判讀時標記瑕疵。</span></li>
+      </ul></div></div>
+
+    <div class="block"><div class="label"><span class="en">Evidence</span><span class="zh">證據等級</span></div><div>
+      <p><span class="en">Each capability is labeled by the evidence it has actually earned.</span><span class="zh">每項功能依實際累積的證據標示等級。</span></p>
+      <div class="tiers">
+        <div><div class="kicker"><span class="en">Simulated, multi-site</span><span class="zh">模擬、多中心</span></div><b><span class="en">Incomplete scan (macro)</span><span class="zh">掃描不完整（macro）</span></b><span class="en">1,135 slides, 4 test sets, 2 hospitals, 4 tissue types. H&amp;E sensitivity 0.98–1.00; IHC 0.90, below the 0.98 target.</span><span class="zh">1,135 張玻片、4 個測試集、2 家醫院、4 種組織。H&amp;E Sensitivity 0.98–1.00；IHC 為 0.90，低於 0.98 目標。</span></div>
+        <div><div class="kicker"><span class="en">Early evidence</span><span class="zh">初步證據</span></div><b><span class="en">Fold, bubble, out of focus (WSI)</span><span class="zh">摺疊、氣泡、失焦（WSI）</span></b><span class="en">Running today. Tested on 79 slides from a public archive, which is enough to compare models against each other but not to claim how accurate they are.</span><span class="zh">已在運作。測試集為公開資料庫的 79 張玻片，足以比較模型之間的高低，但還不能宣稱模型實際有多準。</span></div>
+        <div><div class="kicker"><span class="en">Roadmap</span><span class="zh">規劃中</span></div><b><span class="en">Designed, not built</span><span class="zh">已設計、未開發</span></b><span class="en">Threshold and routing settings, role-based dashboard, consolidated QC app.</span><span class="zh">閾值與分派設定、角色導向儀表板、整合後的 QC app。</span></div>
+      </div>
+      <p class="source"><span class="en">Incomplete-scan failures were simulated by manually cropping real scans, not captured from real scanner failures.</span><span class="zh">掃描不完整的失敗情境是以人工裁切真實掃描影像模擬，並非實際掃描儀故障。</span></p>
+    </div></div>
+
+    <div class="block"><div class="label"><span class="en">Dashboard concept</span><span class="zh">儀表板概念</span></div><div>
+      <p><span class="en">Designed on the 3-30-300 principle: the lab director gets the big picture in 3 seconds, the QA lead finds the problem in 30, and a technician finishes the task at hand within 300.</span><span class="zh">以 3-30-300 原則為設計方向：主管 3 秒掌握整體狀況、QA 負責人 30 秒找到問題、技術員 300 秒內完成手上的工作。</span></p>
+      <div class="tiers">
+        <div><div class="kicker">3 sec</div><b><span class="en">Lab director</span><span class="zh">實驗室主管</span></b><span class="en">Are we on track? Time saved, slide completeness, scanner health.</span><span class="zh">整體狀況如何？節省的時間、玻片完整度、掃描儀健康度。</span></div>
+        <div><div class="kicker">30 sec</div><b><span class="en">QA lead</span><span class="zh">QA 負責人</span></b><span class="en">Where is the bottleneck? Scanner trends, and defects introduced while cutting and staining slides.</span><span class="zh">瓶頸在哪？掃描儀趨勢，以及切片、染色等前處理造成的瑕疵分布。</span></div>
+        <div><div class="kicker">300 sec</div><b><span class="en">Technician</span><span class="zh">醫檢師</span></b><span class="en">What do I do now? Queues to recut, rescan or pass.</span><span class="zh">現在該做什麼？待重切、待重掃、放行的工作佇列。</span></div>
+      </div>
+    </div></div>
+    <div class="block"><div class="label"><span class="en">My part</span><span class="zh">我的參與</span></div><div>
+      <ul>
+        <li><span class="en">Defined the QC product decisions: how QC results map to slide statuses and dispositions, and the metrics and threshold strategy for each defect.</span><span class="zh">定義 QC 的產品決策：QC 結果如何對應玻片狀態與處置（Disposition），以及各瑕疵的評估指標與閾值策略。</span></li>
+        <li><span class="en">Merged two independent detection models into a single QC entry point.</span><span class="zh">把兩個獨立的偵測模型整合為單一 QC 入口。</span></li>
+        <li><span class="en">Planned the phased roadmap and its entry conditions.</span><span class="zh">規劃分期路線圖與各階段的達標條件。</span></li>
+        <li><span class="en">Built the product deck: for sales to present to customers, and for internal stakeholders to understand the product plan.</span><span class="zh">製作產品簡報：供業務向客戶介紹，也讓內部相關同仁了解產品規劃。</span></li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="related">
+    <h2><span class="en">Decisions in this product</span><span class="zh">這個產品裡的決策</span></h2>
+    <div class="cases">
+      <a class="case" href="#case-thresholds"><h3><span class="en">Thresholds follow the use case: lower for screening, higher for QC</span><span class="zh">閾值跟著使用情境走：篩檢調低，QC 調高</span></h3></a>
+      <a class="case" href="#case-decision-layer"><h3><span class="en">Two models, one QC result per slide</span><span class="zh">兩個模型，每張玻片一個 QC 結果</span></h3></a>
+      <a class="case" href="#case-metrics"><h3><span class="en">Metrics and thresholds set by what happens next</span><span class="zh">依後續處置決定指標與閾值</span></h3></a>
+      <a class="case" href="#case-roadmap"><h3><span class="en">QC roadmap: each phase starts only after its validation conditions are met, not on a launch date</span><span class="zh">QC 路線圖：每一階段先達成驗證條件才往下走，不排上線日期</span></h3></a>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Products"></nav>
+</article>
+
+
+<!-- ============ PRODUCT: OCR ============ -->
+<article class="view" id="view-product-ocr" data-kind="product">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product · Lab automation</span><span class="zh">產品 · 實驗室自動化</span></p>
+  <h1 tabindex="-1">Slide Label Reader</h1>
+  <p class="lead"><span class="en">Reads the physical label on each glass slide at scan time and matches the slide to its study in aetherSlide, with the lab confirming every match.</span><span class="zh">掃描時讀取每張玻片的實體標籤，並在 aetherSlide 中對應到所屬病例，每一筆配對都由實驗室確認。</span></p>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en">OCR on the slide-label image plus data-matrix decoding, then matching against existing study IDs to produce a ranked shortlist, using the format of past IDs to rule out misreads. Packaged as a standalone AI app on the open EMPAIA standard, tuned per site through a profile.</span><span class="zh">對玻片標籤影像做 OCR 並解碼二維碼，再和既有病例編號比對、排序出候選清單，並參考過往編號的格式來排除誤讀。封裝為符合 EMPAIA 開放標準的獨立 AI app，並以各院設定檔調整。</span></dd></div></dl>
+
+  <ol class="flow" aria-label="Slide label reader workflow">
+    <li><b><span class="en">Scan label</span><span class="zh">掃描標籤</span></b><span class="en">The scanner captures the label area of the slide.</span><span class="zh">掃描儀擷取玻片的標籤區域。</span></li>
+    <li><b>OCR</b><span class="en">The app reads the label text into a list of strings.</span><span class="zh">App 把標籤文字讀成字串清單。</span></li>
+    <li><b><span class="en">Match</span><span class="zh">比對</span></b><span class="en">Match rules compare the text against studies already in the archive.</span><span class="zh">比對規則把文字和資料庫中既有的病例比對。</span></li>
+    <li><b><span class="en">Rank</span><span class="zh">排序</span></b><span class="en">Likely studies come back as a short ranked list.</span><span class="zh">可能的病例以簡短的排序清單回傳。</span></li>
+    <li><b><span class="en">Confirm</span><span class="zh">確認</span></b><span class="en">Lab staff confirm or correct before the slide is filed.</span><span class="zh">實驗室人員確認或修正後，玻片才歸檔。</span></li>
+  </ol>
+
+  <div class="case-body">
+    <div class="block block-wide"><div class="label"><span class="en">Milestones</span><span class="zh">里程碑</span></div><div>
+      <ol class="milestones">
+        <li><span class="en">Problem reframed</span><span class="zh">重新定義問題</span></li>
+        <li><span class="en">Requirements and specs completed</span><span class="zh">完成需求與規格</span></li>
+        <li><span class="en">Handed to development</span><span class="zh">交付開發</span></li>
+        <li class="key"><span class="en">Released, up to the latest version</span><span class="zh">已上線至最新版本</span></li>
+      </ol>
+    </div></div>
+    <div class="block"><div class="label"><span class="en">Problem</span><span class="zh">問題</span></div><div>
+      <p><span class="en">A scanned slide arrives as an image with no link to its study. Where there is no lab information system integration, someone has to read the label and file the slide by hand. Mistakes misfile a slide under the wrong patient.</span><span class="zh">掃描後的玻片只是一張影像，和所屬病例沒有連結。在沒有串接實驗室資訊系統的環境，必須有人讀標籤、手動歸檔。一旦出錯，玻片就會被歸到錯誤的病人底下。</span></p></div></div>
+
+    <div class="block"><div class="label"><span class="en">Core insight</span><span class="zh">核心洞察</span></div><div>
+      <p><span class="en">Most slides belong to a study that already exists, so the job is choosing the right one from a short list rather than reading arbitrary text perfectly.</span><span class="zh">大多數玻片所屬的病例早已存在，所以真正的任務是從簡短清單中選出正確的那一個，而不是完美辨識任意文字。</span></p>
+      <div class="compare">
+        <div>
+          <div class="kicker"><span class="en">Original framing</span><span class="zh">原本的框架</span></div>
+          <h4><span class="en">Read any label perfectly</span><span class="zh">完美辨識任何標籤</span></h4>
+          <dl>
+            <dt><span class="en">Open-ended text</span><span class="zh">開放式文字</span></dt><dd><span class="en">Every character must be right; "A" read as "8" breaks the match.</span><span class="zh">每個字元都必須正確，把「A」讀成「8」就配對失敗。</span></dd>
+          </dl>
+        </div>
+        <div class="risk">
+          <div class="kicker"><span class="en">Reframed</span><span class="zh">重構後</span></div>
+          <h4><span class="en">Pick the right study from candidates</span><span class="zh">從候選病例中選出正確的</span></h4>
+          <dl>
+            <dt><span class="en">A short list in a known format</span><span class="zh">候選範圍有限、格式已知</span></dt><dd><span class="en">Past study IDs show what a valid ID looks like, which rules out most misreads.</span><span class="zh">過往病例編號告訴我們合法編號長什麼樣子，可以排除大部分誤讀。</span></dd>
+          </dl>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="block"><div class="label"><span class="en">Scaling lever</span><span class="zh">擴展槓桿</span></div><div>
+      <p><span class="en">Every lab labels slides differently. A per-site profile (label layout, ID formats, match rules) is what makes the product work at the next site, so I ranked it above further integration work. The goal is for a new site's profile to be drafted automatically from its existing study data. Converting the text into each hospital's ID format lives in a separate product line, <a href="#product-idconv">ID Converter</a>.</span><span class="zh">每家實驗室的標籤都不一樣。各院的設定檔（標籤版面、編號格式、比對規則）才是讓產品能在下一家醫院運作的關鍵，所以我把它的優先順序排在更多系統整合之前。目標是新院所的設定檔能從既有病例資料自動產生草稿。把文字轉成各院編號格式的功能，則獨立為另一條產品線 <a href="#product-idconv">ID Converter</a>。</span></p></div></div>
+
+    <div class="block"><div class="label"><span class="en">My part</span><span class="zh">我的參與</span></div><div>
+      <ul>
+        <li><span class="en">After taking over, reframed the problem from reading text perfectly to matching existing studies.</span><span class="zh">接手後，把問題從「完美辨識文字」重新定義為「比對既有病例」。</span></li>
+        <li><span class="en">Split acceptance criteria by slide type.</span><span class="zh">依玻片類型拆分兩套驗收條件。</span></li>
+        <li><span class="en">Prioritized per-site profiles as the main investment for scaling to new sites.</span><span class="zh">把各院設定檔列為擴展到新院所的優先投資。</span></li>
+        <li><span class="en">Set the quality bar: misread rate first, and a regression benchmark.</span><span class="zh">訂定品質門檻：誤讀率優先，並建立回歸測試基準。</span></li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="related">
+    <h2><span class="en">Decisions in this product</span><span class="zh">這個產品裡的決策</span></h2>
+    <div class="cases">
+      <a class="case" href="#case-retrieval"><h3><span class="en">From reading text to matching known studies</span><span class="zh">從辨識文字改成比對既有病例</span></h3></a>
+      <a class="case" href="#case-human-review"><h3><span class="en">Human review is part of the design</span><span class="zh">人工確認是設計的一部分</span></h3></a>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Products"></nav>
+</article>
+
+<!-- ============ PRODUCT: ID CONVERTER ============ -->
+<article class="view" id="view-product-idconv" data-kind="product">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product · Lab automation</span><span class="zh">產品 · 實驗室自動化</span></p>
+  <h1 tabindex="-1">ID Converter</h1>
+  <p class="lead"><span class="en">Turns the text read from a slide label into the study ID format each hospital's system uses, through rules configured per site.</span><span class="zh">把從玻片標籤讀出的文字，依各院設定的規則，轉換成該院系統使用的病例編號格式。</span></p>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en">No model, by design: a deterministic rule engine (pattern extraction plus padding and arithmetic operators) on top of the OCR output, so each site's behavior is predictable and auditable.</span><span class="zh">刻意不用模型：在 OCR 輸出之上使用確定性規則引擎（樣式擷取加上補零與加減運算），讓各院的轉換行為可預期、可稽核。</span></dd></div></dl>
+
+  <ol class="flow" aria-label="ID converter workflow">
+    <li><b><span class="en">OCR output</span><span class="zh">OCR 輸出</span></b><span class="en">Slide Label Reader returns the label text as a list of strings.</span><span class="zh">Slide Label Reader 回傳標籤文字字串清單。</span></li>
+    <li><b><span class="en">Layout</span><span class="zh">版面判斷</span></b><span class="en">The label layout is identified: line count, data matrix, content.</span><span class="zh">判斷標籤版面：行數、有無二維碼、內容特徵。</span></li>
+    <li><b><span class="en">Extract</span><span class="zh">擷取</span></b><span class="en">Site rules pull out fields such as year and serial number.</span><span class="zh">依各院規則擷取年份、序號等欄位。</span></li>
+    <li><b><span class="en">Normalize</span><span class="zh">正規化</span></b><span class="en">Pad to a fixed length; convert the year with arithmetic.</span><span class="zh">補零到固定長度；以加減運算轉換年份。</span></li>
+    <li><b>Study ID</b><span class="en">The result matches the hospital's own ID format.</span><span class="zh">產出符合該院格式的病例編號。</span></li>
+  </ol>
+
+  <div class="case-body">
+    <div class="block block-wide"><div class="label"><span class="en">Milestones</span><span class="zh">里程碑</span></div><div>
+      <ol class="milestones">
+        <li><span class="en">Split out as its own product line</span><span class="zh">拆分為獨立產品線</span></li>
+        <li><span class="en">Requirements and specs completed</span><span class="zh">完成需求與規格</span></li>
+        <li class="key"><span class="en">Handed to development; about 70% fewer rules expected</span><span class="zh">交付開發，預估規則數減少約 70%</span></li>
+      </ol>
+    </div></div>
+    <div class="block"><div class="label"><span class="en">Problem</span><span class="zh">問題</span></div><div>
+      <p><span class="en">The rule engine could only match patterns and substitute literal text. Labels written with Taiwan's ROC calendar year and serials of varying length needed one rule per year and per serial length, so the rule count multiplied and grew every year, with more chances of ordering mistakes.</span><span class="zh">原本的規則引擎只能做樣式比對與字面替換。以民國年書寫、序號長度不一的標籤，必須為每個年份、每種序號長度各寫一條規則，規則數量因此交叉相乘、逐年增加，排序寫錯的風險也跟著上升。</span></p>
+      <div class="table-wrap"><table class="data">
+        <thead><tr><th><span class="en">Label text (example)</span><span class="zh">標籤文字（範例）</span></th><th>Study ID</th><th><span class="en">What has to happen</span><span class="zh">需要的處理</span></th></tr></thead>
+        <tbody>
+          <tr><td>115-12345</td><td>S2026012345</td><td><span class="en">ROC year 115 → 2026; pad serial to 6 digits</span><span class="zh">民國 115 → 2026；序號補到 6 碼</span></td></tr>
+          <tr><td>115-1234</td><td>S2026001234</td><td><span class="en">Same rule, shorter serial</span><span class="zh">同一條規則，序號較短</span></td></tr>
+        </tbody>
+      </table></div></div></div>
+
+    <div class="block"><div class="label"><span class="en">Approach</span><span class="zh">做法</span></div><div>
+      <p><span class="en">Add two general operators to the rule engine: pad to a fixed length, and add or subtract a constant (for example +1911 for ROC years). One rule then covers every year and every serial length.</span><span class="zh">在規則引擎加入兩個通用運算：補齊到固定長度，以及加減常數（例如民國年 +1911）。一條規則就能涵蓋所有年份與所有序號長度。</span></p>
+      <p><span class="en">It is positioned as a platform capability rather than one hospital's custom rule: any site with ROC-year labels faces the same yearly upkeep, and padding applies to other fixed-format fields too.</span><span class="zh">定位為平台通用能力，而非單一醫院的客製規則：任何標籤使用民國年的院所都有同樣的年度維護負擔，補零也適用於其他固定格式欄位。</span></p></div></div>
+
+    <div class="block"><div class="label"><span class="en">Expected impact</span><span class="zh">預期效益</span></div><div>
+      <ul>
+        <li><span class="en">About <b>70% fewer rules</b> in the current site configuration.</span><span class="zh">現行院所設定檔的規則數<b>約減少 70%</b>。</span></li>
+        <li><span class="en">About <b>80% fewer rules</b> for the new label format arriving in 2027, and <b>no new rules each year</b> after that.</span><span class="zh">2027 年新標籤格式所需規則<b>約減少 80%</b>，之後<b>不需每年新增規則</b>。</span></li>
+      </ul>
+      <p class="source"><span class="en">Estimated from the site's current rule configuration.</span><span class="zh">依該院現行規則設定估算。</span></p></div></div>
+
+    <div class="block"><div class="label"><span class="en">My part</span><span class="zh">我的參與</span></div><div>
+      <ul>
+        <li><span class="en">Decided to split per-site ID conversion out of the OCR app as its own product line.</span><span class="zh">決定把各院編號轉換從 OCR app 拆成獨立產品線。</span></li>
+        <li><span class="en">Defined the two general operators the rule engine needed, and their expected impact.</span><span class="zh">定義規則引擎需要新增的兩項通用運算與預期效益。</span></li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="related">
+    <h2><span class="en">Decisions in this product</span><span class="zh">這個產品裡的決策</span></h2>
+    <div class="cases">
+      <a class="case" href="#case-id-split"><h3><span class="en">Split per-site ID rules out of the OCR app</span><span class="zh">把各院編號規則從 OCR app 拆出來</span></h3></a>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Products"></nav>
+</article>
+
+<!-- ============ PRODUCT: COLON ============ -->
+<article class="view" id="view-product-colon" data-kind="product">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product · Diagnostic AI</span><span class="zh">產品 · 診斷輔助 AI</span></p>
+  <h1 tabindex="-1">aetherAI Biopsy · Colon</h1>
+  <p class="lead"><span class="en">An AI workflow for routine colon biopsies: case triage, lesion heatmaps and pre-filled reports inside the digital pathology platform.</span><span class="zh">為常規大腸切片設計的 AI 流程：在數位病理平台內完成病例分流、病灶熱圖與報告預填。</span></p>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Weakly supervised learning:</b> models train end to end on entire whole-slide images with slide-level labels only, so pathologists never outline lesions. Backbones are pre-trained on pathology images, and the training method builds on the company's published research on gigapixel images. Several models, each at a different magnification, pick up different kinds of tissue features, and a decision layer combines their results into the final category. <b>Class activation maps (CAM)</b> show which regions drove each call, both for pathologists reviewing a case and for checking what the model actually looks at.</span><span class="zh"><b>弱監督學習（weak supervision）：</b>模型以整張全玻片影像端到端訓練，只需玻片層級標註，病理醫師不必圈選病灶。骨幹以病理影像預訓練，訓練方法延伸自公司已發表的超大影像（gigapixel）研究。多個模型分別在不同放大倍率下偵測不同類型的組織特徵，再由判斷邏輯整合各模型結果，推得最終分類。<b>類別活化圖（CAM）</b>呈現每個判斷依據的區域，既供病理醫師檢視，也用來確認模型實際關注的位置。</span></dd></div></dl>
+
+  <ol class="flow" aria-label="Colon biopsy workflow">
+    <li><b><span class="en">Case arrives</span><span class="zh">病例進來</span></b><span class="en">The lab information system triggers AI analysis automatically.</span><span class="zh">由實驗室資訊系統自動觸發 AI 分析。</span></li>
+    <li><b><span class="en">Pre-inference</span><span class="zh">預先推論</span></b><span class="en">Results are ready before the pathologist opens the case.</span><span class="zh">病理醫師開片前，結果已經就緒。</span></li>
+    <li><b><span class="en">Triage</span><span class="zh">分流</span></b><span class="en">The worklist sorts cases by priority, high risk first.</span><span class="zh">工作清單依優先順序排列，高風險優先。</span></li>
+    <li><b><span class="en">Localize</span><span class="zh">定位</span></b><span class="en">Heatmaps highlight lesions, colored by lesion type.</span><span class="zh">熱圖標示病灶，並依病灶類型上色。</span></li>
+    <li><b><span class="en">Act</span><span class="zh">行動</span></b><span class="en">Verify a pre-filled report, or order stains in batch.</span><span class="zh">確認預填報告，或批次開立特殊染色。</span></li>
+  </ol>
+
+  <div class="case-body">
+    <div class="block block-wide"><div class="label"><span class="en">Milestones</span><span class="zh">里程碑</span></div><div>
+      <ol class="milestones">
+        <li><span class="en">Patent application filed (under examination)</span><span class="zh">專利申請送出（審查中）</span></li>
+        <li><span class="en">In test use at a partner hospital</span><span class="zh">合作醫院上線測試</span></li>
+        <li class="key"><span class="en">Model improved as data grew</span><span class="zh">持續擴充資料、優化模型</span></li>
+      </ol>
+    </div></div>
+    <div class="block"><div class="label"><span class="en">Problem</span><span class="zh">問題</span></div><div>
+      <p><span class="en">Colon biopsy volume keeps rising with screening programs and AI-assisted colonoscopy. Yet most biopsies turn out benign or normal, so a large share of expert time goes to confirming negatives.</span><span class="zh">隨著篩檢計畫與 AI 輔助大腸鏡普及，大腸切片量持續上升。但多數切片最後是良性或正常，代表大量專家時間花在確認陰性結果上。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Scope</span><span class="zh">範疇</span></div><div>
+      <p><span class="en">Focused on the lesions that drive follow-up after colonoscopy. The product returns one of 11 final categories: adenocarcinoma, neuroendocrine tumor, high-grade dysplasia, traditional serrated adenoma, sessile serrated lesion with or without dysplasia, villous, tubulovillous or tubular adenoma, hyperplastic polyp, or none of the above.</span><span class="zh">聚焦會影響大腸鏡後續處置的病灶。產品輸出 11 種最終類別之一：腺癌、神經內分泌腫瘤、高度異生、傳統鋸齒狀腺瘤、廣基鋸齒狀病變（併或不併異生）、絨毛狀／管狀絨毛狀／管狀腺瘤、增生性息肉，或不屬於上述類別。</span></p>
+      <p><span class="en">Adenoma subtype follows the same logic pathologists use: the share of villous tissue within the adenoma region, computed by combining two heatmaps.</span><span class="zh">腺瘤亞型的判定沿用病理醫師的邏輯：在腺瘤範圍內計算絨毛組織所佔比例，由兩張熱圖結合算出。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Patent</span><span class="zh">專利</span></div><div>
+      <p><span class="en">Patent pending: an AI-assisted diagnosis method for colon digital pathology images. I helped prepare the application, including the supplementary technical description of datasets, training and inference. Under examination.</span><span class="zh">專利申請中：大腸數位病理影像之人工智慧輔助診斷方法。我協助準備申請文件，包含資料集、訓練與推論流程的技術補充說明，目前審查中。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Performance</span><span class="zh">模型效能</span></div><div>
+      <p><span class="en">Slide-level AUC of about 0.96–1.00 across the five lesion classes, on an internal test set of about 800 slides. This is internal testing, not an external or multi-site validation.</span><span class="zh">5 類病灶的玻片層級 AUC 約 0.96–1.00，測試集為約 800 張玻片的內部資料。此為內部測試，非外部或多中心驗證。</span></p>
+    </div></div>
+
+    <div class="block"><div class="label"><span class="en">Positioning</span><span class="zh">定位</span></div><div>
+      <p><span class="en">Offered as part of the platform rather than a standalone tool, with the message tuned by audience:</span><span class="zh">作為平台的一部分推出，而非獨立販售，並依對象調整訊息：</span></p>
+      <ul>
+        <li><span class="en"><b>Independent labs</b> run high volumes of routine screening across sites, so the pitch is throughput.</span><span class="zh"><b>獨立檢驗所</b>跨據點處理大量常規篩檢，訴求是產能。</span></li>
+        <li><span class="en"><b>Medical centers</b> see more high-risk cases, so the pitch is prioritization and training junior pathologists.</span><span class="zh"><b>醫學中心</b>高風險病例比例較高，訴求是優先排序與年輕醫師的教學。</span></li>
+        <li><span class="en"><b>Pathologists</b> decide adoption, so the pitch is a hands-on demo of real outputs.</span><span class="zh"><b>病理醫師</b>決定是否採用，訴求是實際操作真實輸出。</span></li>
+      </ul></div></div>
+    <div class="block"><div class="label"><span class="en">Platform</span><span class="zh">平台策略</span></div><div>
+      <p><span class="en">Built on a pathology foundation model trained with slide-level labels only, so no region drawing is needed and past diagnoses can serve as labels. That lets hospitals fine-tune on their own slides, and it carried the same approach to <a href="#product-prostate">prostate biopsy</a>.</span><span class="zh">建立在病理基礎模型上，只需玻片層級標註，不必圈選區域，過往診斷結果也能直接當標註。因此醫院可用自家玻片微調，同一套方法也延伸到<a href="#product-prostate">攝護腺切片</a>。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">My part</span><span class="zh">我的參與</span></div><div>
+      <ul>
+        <li><span class="en">Helped prepare the patent application, writing the supplementary technical description of datasets, training and inference.</span><span class="zh">協助專利申請，撰寫資料集、訓練與推論流程的技術補充說明。</span></li>
+        <li><span class="en">Built the product deck and workflow story that sales used to present to the partner hospital and other customers.</span><span class="zh">製作產品簡報與流程敘事，供業務向合作醫院與客戶說明。</span></li>
+        <li><span class="en">Led TFDA regulatory planning, including clinical validation study design.</span><span class="zh">主導 TFDA 法規規劃，包含臨床驗證研究設計。</span></li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="related">
+    <h2><span class="en">Decisions in this product</span><span class="zh">這個產品裡的決策</span></h2>
+    <div class="cases">
+      <a class="case" href="#case-thresholds"><h3><span class="en">Thresholds follow the use case: lower for screening, higher for QC</span><span class="zh">閾值跟著使用情境走：篩檢調低，QC 調高</span></h3></a>
+      <a class="case" href="#case-negative-majority"><h3><span class="en">Spend less pathologist time on benign cases</span><span class="zh">讓良性病例少花醫師時間</span></h3></a>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Products"></nav>
+</article>
+
+<!-- ============ PRODUCT: PROSTATE ============ -->
+<article class="view" id="view-product-prostate" data-kind="product">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product · Diagnostic AI</span><span class="zh">產品 · 診斷輔助 AI</span></p>
+  <h1 tabindex="-1">aetherAI Biopsy · Prostate</h1>
+  <p class="lead"><span class="en">Triage for high-volume, multi-core prostate needle biopsies on H&amp;E slides.</span><span class="zh">為大量、多針的攝護腺穿刺切片（H&amp;E 染色）提供分流。</span></p>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Weakly supervised learning,</b> as in colon: models train on whole-slide images with slide-level labels only, on the company's own backbone pre-trained on pathology images. Two approaches were compared: a Gleason-pattern classification model and an embedding fine-tuned binary model. Heatmaps show the suspicious regions behind each result. The threshold is set for NPV ≥ 0.95, because the tool's job is to safely rule out negative slides.</span><span class="zh"><b>弱監督學習</b>，與大腸相同：模型以全玻片影像訓練，只用玻片層級標註，骨幹採用公司以病理影像預訓練的模型。比較了兩種做法：Gleason 型態分類模型，以及 embedding 微調的二元分類模型。熱圖呈現每個結果背後的可疑區域。閾值以 NPV ≥ 0.95 決定，因為這個工具的任務是安全地排除陰性玻片。</span></dd></div></dl>
+
+  <ol class="flow" aria-label="Prostate biopsy workflow">
+    <li><b><span class="en">Analyze</span><span class="zh">分析</span></b><span class="en">Every slide in the study is analyzed before anyone opens it.</span><span class="zh">病例中每張玻片都在開片前完成分析。</span></li>
+    <li><b><span class="en">Summarize</span><span class="zh">摘要</span></b><span class="en">The worklist shows Suspicious or Not suspicious per study.</span><span class="zh">工作清單顯示每個病例「可疑／不可疑」。</span></li>
+    <li><b><span class="en">Prioritize</span><span class="zh">排序</span></b><span class="en">Suspicious studies are set to Urgent; users can change it.</span><span class="zh">可疑病例自動設為 Urgent，使用者可隨時調整。</span></li>
+    <li><b><span class="en">Group</span><span class="zh">分組</span></b><span class="en">Within a study, suspicious slides are listed first.</span><span class="zh">病例內的玻片清單中，可疑玻片排在最前面。</span></li>
+    <li><b><span class="en">Review</span><span class="zh">檢視</span></b><span class="en">A heatmap marks suspicious regions; each view is logged.</span><span class="zh">熱圖標示可疑區域，每次檢視都有紀錄。</span></li>
+  </ol>
+
+  <div class="case-body">
+    <div class="block block-wide"><div class="label"><span class="en">Milestones</span><span class="zh">里程碑</span></div><div>
+      <ol class="milestones">
+        <li><span class="en">Requirements and specs completed</span><span class="zh">完成需求與規格</span></li>
+        <li><span class="en">Handed to development</span><span class="zh">交付開發</span></li>
+        <li class="key"><span class="en">First model version completed</span><span class="zh">模型第一版完成</span></li>
+      </ol>
+    </div></div>
+    <div class="block"><div class="label"><span class="en">Problem</span><span class="zh">問題</span></div><div>
+      <p><span class="en">One prostate biopsy study holds many cores and many slides. Finding the positive ones is a search task, repeated for every study, and most of the slides searched are negative.</span><span class="zh">一個攝護腺切片病例包含多針、多張玻片。找出陽性玻片是一個搜尋任務，每個病例都要重來一次，而被搜尋的玻片大多是陰性。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">What it does</span><span class="zh">功能</span></div><div>
+      <ul>
+        <li><span class="en"><b>Case triage:</b> suspicious studies surface first, before any slide is opened.</span><span class="zh"><b>病例分流：</b>開片前，可疑病例就排到最前面。</span></li>
+        <li><span class="en"><b>Slide grouping:</b> inside a study, suspicious slides come first.</span><span class="zh"><b>玻片分組：</b>病例內的可疑玻片優先列出。</span></li>
+        <li><span class="en"><b>Heatmap:</b> suspicious regions highlighted, with a legend and a show/hide toggle.</span><span class="zh"><b>熱圖：</b>標示可疑區域，附圖例與顯示／隱藏切換。</span></li>
+        <li><span class="en"><b>Usage history:</b> each user's view of an AI result is recorded for traceability.</span><span class="zh"><b>使用紀錄：</b>記錄每位使用者檢視 AI 結果的情形，以利追溯。</span></li>
+      </ul></div></div>
+    <div class="block"><div class="label"><span class="en">What it doesn't</span><span class="zh">刻意不做</span></div><div>
+      <p><span class="en">The heatmap is not a lesion boundary, and the result is not a Gleason grade. Results are for reference; the pathologist makes the call.</span><span class="zh">熱圖不是病灶邊界，結果也不是 Gleason 分級。結果僅供參考，最終判讀由病理醫師決定。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Performance</span><span class="zh">模型效能</span></div><div>
+      <p><span class="en">Tested on about 2,100 slides in two sets with very different tumor ratios: roughly 300 slides from a clinical site, about half tumor and half non-tumor; and about 1,800 slides from the public PANDA dataset, about 70% tumor. The Gleason-pattern version reaches sensitivity of about 0.95–0.98, specificity of about 0.74–0.92 and AUC around 0.98.</span><span class="zh">在約 2,100 張玻片、兩個腫瘤比例差異很大的測試集上驗證：臨床院所約 300 張，腫瘤與非腫瘤約各半；公開 PANDA 資料集約 1,800 張，約七成是腫瘤。Gleason 型態版本的 Sensitivity 約 0.95–0.98、Specificity 約 0.74–0.92、AUC 約 0.98。</span></p>
+      <p><span class="en">The threshold is set where NPV reaches 0.95 on a validation split. NPV depends on how many slides are positive: the more tumor in the set, the lower the NPV, which is why both test-set ratios are reported. On the two test sets NPV comes out at about 0.94–0.95, slightly higher on the balanced clinical set than on the tumor-heavy public set. For a rule-out triage tool, missing a cancer costs more than an extra look (see <a href="#case-thresholds">threshold strategy</a>).</span><span class="zh">閾值設在驗證集上 NPV 達 0.95 的位置。NPV 會隨陽性比例改變：腫瘤玻片越多，NPV 越低，所以兩個測試集的腫瘤比例都要一併呈現。在兩個測試集上，NPV 約 0.94–0.95；腫瘤與非腫瘤各半的臨床資料集，略高於腫瘤佔多數的公開資料集。作為「排除」型分流工具，漏掉一個癌症的代價高於多看一眼（見<a href="#case-thresholds">閾值策略</a>）。</span></p>
+    </div></div>
+    <div class="block"><div class="label"><span class="en">My part</span><span class="zh">我的參與</span></div><div>
+      <ul>
+        <li><span class="en">Worked with ML R&amp;D to build the model: settled the training, validation and test sets, defined the evaluation metrics, and chose the threshold.</span><span class="zh">與 ML RD 一起把模型做出來：確認訓練、驗證、測試集組成，定義評估指標，決定閾值。</span></li>
+        <li><span class="en">Built the test-set catalog and maintained it with ML R&amp;D.</span><span class="zh">建立測試集清冊，並與 ML RD 共同維護。</span></li>
+        <li><span class="en">Defined the result wording and the stated limits.</span><span class="zh">定義結果用語與限制說明。</span></li>
+        <li><span class="en">Settled the case-level Urgent flow with pathologists.</span><span class="zh">與病理醫師討論，確定病例層級的 Urgent 流程。</span></li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="related">
+    <h2><span class="en">Decisions in this product</span><span class="zh">這個產品裡的決策</span></h2>
+    <div class="cases">
+      <a class="case" href="#case-thresholds"><h3><span class="en">Thresholds follow the use case: lower for screening, higher for QC</span><span class="zh">閾值跟著使用情境走：篩檢調低，QC 調高</span></h3></a>
+      <a class="case" href="#case-model-knows"><h3><span class="en">A triage flag, not a diagnosis</span><span class="zh">定位成分流提示，而不是診斷</span></h3></a>
+      <a class="case" href="#case-testset"><h3><span class="en">A test-set catalog that makes model results traceable</span><span class="zh">建立測試集清冊，讓模型結果可追溯、可比較</span></h3></a>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Products"></nav>
+</article>
+
+<!-- ============ CASE: thresholds by use case (cross-product) ============ -->
+<article class="view" id="view-case-thresholds" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Across products · Threshold strategy</span><span class="zh">跨產品 · 閾值策略</span></p>
+  <h1 tabindex="-1"><span class="en">Thresholds follow the use case: lower for screening, higher for QC</span><span class="zh">閾值跟著使用情境走：篩檢調低，QC 調高</span></h1>
+  <p class="lead"><span class="en">AUC shows how capable a model is. Where to set the threshold is a product decision about which mistake the user can afford.</span><span class="zh">AUC 說明模型的能力有多好；閾值要設在哪裡，則是產品決策，取決於使用者承擔得起哪一種錯誤。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">ROC-AUC measures how well a model separates positives from negatives across every possible threshold. With AUC around 0.98 for prostate and 0.96–1.00 across the colon lesion classes, model capability is not the open question. The open question is where to cut: a lower threshold catches more true cases but raises more false alarms; a higher one does the opposite. The right cut depends on what each product is for.</span><span class="zh">ROC-AUC 衡量的是模型在所有可能閾值下區分陽性與陰性的能力。攝護腺 AUC 約 0.98、大腸各類病灶約 0.96–1.00，模型能力已經足夠好。真正要決定的是閾值切在哪裡：調低會抓到更多真正的病例，但誤報也變多；調高則相反。正確的切點，取決於每個產品的用途。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
+      <div class="compare">
+        <div>
+          <div class="kicker"><span class="en">Colon &amp; prostate biopsy</span><span class="zh">大腸、攝護腺切片</span></div>
+          <h4><span class="en">Screening: set the threshold low</span><span class="zh">篩檢用途：閾值調低</span></h4>
+          <dl>
+            <dt><span class="en">Costlier mistake: missing a cancer</span><span class="zh">代價較高的錯誤：漏掉癌症</span></dt><dd><span class="en">Like a health-check screen, the tool's job is to rule out negatives safely. A false alarm only costs the pathologist an extra look.</span><span class="zh">就像健檢篩檢，工具的任務是安全地排除陰性。誤報只是讓病理醫師多看一眼。</span></dd>
+            <dt><span class="en">Result: high sensitivity and NPV</span><span class="zh">結果：高 Sensitivity 與 NPV</span></dt><dd><span class="en">Prostate's threshold is set for NPV ≥ 0.95, accepting more false positives.</span><span class="zh">攝護腺閾值以 NPV ≥ 0.95 設定，接受較多的偽陽性。</span></dd>
+          </dl>
+        </div>
+        <div class="risk">
+          <div class="kicker">aetherSlide QC</div>
+          <h4><span class="en">Workload: set the threshold high</span><span class="zh">減輕人力：閾值調高</span></h4>
+          <dl>
+            <dt><span class="en">Costlier mistake: a false alarm</span><span class="zh">代價較高的錯誤：誤報</span></dt><dd><span class="en">Labs are short of technicians, and every flag means someone reviews, rescans or pulls a slide.</span><span class="zh">實驗室醫檢師人力短缺，每一個警示都代表有人要複核、重掃或取片。</span></dd>
+            <dt><span class="en">Result: fewer false positives, higher PPV</span><span class="zh">結果：偽陽性減少、PPV 提高</span></dt><dd><span class="en">Flags are fewer and more of them are real, so staff trust the queue instead of ignoring it.</span><span class="zh">警示變少、而且大多是真的，人員才會信任這份清單，而不是直接略過。</span></dd>
+          </dl>
+        </div>
+      </div></div></div>
+    <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
+      <p><span class="en">A low threshold sends more slides for a closer look; a high one lets some minor defects through to the human check that already exists. Both directions are deliberate, and thresholds stay adjustable per site, because the right balance also depends on each lab's case mix and staffing.</span><span class="zh">閾值低，會有更多玻片需要多看一眼；閾值高，部分輕微瑕疵會交給既有的人工檢查把關。兩個方向都是刻意的選擇，而且閾值保留各院可調整的空間，因為最適合的平衡點也取決於各院的病例組成與人力。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">AUC tells you whether the model is good enough. The threshold is set by which mistake the user can least afford.</span><span class="zh">AUC 告訴你模型夠不夠好；閾值則由使用者最承擔不起哪一種錯誤來決定。</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+<!-- ============ CASE: decision layer ============ -->
+<article class="view" id="view-case-decision-layer" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><a href="#product-qc">aetherSlide QC</a> · <span class="en">Architecture</span><span class="zh">產品架構</span></p>
+  <h1 tabindex="-1"><span class="en">Two models, one QC result per slide</span><span class="zh">兩個模型，每張玻片一個 QC 結果</span></h1>
+  <p class="lead"><span class="en">Two independent QC models, one go/no-go screen for lab staff.</span><span class="zh">兩個獨立的 QC 模型，對實驗室人員只呈現一個放行／退件畫面。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">Slide QC combines two detectors. One reads the low-resolution macro image to find tissue that was never scanned. The other reads the full slide image for focus, folds and air bubbles. They started as two separate apps.</span><span class="zh">玻片 QC 由兩個偵測模型組成：一個讀取低解析度的 macro 影像，找出沒被掃到的組織；另一個讀取全玻片影像，找出失焦、摺疊與氣泡。最初它們是兩個獨立的 app。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
+      <p><span class="en">Keep the models technically independent, and give users one QC entry point with one result per slide. The model teams ship on their own schedules; the lab sees a single screen.</span><span class="zh">模型在技術上維持獨立，但對使用者只提供單一 QC 入口、每張玻片一個結果。模型團隊可各自迭代，實驗室看到的是同一個畫面。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Reasoning</span><span class="zh">理由</span></div><div>
+      <p><span class="en">Staff make one go/no-go call per slide. Two screens mean two places to skip. The riskiest failure, a scan missing tissue, looks clean in the slide image and is the easiest one to wave through.</span><span class="zh">實驗室人員對每張玻片只做一次放行／退件判斷。兩個畫面就是兩個可以被略過的地方。風險最高的「組織沒掃完整」在玻片影像上看起來很正常，最容易被直接放行。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
+      <p><span class="en">The merged view has to show which model raised each flag, and the two can disagree on what the problem is. When they do, the slide goes to human review instead of code deciding which model wins.</span><span class="zh">合併後的畫面必須說明是哪個模型提出警示，而且兩者對問題類型的判斷可能不一致。遇到不一致時交由人工複核，而不是在程式裡硬性決定聽哪一個模型。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Models can stay separate behind the scenes. Users should see one result per slide.</span><span class="zh">後端模型可以分開，使用者看到的應該只有一個結果。</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+<!-- ============ CASE: metrics + thresholds ============ -->
+<article class="view" id="view-case-metrics" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><a href="#product-qc">aetherSlide QC</a> · <span class="en">Evaluation</span><span class="zh">模型評估</span></p>
+  <h1 tabindex="-1"><span class="en">Metrics and thresholds set by what happens next</span><span class="zh">依後續處置決定指標與閾值</span></h1>
+  <p class="lead"><span class="en">Each defect leads to a different fix with a different cost, so one accuracy number and one threshold can't serve them all.</span><span class="zh">每種瑕疵對應不同的處置、不同的代價，單一準確率和單一閾值無法同時適用。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">The QC models flag several kinds of defect. Real defects are rare, only a few percent of slides, and at that prevalence accuracy flatters any model and there is no single best threshold. What matters is what a wrong call costs the lab.</span><span class="zh">QC 模型會標出數種瑕疵。真正有瑕疵的玻片只佔幾個百分比，在這種盛行率下，accuracy 會讓任何模型看起來都很好，也沒有所謂最佳閾值。真正重要的是：判斷錯了，實驗室要付出什麼代價。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Metrics</span><span class="zh">指標</span></div><div>
+      <p><span class="en">I chose each defect's headline metric by the action that follows it:</span><span class="zh">我依後續處置，為每種瑕疵選定主要指標：</span></p>
+      <ul>
+        <li><span class="en"><b>Incomplete scan → sensitivity.</b> A miss is silent, because the slide image looks clean.</span><span class="zh"><b>掃描不完整 → Sensitivity。</b>漏掉不會有任何提示，因為玻片影像看起來正常。</span></li>
+        <li><span class="en"><b>Out of focus → region overlap (IoU).</b> Rescans always cover the whole slide, but focus points are added where the image was blurred, so the location has to be right.</span><span class="zh"><b>失焦 → 區域重疊度（IoU）。</b>重掃一定是整片重掃，但會在失焦區域加對焦點，所以失焦的位置必須抓準。</span></li>
+        <li><span class="en"><b>Fold → precision (PPV).</b> A recut is irreversible, so false alarms cost real tissue.</span><span class="zh"><b>摺疊 → 精確度（PPV）。</b>重切無法回頭，誤報會消耗真實組織。</span></li>
+        <li><span class="en"><b>Air bubble → overlap with tissue.</b> A bubble outside tissue is harmless.</span><span class="zh"><b>氣泡 → 與組織的重疊度。</b>落在組織外的氣泡不影響判讀。</span></li>
+      </ul></div></div>
+    <div class="block"><div class="label"><span class="en">Thresholds</span><span class="zh">閾值</span></div><div>
+      <p><span class="en">The default leans toward a higher threshold: labs are short of technicians and every flag is manual work, so fewer false alarms and a higher PPV come first (see <a href="#case-thresholds">threshold strategy</a>). On top of that, two dials adjust it:</span><span class="zh">整體預設偏向調高閾值：醫檢師人力短缺，每個警示都是一次人工作業，所以優先減少誤報、提高 PPV（見<a href="#case-thresholds">閾值策略</a>）。在這個基礎上，再依兩個維度調整：</span></p>
+      <div class="compare">
+        <div>
+          <div class="kicker"><span class="en">Defect class</span><span class="zh">瑕疵類別</span></div>
+          <h4><span class="en">How reversible is the fix?</span><span class="zh">處置可以回頭嗎？</span></h4>
+          <dl>
+            <dt><span class="en">Scan defect → flag more</span><span class="zh">掃描瑕疵 → 寧可多報</span></dt><dd><span class="en">A rescan is automated and cheap.</span><span class="zh">重掃自動化、成本低。</span></dd>
+            <dt><span class="en">Specimen defect → flag less</span><span class="zh">檢體瑕疵 → 寧可少報</span></dt><dd><span class="en">A recut uses up the tissue block.</span><span class="zh">重切會消耗蠟塊。</span></dd>
+          </dl>
+        </div>
+        <div>
+          <div class="kicker"><span class="en">Customer workflow</span><span class="zh">客戶流程</span></div>
+          <h4><span class="en">Who reviews, and how much?</span><span class="zh">誰複核、複核多少？</span></h4>
+          <dl>
+            <dt><span class="en">Full human review → flag more</span><span class="zh">全面人工複核 → 寧可多報</span></dt><dd><span class="en">Someone already checks every slide, so AI is an extra safety net.</span><span class="zh">已經有人逐張檢查，AI 是多一層保險。</span></dd>
+            <dt><span class="en">Sampling → flag less</span><span class="zh">抽樣複核 → 寧可少報</span></dt><dd><span class="en">Each flag means a technician physically pulls a slide.</span><span class="zh">每個警示都代表技術員要實際取片。</span></dd>
+          </dl>
+        </div>
+      </div>
+      <p><span class="en">This turned threshold settings per site into a product requirement rather than a nice-to-have.</span><span class="zh">這讓「各院可調整閾值」成為產品必要需求，而不是加分項。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
+      <p><span class="en">No single score for an executive slide and no fixed precision figure for sales, because precision moves with each site's defect rate. Instead the product commits to an adjustable alert threshold, with the defect rate measured at each deployment.</span><span class="zh">沒有能放進主管簡報的單一分數，業務也沒有固定的精確度數字可引用，因為精確度會隨各院瑕疵率改變。產品改為承諾可調整的警示門檻，並在每次導入時實際測量瑕疵率。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Before choosing a metric or a threshold, ask what the user does after a detection and who pays when it's wrong.</span><span class="zh">選指標和閾值之前先問：偵測到之後使用者要做什麼？判斷錯了誰付出代價？</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+
+
+<!-- ============ CASE: roadmap ============ -->
+<article class="view" id="view-case-roadmap" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><a href="#product-qc">aetherSlide QC</a> · <span class="en">Roadmap</span><span class="zh">路線圖</span></p>
+  <h1 tabindex="-1"><span class="en">QC roadmap: each phase starts only after its validation conditions are met, not on a launch date</span><span class="zh">QC 路線圖：每一階段先達成驗證條件才往下走，不排上線日期</span></h1>
+  <p class="lead"><span class="en">Each phase opens only when set conditions are met, and each capability is labeled by the evidence it actually has.</span><span class="zh">每個階段要達到指定條件才能進入，並依每項功能實際累積的證據標示成熟度。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">The product's capabilities sat at very different maturity. One detector had multi-site validation on simulated failures. Others were running but only had early evidence. Some were designed and not built. A date-based roadmap would have blurred all three into "coming soon".</span><span class="zh">產品各項功能的成熟度差異很大：一個偵測模型已有多中心、模擬失敗情境的驗證；其他模型已在運作但只有初步證據；還有一些只完成設計、尚未開發。用日期排的路線圖，會把這三種狀態全部模糊成「即將推出」。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
+      <p><span class="en">First, label every capability by the evidence it has earned. Then sequence the roadmap in three phases, each opened by a go/no-go gate instead of a date.</span><span class="zh">先依實際累積的證據為每項功能標示成熟度，再把路線圖分成三個階段，每個階段由「放行／不放行」的關卡開啟，而不是日期。</span></p>
+      <div class="tiers">
+        <div><div class="kicker"><span class="en">Phase 1</span><span class="zh">第一階段</span></div><b><span class="en">Detect</span><span class="zh">偵測</span></b><span class="en">The validated detector, the QC work zone, viewer warnings and pathologist flagging.</span><span class="zh">已驗證的偵測模型、QC 工作區、檢視器警示與病理醫師標記。</span><div class="gate"><span class="en">Detection holds its target sensitivity in live use, and the work zone is part of daily routine.</span><span class="zh">偵測在實際使用中維持目標 Sensitivity，且工作區已融入日常流程。</span></div></div>
+        <div><div class="kicker"><span class="en">Phase 2</span><span class="zh">第二階段</span></div><b><span class="en">Trust</span><span class="zh">建立信任</span></b><span class="en">A representative test set, re-measured models, per-class targets at real prevalence.</span><span class="zh">具代表性的測試集、重新測量的模型、在真實盛行率下的各類別目標。</span><div class="gate"><span class="en">A multi-site test set exists, thresholds are set on a separate dataset and then frozen, and every detector meets its target.</span><span class="zh">多中心測試集到位、閾值用另一份獨立資料決定後固定，且每個偵測模型都達標。</span></div></div>
+        <div><div class="kicker"><span class="en">Phase 3</span><span class="zh">第三階段</span></div><b><span class="en">Automate</span><span class="zh">自動化</span></b><span class="en">Threshold and routing settings, the role-based dashboard, one consolidated QC app.</span><span class="zh">閾值與分派設定、角色導向儀表板、整合為單一 QC app。</span><div class="gate"><span class="en">Before any deployment claim: per-site PPV and NPV, measured at that site's prevalence, are acceptable to that customer.</span><span class="zh">對外宣稱任何導入成效之前：在該院盛行率下測得的 PPV 與 NPV，需獲得該客戶接受。</span></div></div>
+      </div></div></div>
+    <div class="block"><div class="label"><span class="en">Claims</span><span class="zh">對外宣稱</span></div><div>
+      <p><span class="en">What the product says publicly follows the same tiers: a simulated validation is labeled as simulated, and a precision (PPV) figure from a test set packed with defective cases is never quoted as field performance, because real labs see far fewer defects.</span><span class="zh">產品對外的說法也依同樣的證據等級：模擬的驗證就標示為模擬；測試集若刻意放進較多瑕疵案例，算出的精確度（PPV）不能當作實際上線的表現引用，因為現場的瑕疵比例低得多。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
+      <p><span class="en">Sales gets no dates to promise. But gate conditions can be agreed today, and dates can't be honestly set until the evidence exists.</span><span class="zh">業務沒有日期可以承諾。但關卡條件今天就能達成共識，而日期在證據出現之前，本來就無法誠實地訂出來。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Write the roadmap as conditions for moving on, not as launch dates.</span><span class="zh">路線圖寫「達到什麼條件才進下一階段」，而不是「哪天上線」。</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+
+<!-- ============ CASE: retrieval (OCR) ============ -->
+<article class="view" id="view-case-retrieval" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><a href="#product-ocr">Slide Label Reader</a> · <span class="en">Problem framing</span><span class="zh">問題重構</span></p>
+  <h1 tabindex="-1"><span class="en">From reading text to matching known studies</span><span class="zh">從辨識文字改成比對既有病例</span></h1>
+  <p class="lead"><span class="en">Matching a label against studies that already exist, instead of reading any text perfectly.</span><span class="zh">把標籤和已存在的病例比對，而不是要求完美辨識任意文字。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">The product was framed as OCR: read the label, output the study ID. That sets the bar at perfect character recognition on handwritten, smudged or oddly printed labels, and one wrong character files the slide in the wrong place.</span><span class="zh">產品原本被定義為 OCR：讀標籤、輸出病例編號。這等於要求在手寫、模糊或印刷不一的標籤上做到完美字元辨識，而錯一個字元，玻片就會歸錯地方。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
+      <p><span class="en">Redefine the problem: find the few most likely studies among those already in the platform, rank them, and let a person confirm.</span><span class="zh">把問題重新定義為：從平台既有的病例中找出最可能的幾個，排序後交給人確認。</span></p>
+      <ul>
+        <li><span class="en"><b>The parent study usually exists.</b> In the lab's workflow, special stains are ordered only after the routine H&amp;E slide is reviewed, so when an IHC slide is scanned its study is already in the system.</span><span class="zh"><b>母病例通常已經存在。</b>在實驗室流程中，特殊染色要等常規 H&amp;E 玻片看過後才會開單，所以 IHC 玻片掃描時，它的病例早已在系統裡。</span></li>
+        <li><span class="en"><b>Past IDs are a format guide.</b> If a site's IDs always end in a letter, an "8" in that position is a misread "A".</span><span class="zh"><b>過往編號就是格式指引。</b>如果某院的編號最後一碼一定是字母，那個位置出現的「8」其實就是誤讀的「A」。</span></li>
+      </ul>
+      <p><span class="en">The first thing to verify became whether existing study data can be queried at scan time, since the whole approach depends on it.</span><span class="zh">因此第一個要驗證的事變成：掃描當下能否查詢既有病例資料，因為整個方法都建立在這點上。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
+      <p><span class="en">Retrieval only works when the study already exists. Slides without a prior study need a different path (see the next case). In exchange, the model's job gets much smaller and errors become a ranking problem a reviewer can catch.</span><span class="zh">候選排序只在病例已存在時有效，沒有既有病例的玻片需要另一條路徑（見下一個案例）。換來的是：模型的任務大幅縮小，錯誤變成確認人員看得出來的排序問題。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Before improving the model, check whether data you already have can make the problem smaller.</span><span class="zh">改善模型之前，先看能不能用手上已有的資料把問題變小。</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+<!-- ============ CASE: human review (OCR) ============ -->
+<article class="view" id="view-case-human-review" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><a href="#product-ocr">Slide Label Reader</a> · <span class="en">Scope &amp; AC</span><span class="zh">範疇與驗收</span></p>
+  <h1 tabindex="-1"><span class="en">Human review is part of the design</span><span class="zh">人工確認是設計的一部分</span></h1>
+  <p class="lead"><span class="en">Two kinds of slides, two acceptance criteria, and a review step designed on purpose.</span><span class="zh">兩種玻片、兩套驗收條件，以及刻意設計的人工確認步驟。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">The product was redefined so that each lab reviews the matches itself. Internally that risked reading as "the AI isn't good enough yet". And a single set of acceptance criteria was being written for every slide type.</span><span class="zh">產品重新定義後，配對結果由各院自行確認。內部容易把這解讀成「AI 還不夠好」。同時，所有玻片類型原本共用同一套驗收條件。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
+      <p><span class="en">Treat human review as a deliberate design choice, and split acceptance criteria by slide type:</span><span class="zh">把人工確認視為刻意的設計選擇，並依玻片類型拆分驗收條件：</span></p>
+      <div class="compare">
+        <div>
+          <div class="kicker">Type A</div>
+          <h4><span class="en">IHC slides with an existing study</span><span class="zh">已有病例的 IHC 玻片</span></h4>
+          <dl>
+            <dt><span class="en">Candidate retrieval</span><span class="zh">候選排序</span></dt><dd><span class="en">Acceptance is about whether the right study ranks at the top.</span><span class="zh">驗收重點是正確病例是否排在最前面。</span></dd>
+          </dl>
+        </div>
+        <div class="risk">
+          <div class="kicker">Type B</div>
+          <h4><span class="en">Cytology, or labels without a data matrix</span><span class="zh">細胞學，或沒有二維碼的標籤</span></h4>
+          <dl>
+            <dt><span class="en">Always reviewed</span><span class="zh">一律人工確認</span></dt><dd><span class="en">Acceptance is about how fast and safely a person can confirm or correct.</span><span class="zh">驗收重點是人能多快、多安全地確認或修正。</span></dd>
+          </dl>
+        </div>
+      </div>
+      <p><span class="en">For customers, review is positioned as a safety and regulatory feature: nothing is filed without a person confirming it.</span><span class="zh">對客戶而言，人工確認被定位成安全與法規上的設計：沒有經過人確認，就不會歸檔。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Quality bar</span><span class="zh">品質門檻</span></div><div>
+      <ul>
+        <li><span class="en"><b>Misread rate before miss rate.</b> A misread can file a slide under the wrong patient; a miss only falls back to manual entry.</span><span class="zh"><b>先看誤讀率，再看漏讀率。</b>誤讀可能把玻片歸到錯誤的病人；漏讀只是退回人工輸入。</span></li>
+        <li><span class="en"><b>A regression benchmark:</b> a fixed set of 166 real slides, re-run after every model or rule change to confirm accuracy hasn't dropped.</span><span class="zh"><b>回歸測試基準（regression benchmark）：</b>固定一組 166 張真實玻片，每次模型或規則有變更都重跑一次，確認準確度沒有退步。</span></li>
+        <li><span class="en"><b>No accuracy target until there is enough data:</b> at least 300 real slides per site and slide type, so the number means something.</span><span class="zh"><b>資料量足夠之前不訂準確率目標：</b>每家院所、每種玻片類型至少要有 300 張實測資料，數字才有參考價值。</span></li>
+      </ul></div></div>
+    <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
+      <p><span class="en">Two sets of criteria to write and test, and a review workload the lab carries. That workload is measured rather than assumed, so the speed of the confirmation screen is itself a product metric.</span><span class="zh">要撰寫和測試兩套驗收條件，而確認的工作量由實驗室承擔。這個工作量要實際測量、不能用假設帶過，因此確認畫面的操作效率本身就是一項產品指標。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">If a person has to confirm the result, design that step as carefully as the model.</span><span class="zh">需要人確認的結果，確認步驟要和模型一樣認真設計。</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+
+<!-- ============ CASE: id split ============ -->
+<article class="view" id="view-case-id-split" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><a href="#product-idconv">ID Converter</a> · <span class="en">Product architecture</span><span class="zh">產品架構</span></p>
+  <h1 tabindex="-1"><span class="en">Split per-site ID rules out of the OCR app</span><span class="zh">把各院編號規則從 OCR app 拆出來</span></h1>
+  <p class="lead"><span class="en">Keeping the OCR app the same for every hospital, and giving site-specific conversion its own product line.</span><span class="zh">讓 OCR app 對每家醫院都一樣，並把各院專屬的轉換規則獨立成另一條產品線。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">Slide Label Reader was being rebuilt as a standalone AI app on an open app standard, with a clean output: the label text as a list of strings. Then a customer needed that text converted into its own study ID format, with rules that differ by hospital and change every year.</span><span class="zh">Slide Label Reader 正被重建為符合開放標準的獨立 AI app，輸出很單純：標籤文字的字串清單。這時客戶需要把這些文字轉成該院的病例編號格式，而轉換規則各院不同、每年還會變。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
+      <p><span class="en">I split ID conversion into its own product line instead of adding it to the OCR app.</span><span class="zh">我把編號轉換拆成獨立的產品線，而不是加進 OCR app。</span></p>
+      <ul>
+        <li><span class="en"><b>OCR app:</b> reads labels the same way at every site; changes when the model or app standard changes.</span><span class="zh"><b>OCR app：</b>在每家醫院都用同樣方式讀標籤；只在模型或 app 標準改變時更新。</span></li>
+        <li><span class="en"><b>ID Converter:</b> holds each site's conversion rules; changes when a hospital's label format changes.</span><span class="zh"><b>ID Converter：</b>保存各院的轉換規則；在醫院標籤格式改變時更新。</span></li>
+      </ul></div></div>
+    <div class="block"><div class="label"><span class="en">Reasoning</span><span class="zh">理由</span></div><div>
+      <p><span class="en">The two parts change for different reasons and at different rates. Mixing them would tie every yearly rule change to an AI app release, and make it unclear whether a wrong ID came from a misread or a misconfigured rule.</span><span class="zh">兩者改變的原因與頻率都不同。混在一起，每年的規則調整都會綁住 AI app 的發版，而且編號出錯時，很難分辨是讀錯字還是規則設錯。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
+      <p><span class="en">One more interface to keep stable between the two, and a sequencing question: where the conversion rules live has to survive the OCR app's configuration redesign, or they'll need rewriting.</span><span class="zh">兩者之間多了一個需要保持穩定的介面，還有排程上的問題：轉換規則放在哪個系統，必須避開 OCR app 設定系統的改版，否則規則得重寫。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Keep what differs by customer separate from what is the same for every customer.</span><span class="zh">把每家客戶都不同的部分，和所有客戶都一樣的部分分開。</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+<!-- ============ CASE: negative majority (colon) ============ -->
+<article class="view" id="view-case-negative-majority" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><a href="#product-colon">Biopsy · Colon</a> · <span class="en">Workflow</span><span class="zh">流程設計</span></p>
+  <h1 tabindex="-1"><span class="en">Spend less pathologist time on benign cases</span><span class="zh">讓良性病例少花醫師時間</span></h1>
+  <p class="lead"><span class="en">Most biopsies are benign. The workflow should spend expert time on the rest.</span><span class="zh">大多數切片是良性的，流程應該把專家時間留給其餘的病例。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">Colon biopsies are common, and most come back benign or normal. Reading every case in arrival order means expert time goes into confirming negatives while the urgent minority waits in the same queue.</span><span class="zh">大腸切片數量多，而且大多是良性或正常。依到件順序逐一判讀，代表專家時間花在確認陰性，而少數緊急病例和它們排在同一個佇列裡。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
+      <p><span class="en">Structure the product around three questions a pathologist answers, from the broadest to the most specific:</span><span class="zh">圍繞病理醫師會依序回答的三個問題來設計產品，由廣到細：</span></p>
+      <ul>
+        <li><span class="en"><b>Which case first?</b> The worklist sorts cases by priority, so high-risk cases surface before anything is opened.</span><span class="zh"><b>先看哪個病例？</b>工作清單依優先順序排列，開片前高風險病例就浮上來。</span></li>
+        <li><span class="en"><b>Where on the slide?</b> Heatmaps colored by lesion type point to the regions that matter.</span><span class="zh"><b>看玻片的哪裡？</b>依病灶類型上色的熱圖，指出值得注意的區域。</span></li>
+        <li><span class="en"><b>What next?</b> Routine cases get a pre-filled report draft; cases that need special stains can be ordered in batch.</span><span class="zh"><b>接下來做什麼？</b>常規病例提供預填報告草稿；需要特殊染色的病例可批次開單。</span></li>
+      </ul>
+      <p><span class="en">The same order became the demo story: case level, then single case, then the action that follows.</span><span class="zh">同樣的順序也成為 demo 的敘事主線：病例層級 → 單一病例 → 後續行動。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
+      <p><span class="en">A pre-filled report can bias the reader, so nothing reaches the final report until the pathologist confirms it. Triage categories also have to be agreed with each site's pathologists, so rollout starts with a discussion to align the criteria, not just an install.</span><span class="zh">預填報告可能讓判讀者先入為主，因此任何內容都要經病理醫師確認後才會進入正式報告。分流類別也必須和各院病理醫師取得共識，所以導入時要先討論、對齊判斷標準，而不是裝好就能用。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Start where experts spend the most time confirming that nothing is wrong.</span><span class="zh">先找出醫師花最多時間在確認「沒問題」的地方，從那裡開始省步驟。</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+<!-- ============ CASE: model knows (prostate) ============ -->
+<article class="view" id="view-case-model-knows" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><a href="#product-prostate">Biopsy · Prostate</a> · <span class="en">UX &amp; claims</span><span class="zh">介面與宣稱</span></p>
+  <h1 tabindex="-1"><span class="en">A triage flag, not a diagnosis</span><span class="zh">定位成分流提示，而不是診斷</span></h1>
+  <p class="lead"><span class="en">The model tells pathologists which slides to look at first. The interface was written so it can't be mistaken for more than that.</span><span class="zh">模型告訴病理醫師該先看哪些玻片。介面的寫法確保它不會被誤認為更多。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">The model outputs two things: a suspicious or not-suspicious result per slide, and a heatmap of the regions that drove it. It does not outline tumors and does not assign a Gleason grade.</span><span class="zh">模型只輸出兩樣東西：每張玻片「可疑／不可疑」的結果，以及影響判斷區域的熱圖。它不會圈出腫瘤範圍，也不會給 Gleason 分級。</span></p>
+      <p><span class="en">The risk is that users read more into it. A yellow area looks like a tumor outline, and a red label looks like a diagnosis.</span><span class="zh">風險在於使用者會解讀得更多：黃色區域看起來像腫瘤輪廓，紅色標籤看起來像診斷結果。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
+      <ul>
+        <li><span class="en"><b>Plain binary wording:</b> "Suspicious for cancer" or "Not suspicious", at study and slide level.</span><span class="zh"><b>直白的二元用語：</b>病例與玻片層級都只顯示「Suspicious for cancer」或「Not suspicious」。</span></li>
+        <li><span class="en"><b>Explicit limits:</b> product copy states the heatmap is not a lesion boundary or a Gleason grade, and results are for reference.</span><span class="zh"><b>明確寫出限制：</b>產品文案直接說明熱圖不是病灶邊界、也不是 Gleason 分級，結果僅供參考。</span></li>
+        <li><span class="en"><b>Defaults the user can override:</b> suspicious studies are set to Urgent automatically, and pathologists can raise or lower priority at any time.</span><span class="zh"><b>可被推翻的預設：</b>可疑病例自動設為 Urgent，病理醫師可隨時調高或調低優先順序。</span></li>
+        <li><span class="en"><b>No silent gaps:</b> result states also cover partial results, not applicable, unavailable and still processing, so a missing result is never read as "not suspicious". The first release shows no raw score.</span><span class="zh"><b>不留模糊空間：</b>結果狀態也涵蓋部分結果、不適用、不可用與處理中，避免沒有結果被誤讀成「不可疑」；首次上線的版本不顯示原始分數。</span></li>
+        <li><span class="en"><b>Traceability:</b> each user's view of an AI result is logged once in History.</span><span class="zh"><b>可追溯：</b>每位使用者檢視 AI 結果的行為，都會在 History 中記錄一次。</span></li>
+      </ul></div></div>
+    <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
+      <p><span class="en">A less eye-catching demo than an overlay showing grades. In exchange, the interface matches what the model actually outputs, and the audit trail shows how AI results were used.</span><span class="zh">demo 效果不如顯示分級的疊圖那麼吸睛。換來的是：介面與模型實際輸出一致，而稽核紀錄能呈現 AI 結果如何被使用。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Show what the model outputs, nothing more. Where a feature could be mistaken for more, say what it isn't.</span><span class="zh">模型輸出什麼，畫面就顯示什麼。容易被誤會的地方，直接寫出它不是什麼。</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+<!-- ============ CASE: test-set catalog (prostate) ============ -->
+<article class="view" id="view-case-testset" data-kind="case">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><a href="#product-prostate">Biopsy · Prostate</a> · <span class="en">Evaluation</span><span class="zh">模型評估</span></p>
+  <h1 tabindex="-1"><span class="en">A test-set catalog that makes model results traceable</span><span class="zh">建立測試集清冊，讓模型結果可追溯、可比較</span></h1>
+  <p class="lead"><span class="en">One maintained record of what each test set contains, which model version ran on it, and at what threshold.</span><span class="zh">用一份持續維護的紀錄，說明每個測試集的組成、跑了哪個模型版本、用了什麼閾值。</span></p>
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
+      <p><span class="en">Model results were reported per experiment. Test-set composition, model version and threshold were recorded in different places, which made it slow to compare versions or trace a reported number back to its source.</span><span class="zh">模型結果以單次實驗為單位回報，測試集組成、模型版本與閾值分散在不同地方，要比較版本或追溯數字來源都很費時。</span></p></div></div>
+    <div class="block"><div class="label"><span class="en">What I built</span><span class="zh">我做了什麼</span></div><div>
+      <p><span class="en">A catalog with three views, which became a shared product document maintained by PM and ML R&amp;D:</span><span class="zh">一份包含三個分頁的清冊，建立後成為 PM 與 ML RD 共同維護的產品文件：</span></p>
+      <ul>
+        <li><span class="en"><b>Slides:</b> one row per slide, 2,115 in all: dataset, case, stain, scanner, file type, ground truth and how it was confirmed, and each model version's call and score.</span><span class="zh"><b>玻片：</b>每張玻片一列，共 2,115 張：資料集、病例、染色、掃描儀、檔案格式、ground truth 及其確認方式，以及每個模型版本的判定與分數。</span></li>
+        <li><span class="en"><b>Models:</b> each version's threshold, how the cut was chosen (NPV ≥ 0.95 on a validation fold) and the inference date.</span><span class="zh"><b>模型：</b>每個版本的閾值、閾值的決定方式（在驗證集上 NPV ≥ 0.95）與推論日期。</span></li>
+        <li><span class="en"><b>Summary:</b> composition and performance computed from the slide rows, with a check that flags blank or invalid fields.</span><span class="zh"><b>摘要：</b>由玻片資料自動計算組成與效能，並有檢查欄位標出空白或不合法的值。</span></li>
+      </ul></div></div>
+    <div class="block"><div class="label"><span class="en">What it enables</span><span class="zh">帶來的改變</span></div><div>
+      <ul>
+        <li><span class="en"><b>Every reported number has a source.</b> Each AUC, sensitivity and specificity traces to a test set, a model version and a threshold.</span><span class="zh"><b>每個數字都有出處。</b>每個 AUC、Sensitivity、Specificity 都能對應到測試集、模型版本與閾值。</span></li>
+        <li><span class="en"><b>Versions are compared at the threshold the product actually uses, not only by AUC.</b> On the clinical-site set, the newer version has the higher AUC (0.994 vs 0.984), but at each version's own threshold it flags 54 of 158 benign slides as suspicious, against 12. For a tool that sets suspicious studies to Urgent, that difference is what users would feel.</span><span class="zh"><b>版本比較看產品實際使用的閾值，而不只看 AUC。</b>在臨床院所資料集上，新版 AUC 較高（0.994 vs 0.984），但在各自的閾值下，新版把 158 張良性玻片中的 54 張判為可疑，舊版是 12 張。對會把可疑病例設為 Urgent 的工具來說，使用者真正感受到的是這個差異。</span></li>
+        <li><span class="en"><b>Claims stay within what the data supports.</b> The clinical-site set uses one scanner type and the scanner is unknown for over half of the public set, so neither supports a claim of robustness across scanners.</span><span class="zh"><b>宣稱不超出資料能支持的範圍。</b>臨床院所資料集只有單一掃描儀，公開資料集有超過一半不知道掃描儀，兩者都無法支持「跨掃描儀穩定」的宣稱。</span></li>
+      </ul></div></div>
+    <div class="block"><div class="label"><span class="en">How it's maintained</span><span class="zh">維護方式</span></div><div>
+      <p><span class="en">Every new model run adds its calls and scores to the slide rows and a threshold row to the model list. PM owns the structure and the composition fields; ML R&amp;D fills in model results and AUCs.</span><span class="zh">每次新的模型推論都要把判定與分數補進玻片資料，並在模型清單新增閾值紀錄。PM 負責清冊結構與組成欄位，ML RD 負責填入模型結果與 AUC。</span></p></div></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">A model number can't be compared unless the test set, model version and threshold are written next to it.</span><span class="zh">模型數字旁邊沒有寫測試集、模型版本和閾值，就不能拿來比較。</span></p></div>
+  </div>
+  <nav class="pager" aria-label="Case studies"></nav>
+</article>
+
+
+
+<!-- ============ SYSTEM: AI product organization ============ -->
+<article class="view" id="view-system">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Working system · Context engineering &amp; harness</span><span class="zh">工作系統 · Context engineering 與 harness</span></p>
+  <h1 tabindex="-1">AI Product Organization</h1>
+  <p class="lead"><span class="en">A Git-based operating system in which AI agents do product work across my portfolio, while the product knowledge outlives any single model or chat.</span><span class="zh">一套以 Git 為基礎的工作系統：AI agent 在其中處理我負責的所有產品，而產品知識不會隨著某個模型或某段對話消失。</span></p>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en">LLM coding agents (Claude Code, Codex) working under a provider-neutral contract; a Node.js runtime with automated tests; Git as both memory and audit trail.</span><span class="zh">LLM agent（Claude Code、Codex）在不綁定工具的工作契約下運作；Node.js runtime 搭配自動化測試；Git 同時作為記憶與稽核紀錄。</span></dd></div></dl>
+
+  <div class="tiers" style="margin-top:36px">
+    <div><div class="kicker"><span class="en">Rules</span><span class="zh">規則</span></div><b>PDM Core</b><span class="en">Roles, authority, autonomy limits, evidence rules, and a methodology library. Shared by every product.</span><span class="zh">角色、決策權、自主邊界、證據規則與方法論庫。所有產品共用。</span></div>
+    <div><div class="kicker"><span class="en">Memory</span><span class="zh">記憶</span></div><b><span class="en">One repo per product</span><span class="zh">每個產品一個 repo</span></b><span class="en">Product context (what is true), work state (what is in progress), and a short brief generated from both.</span><span class="zh">產品脈絡（什麼是真的）、工作狀態（做到哪裡），以及由兩者自動產生的簡短摘要。</span></div>
+    <div><div class="kicker"><span class="en">Execution</span><span class="zh">執行</span></div><b>Runtime</b><span class="en">Picks the right skill for each task, tracks portfolio status and decisions, and runs tests that guard the architecture.</span><span class="zh">依任務選用合適的技能、追蹤產品組合狀態與決策紀錄，並以測試守住系統架構。</span></div>
+  </div>
+  <p class="flow-cap"><span class="en">Roles: I am the decision-maker; AI agents are the assistant team, with a PDM agent coordinating research, design, QA and engineering agents shared across products.</span><span class="zh">角色：我是決策者，AI agent 是助理團隊；由 PDM agent 統籌，研究、設計、QA、工程 agent 跨產品共用。</span></p>
+
+  <div class="case-body">
+    <div class="block"><div class="label"><span class="en">Problem</span><span class="zh">問題</span></div><div>
+      <p><span class="en">AI agents forget between sessions and between tools. Chat memory mixes facts with guesses, so an agent can write a confident spec change from a half-remembered document. Managing several products this way does not scale.</span><span class="zh">AI agent 在不同對話、不同工具之間會失憶。聊天記憶把事實和猜測混在一起，所以 agent 可能憑一份記不清楚的文件，自信地改掉規格。用這種方式管理多個產品無法擴展。</span></p></div></div>
+
+    <div class="block"><div class="label">Context engineering</div><div>
+      <ul>
+        <li><span class="en"><b>One owner per fact.</b> Every fact lives in exactly one file; others link to it.</span><span class="zh"><b>每個事實只有一個擁有者。</b>每個事實只存在一個檔案裡，其他地方用連結引用。</span></li>
+        <li><span class="en"><b>Every statement is labeled</b> as fact, evidence, assumption, hypothesis or decision, with its source and an evidence-strength level from opinion (0) to controlled test (5).</span><span class="zh"><b>每條資訊都有標籤：</b>事實、證據、假設、待驗證假說或決策，附上出處，以及從意見（0）到對照實驗（5）的證據強度。</span></li>
+        <li><span class="en"><b>Work state is never truth.</b> Notes on what's in progress can't assert a product decision; they can only point to one.</span><span class="zh"><b>工作狀態不是事實來源。</b>進度筆記不能自行宣告產品決策，只能指向已記錄的決策。</span></li>
+        <li><span class="en"><b>Load little, on demand.</b> Each session starts from the short brief and reads other sections only when the task needs them.</span><span class="zh"><b>少量、按需載入。</b>每次工作先讀簡短摘要，任務需要時才讀其他段落。</span></li>
+        <li><span class="en"><b>A boundary test for company context:</b> swap one product for another. If a statement stays true, it is company context; if not, it belongs to that product.</span><span class="zh"><b>公司層級脈絡的邊界測試：</b>把一個產品換成另一個，如果敘述仍成立就屬於公司層級，否則屬於該產品。</span></li>
+      </ul></div></div>
+
+    <div class="block"><div class="label">Harness</div><div>
+      <ul>
+        <li><span class="en"><b>Provider-neutral contract.</b> The rules live in one agent file any tool can read, so work can move from one AI tool to another.</span><span class="zh"><b>不綁定特定 AI 工具。</b>規則寫在任何工具都能讀的 agent 檔案裡，工作可以從一個 AI 工具交接到另一個。</span></li>
+        <li><span class="en"><b>Autonomy boundary.</b> The default is to keep working; the agent stops only for a fixed list of reasons.</span><span class="zh"><b>自主邊界。</b>預設是繼續工作，只有在明列的情況下才停下來。</span></li>
+        <li><span class="en"><b>Authority matrix.</b> Vision, positioning, major scope changes and irreversible calls need my approval; the agent must state its disagreement before I decide.</span><span class="zh"><b>決策權矩陣。</b>願景、定位、重大範疇變更與不可逆決策需要我核准；agent 必須在我決定前說出它的反對意見。</span></li>
+        <li><span class="en"><b>Methodology library.</b> A version-pinned library of PM skills that the agent loads for the task at hand, instead of improvising its own method.</span><span class="zh"><b>方法論庫。</b>匯入並鎖定版本的 PM 技能庫，agent 依任務需要載入，而不是自己臨場發明方法。</span></li>
+        <li><span class="en"><b>Derived portfolio view.</b> Each product's status and next action is recomputed from its files, never stored by hand.</span><span class="zh"><b>自動產生的產品組合視圖。</b>每個產品的狀態與下一步都從檔案重新計算，不手動維護。</span></li>
+      </ul></div></div>
+
+    <div class="block"><div class="label"><span class="en">Scale</span><span class="zh">規模</span></div><div>
+      <ul>
+        <li><span class="en">Used to manage every product I was responsible for, from specs and tickets to status and next steps.</span><span class="zh">用來管理我負責的所有產品，從規格、票務到各產品的狀態與下一步。</span></li>
+        <li><span class="en">Covers all the products I managed, with the system itself also run as a product.</span><span class="zh">涵蓋我負責的所有產品，系統本身也當作一個產品管理。</span></li>
+        <li><span class="en">About 250 automated test cases across 17 test files, including checks that the system's architectural rules haven't been broken.</span><span class="zh">17 個測試檔、約 250 個自動化測試案例，包含檢查系統架構規則有沒有被破壞。</span></li>
+        <li><span class="en">A methodology library of 77 PM skills, imported from version-pinned sources and picked automatically by task.</span><span class="zh">77 個 PM 技能組成的方法論庫，從鎖定版本的來源匯入，依任務需要自動選用。</span></li>
+      </ul></div></div>
+
+    <div class="block"><div class="label"><span class="en">Rules from real incidents</span><span class="zh">從實際事件修訂規則</span></div><div>
+      <p><span class="en">When an agent fails in a way that could repeat, the fix goes into the rules it works under, with the incident recorded beside the rule.</span><span class="zh">當 agent 的失誤可能重演，修正就寫進它遵循的規則，並在規則旁記錄當次事件。</span></p>
+      <div class="table-wrap"><table class="data wrap">
+        <thead><tr><th><span class="en">What happened</span><span class="zh">發生了什麼</span></th><th><span class="en">Rule it became</span><span class="zh">變成的規則</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="en">The first pilot run stopped after every step to ask approval for work inside its own mandate.</span><span class="zh">第一次試跑時，agent 每做完一步就停下來，請我核准本來就在它職權內的工作。</span></td><td><span class="en">Keep going by default; stop only for a listed reason.</span><span class="zh">預設繼續工作，只有明列的情況才停下。</span></td></tr>
+          <tr><td><span class="en">A proposed ticket change rested on a half-remembered document and conflicted with a regulatory requirement. It was caught in review.</span><span class="zh">一項票的修改建議依據一份記不清楚的文件，和一項法規需求衝突；在 review 時攔下。</span></td><td><span class="en">Check the product context before any judgment that changes a ticket or spec.</span><span class="zh">任何會改動票或規格的判斷，都要先查產品脈絡。</span></td></tr>
+          <tr><td><span class="en">"No tickets found" came from a query that cannot see tasks shared across lists.</span><span class="zh">「找不到票」的結論，來自一個看不到跨清單共用任務的查詢。</span></td><td><span class="en">An absence counts as evidence only if the query could have seen the thing.</span><span class="zh">查詢方法看得到的前提下，「沒找到」才算證據。</span></td></tr>
+        </tbody>
+      </table></div></div></div>
+
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Keep what the AI knows in files you can read, version and correct, and fix the rules when it fails, not just the output.</span><span class="zh">AI 知道的事要存在能讀、能版控、能修正的檔案裡；AI 出錯時，修正規則，而不只是修正那一次的產出。</span></p></div>
+  </div>
+</article>
+
+<!-- ============ ABOUT ============ -->
+<section class="view" id="view-about">
+  <p class="eyebrow"><span class="en">About</span><span class="zh">關於我</span></p>
+  <h1 tabindex="-1"><span class="en">Harris Chen</span><span class="zh">陳熯賢 Harris Chen</span></h1>
+  <p class="lead"><span class="en">AI product manager with an M.S. in Human Factors &amp; Ergonomics from Virginia Tech and 9+ years across AI, B2B SaaS, consumer software and hardware product management. Most recently I took medical AI products for digital pathology from model to clinical workflow.</span><span class="zh">AI 產品經理，美國維吉尼亞理工大學人因工程碩士，擁有 9 年以上 AI、B2B SaaS、消費性軟體與硬體產品管理經驗。最近一份工作是把數位病理的醫療 AI 產品，從模型一路推進到臨床流程。</span></p>
+
+  <div class="resume-dl" id="resume-dl">
+    <button type="button" class="btn primary" data-file="Harris_Chen_Resume_ZH.pdf"><span class="en">Resume (Chinese) PDF</span><span class="zh">下載中文履歷 PDF</span></button>
+    <button type="button" class="btn" data-file="Harris_Chen_Resume_EN.pdf"><span class="en">Resume (English) PDF</span><span class="zh">下載英文履歷 PDF</span></button>
+    <span class="dl-msg" id="dl-msg" role="status" aria-live="polite"></span>
+  </div>
+
+  <dl class="facts" style="margin-top:36px">
+    <dt><span class="en">Strengths</span><span class="zh">專長</span></dt>
+    <dd><div class="chips">
+      <span><span class="en">AI product management</span><span class="zh">AI 產品管理</span></span>
+      <span><span class="en">Model data &amp; annotation</span><span class="zh">模型資料與標註管理</span></span>
+      <span><span class="en">Model validation &amp; thresholds</span><span class="zh">模型驗證與閾值策略</span></span>
+      <span><span class="en">Human-in-the-loop workflows</span><span class="zh">人機協作流程設計</span></span>
+      <span><span class="en">TFDA regulatory planning</span><span class="zh">TFDA 法規規劃</span></span>
+      <span><span class="en">Agile / Scrum (PSM I)</span><span class="zh">Agile / Scrum（PSM I）</span></span>
+      <span><span class="en">UX research &amp; usability testing</span><span class="zh">UX 研究與易用性測試</span></span>
+      <span><span class="en">AI-assisted PM workflow</span><span class="zh">AI 輔助 PM 工作流</span></span>
+    </div></dd>
+    <dt><span class="en">Tools</span><span class="zh">工具</span></dt>
+    <dd>Figma · ClickUp · GitHub · Firebase · MySQL</dd>
+    <dt><span class="en">Working system</span><span class="zh">工作系統</span></dt>
+    <dd><span class="en">My own <a href="#system">AI Product Organization</a>, a Git-based setup in which AI agents help run product work.</span><span class="zh">自建的 <a href="#system">AI Product Organization</a>，一套以 Git 為基礎、讓 AI agent 協助推進產品工作的系統。</span></dd>
+    <dt><span class="en">Base</span><span class="zh">所在地</span></dt>
+    <dd><span class="en">Taipei, Taiwan. Working languages: Traditional Chinese and English.</span><span class="zh">台灣台北。工作語言：繁體中文、English。</span></dd>
+    <dt><span class="en">Contact</span><span class="zh">聯絡方式</span></dt>
+    <dd><a href="mailto:hanhsienc@gmail.com">hanhsienc@gmail.com</a> · +886 915 022 959</dd>
+  </dl>
+
+  <div class="section-head">
+    <h2><span class="en">Experience</span><span class="zh">經歷</span></h2>
+  </div>
+  <ol class="timeline">
+    <li><div class="when">2026/3 – 2026/11</div><div><h3><span class="en">AI Product Manager · AetherAI</span><span class="zh">AI 產品經理 · 雲象科技</span></h3>
+      <p><span class="en">Owned six product lines for the aetherSlide digital pathology platform, covered in this portfolio: from lab automation and robotics to colon and prostate biopsy AI. Worked with three partner hospitals in Taiwan and Germany on data, annotation and validation, and led TFDA regulatory planning.</span><span class="zh">負責 aetherSlide 數位病理平台的 6 條產品線（即本作品集內容），涵蓋實驗室自動化、機器人到大腸與攝護腺切片 AI。與台灣及德國 3 家合作醫院推動資料、標註與驗證，並主導 TFDA 法規規劃。</span></p></div></li>
+    <li><div class="when">2025/7 – 2026/3</div><div><h3><span class="en">AI Program Manager · 動見科技 (Taiwan branch)</span><span class="zh">AI Program Manager · 動見科技（台灣分公司）</span></h3>
+      <p><span class="en">Drove computer-vision AI solutions for overseas fleet management, from solution definition and feasibility validation to hardware-software delivery. Completed customer validation and secured the company's first order of 2025.</span><span class="zh">推動海外車隊管理的電腦視覺 AI 解決方案，從方案定義、可行性驗證到軟硬整合交付；完成客戶驗證，取得公司 2025 年第一張訂單。</span></p></div></li>
+    <li><div class="when">2024/2 – 2025/7</div><div><h3><span class="en">Product Manager · SG iMED</span><span class="zh">產品經理 · SG iMED</span></h3>
+      <p><span class="en">Owned the roadmap for Hummingbird CMS, a B2B SaaS platform serving 600+ clinics. Introduced Scrum while serving as both Product Owner and Scrum Master, and coordinated a 20-person cross-functional team, including integration with Singapore's Ministry of Health.</span><span class="zh">負責服務 600 多家診所的 B2B SaaS 平台 Hummingbird CMS 的產品路線圖。導入 Scrum 並同時擔任 Product Owner 與 Scrum Master，協調 20 人跨職能團隊，支援與新加坡衛生部的系統整合。</span></p></div></li>
+    <li><div class="when">2022/3 – 2024/1</div><div><h3><span class="en">Software Project Manager · 雲端互動</span><span class="zh">軟體專案經理 · 雲端互動</span></h3>
+      <p><span class="en">Turned client needs into specifications for Windows, iOS and Android software for clients including TSMC, Cooler Master, CEC and TAITRA, leading teams of up to 15.</span><span class="zh">為台積電、酷碼科技、大陸工程、外貿協會等客戶分析需求、撰寫規格，開發 Windows、iOS 與 Android 軟體，帶領最多 15 人的團隊。</span></p></div></li>
+    <li><div class="when">2020/12 – 2021/12</div><div><h3><span class="en">Product Manager · CyberLink</span><span class="zh">產品經理 · 訊連科技</span></h3>
+      <p><span class="en">Managed PowerDirector App (5M MAU), ActionDirector App (500K MAU) and PowerDirector for PC and Mac (1.5M MAU): roadmap, PRDs, user flows and UX metrics, reporting directly to the CEO.</span><span class="zh">負責 PowerDirector App（MAU 500 萬）、ActionDirector App（MAU 50 萬）與 PowerDirector 電腦版（MAU 150 萬）的路線圖、PRD、使用者流程與體驗指標，直接向執行長報告。</span></p></div></li>
+    <li><div class="when">2020/1 – 2020/12</div><div><h3><span class="en">UX Project Manager · 遊石設計</span><span class="zh">UX 專案經理 · 遊石設計</span></h3>
+      <p><span class="en">Led UX research, specs, user flows and usability evaluation for the National Health Insurance and National Fire Agency cloud systems, a Logitech video-conferencing device, and Giant's global website and app.</span><span class="zh">主導健保署、消防署雲端系統、Logitech 視訊會議設備、捷安特全球官網與 App 的 UX 研究、規格、使用者流程與易用性評估。</span></p></div></li>
+    <li><div class="when">2017/1 – 2018/12</div><div><h3><span class="en">Research Associate &amp; Teaching Assistant · Virginia Tech</span><span class="zh">研究助理、教學助理 · 維吉尼亞理工大學</span></h3>
+      <p><span class="en">Usability evaluation and redesign, ethnographic research and eye-tracking studies; full-tuition teaching assistantship for Human Factors Engineering and Occupational Safety.</span><span class="zh">易用性評估與重新設計、民族誌研究、眼動追蹤實驗；以全額學費獎助擔任人因工程與職業安全課程助教。</span></p></div></li>
+    <li><div class="when">2015/6 – 2016/7</div><div><h3><span class="en">Project Manager · MSI</span><span class="zh">專案經理 · 微星科技</span></h3>
+      <p><span class="en">Ran HP and Lenovo projects through EVT, DVT and PVT with manufacturing, AMD and NVIDIA; cut costs by an average of 12% across three projects per quarter.</span><span class="zh">負責 HP 與 Lenovo 專案，協同製造、AMD 與 NVIDIA 完成 EVT、DVT、PVT 驗證；每季 3 個專案平均降低成本 12%。</span></p></div></li>
+    <li><div class="when">2013/6 – 2015/5</div><div><h3><span class="en">Patent Consultant · 銳卓國際專利商標事務所</span><span class="zh">專利顧問 · 銳卓國際專利商標事務所</span></h3>
+      <p><span class="en">Patent drafting and prosecution in Chinese and English, competitor searches, infringement analysis and patent portfolio advice.</span><span class="zh">中英文專利撰寫與答辯、競品調查、侵權鑑定、迴避設計與專利佈局諮詢。</span></p></div></li>
+  </ol>
+
+  <div class="section-head">
+    <h2><span class="en">Education &amp; certification</span><span class="zh">學歷與證照</span></h2>
+  </div>
+  <dl class="facts">
+    <dt>2017 – 2018</dt>
+    <dd><span class="en">M.S., Human Factors &amp; Ergonomics Engineering, Virginia Tech (USA)</span><span class="zh">美國維吉尼亞理工大學 人因工程 碩士</span></dd>
+    <dt>2008 – 2012</dt>
+    <dd><span class="en">B.S., Mechanical Engineering, National Chung Hsing University</span><span class="zh">國立中興大學 機械工程系 學士</span></dd>
+    <dt>2026</dt>
+    <dd><span class="en">Professional Scrum Master I (PSM I), Scrum.org</span><span class="zh">Professional Scrum Master I（PSM I），Scrum.org</span></dd>
+  </dl>
+
+  <div class="section-head">
+    <h2><span class="en">How I work</span><span class="zh">工作方式</span></h2>
+  </div>
+  <div class="block" style="border-top:0;padding-top:0"><div class="label"></div><div>
+    <ul>
+      <li><span class="en">Conclusions first, framed for the audience: ML team, executive or client.</span><span class="zh">結論先行，依對象調整：ML 團隊、主管或客戶。</span></li>
+      <li><span class="en">Challenge assumptions before they produce misleading stakeholder outputs.</span><span class="zh">在假設造成誤導性的對外產出之前先質疑它。</span></li>
+      <li><span class="en">Confirm architecture and naming before writing documents.</span><span class="zh">寫文件之前，先確認架構與命名。</span></li>
+      <li><span class="en">Release the smallest useful version first, and let real usage decide what comes next.</span><span class="zh">先推出最精簡、可用的版本，再讓真實使用情況決定下一步。</span></li>
+    </ul>
+  </div></div>
+</section>
+
+</main>
+
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  /* language */
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l === 'zh' ? 'zh-Hant' : 'en');
+    document.getElementById('btn-en').setAttribute('aria-pressed', String(l === 'en'));
+    document.getElementById('btn-zh').setAttribute('aria-pressed', String(l === 'zh'));
+    try { localStorage.setItem('portfolio-lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('portfolio-lang'); } catch (e) {}
+  if (saved === 'en' || saved === 'zh') setLang(saved);
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+  });
+
+  /* prev / next links, built from DOM order within each kind */
+  function buildPagers(kind) {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.view[data-kind="' + kind + '"]'));
+    function link(v, dir) {
+      var id = v.id.replace('view-', '');
+      var label = dir === 'next'
+        ? '<span class="en">Next</span><span class="zh">下一篇</span>'
+        : '<span class="en">Previous</span><span class="zh">上一篇</span>';
+      return '<a class="' + dir + '" href="#' + id + '"><small>' + label + '</small><span class="t">' + v.querySelector('h1').innerHTML + '</span></a>';
+    }
+    items.forEach(function (v, i) {
+      var p = v.querySelector('.pager');
+      if (!p) return;
+      p.innerHTML = (items[i - 1] ? link(items[i - 1], 'prev') : '<span></span>') + (items[i + 1] ? link(items[i + 1], 'next') : '');
+    });
+  }
+  buildPagers('product');
+  buildPagers('case');
+
+  /* hash routing: #work (home), #about, #product-..., #case-... */
+  function route(initial) {
+    var h = (location.hash || '').replace('#', '') || 'work';
+    var view = document.getElementById('view-' + h) || document.getElementById('view-work');
+    document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('active', v === view); });
+    var key = view.id === 'view-about' ? 'about' : 'work';
+    document.querySelectorAll('nav.main a').forEach(function (a) {
+      if (a.getAttribute('data-nav') === key) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (!initial) {
+      window.scrollTo(0, 0);
+      var h1 = view.querySelector('h1');
+      if (h1) h1.focus({ preventScroll: true });
+    }
+  }
+  window.addEventListener('hashchange', function () { route(false); });
+
+  /* resume PDFs: saved through the downloads capability; plain links if it is unavailable */
+  var dlBox = document.getElementById('resume-dl'), dlMsg = document.getElementById('dl-msg');
+  function say(en, zh) { dlMsg.textContent = root.getAttribute('data-lang') === 'zh' ? zh : en; }
+  function dlReady() { return (window.claude && window.claude.use) ? window.claude.use('downloads') : Promise.resolve(null); }
+  dlBox.querySelectorAll('button[data-file]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var file = btn.getAttribute('data-file');
+      dlReady().then(function (dl) {
+        if (!dl) { window.open(file, '_blank'); return; }
+        return fetch(file).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.blob(); })
+          .then(function (blob) { return dl.save({ filename: file, data: blob }); })
+          .then(function () { say('Saved.', '已下載。'); })
+          .catch(function (err) {
+            var code = err && err.code;
+            if (code === 'declined') { say('', ''); return; }
+            if (code === 'rate_limited') { say('Please try again in a moment.', '請稍後再試一次。'); return; }
+            if (code === 'host_unavailable') { say('Open this page in a browser or on a computer to download.', '請改用瀏覽器或電腦開啟此頁下載。'); return; }
+            say('Download is unavailable here.', '此處無法下載。');
+          });
+      });
+    });
+  });
+  route(true);
+})();
+</script>
+</body>
+</html>
