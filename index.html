@@ -8,8 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a quiet single-column reading site; the one bold moment is a stained-slide QC illustration in the hero.
-   Palette from H&E staining: hematoxylin (indigo ink) and eosin (pink accent). */
+
 :root {
   --bg: #F7F5FA;
   --surface: #FFFFFF;
@@ -916,7 +915,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   <p class="eyebrow"><span class="en">Product · Diagnostic AI</span><span class="zh">產品 · 診斷輔助 AI</span></p>
   <h1 tabindex="-1">aetherAI Biopsy · Prostate</h1>
   <p class="lead"><span class="en">Triage for high-volume, multi-core prostate needle biopsies on H&amp;E slides.</span><span class="zh">為大量、多針的攝護腺穿刺切片（H&amp;E 染色）提供分流。</span></p>
-  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Weakly supervised learning,</b> as in colon: models train on whole-slide images with slide-level labels only, on the company's own backbone pre-trained on pathology images. Two approaches were compared: a Gleason-pattern classification model and an embedding fine-tuned binary model. Heatmaps show the suspicious regions behind each result. The threshold is set for NPV ≥ 0.95, because the tool's job is to safely rule out negative slides.</span><span class="zh"><b>弱監督學習</b>，與大腸相同：模型以全玻片影像訓練，只用玻片層級標註，骨幹採用公司以病理影像預訓練的模型。比較了兩種做法：Gleason 型態分類模型，以及 embedding 微調的二元分類模型。熱圖呈現每個結果背後的可疑區域。閾值以 NPV ≥ 0.95 決定，因為這個工具的任務是安全地排除陰性玻片。</span></dd></div></dl>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Weakly supervised learning,</b> as in colon: models train on whole-slide images with slide-level labels only, on the company's own backbone pre-trained on pathology images. Two approaches were compared: a Gleason-pattern classification model and an embedding fine-tuned binary model. Heatmaps show the suspicious regions behind each result. Thresholds were selected to target NPV ≥ 0.95 on a validation fold; test-set performance must be verified separately. The tool supports prioritization, not diagnostic exclusion.</span><span class="zh"><b>弱監督學習</b>，與大腸相同：模型以全玻片影像訓練，只用玻片層級標註，骨幹採用公司以病理影像預訓練的模型。比較了兩種做法：Gleason 型態分類模型，以及 embedding 微調的二元分類模型。熱圖呈現每個結果背後的可疑區域。閾值以驗證集 NPV ≥ 0.95 為目標，測試集表現須另行確認。工具輔助判讀排序，而非排除診斷。</span></dd></div></dl>
 
   <ol class="flow" aria-label="Prostate biopsy workflow">
     <li><b><span class="en">Analyze</span><span class="zh">分析</span></b><span class="en">Every slide in the study is analyzed before anyone opens it.</span><span class="zh">病例中每張玻片都在開片前完成分析。</span></li>
@@ -946,9 +945,9 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
     <div class="block"><div class="label"><span class="en">What it doesn't</span><span class="zh">刻意不做</span></div><div>
       <p><span class="en">The heatmap is not a lesion boundary, and the result is not a Gleason grade. Results are for reference; the pathologist makes the call.</span><span class="zh">熱圖不是病灶邊界，結果也不是 Gleason 分級。結果僅供參考，最終判讀由病理醫師決定。</span></p></div></div>
     <div class="block"><div class="label"><span class="en">Performance</span><span class="zh">模型效能</span></div><div>
-      <p><span class="en">The model is capable enough (AUC around 0.98). The real product decision is where to set the threshold.</span><span class="zh">模型本身的能力已經足夠（AUC 約 0.98），產品真正要決定的是閾值切在哪裡。</span></p>
+      <p><span class="en">Model selection requires comparing discrimination across datasets and performance at clinically relevant operating points.</span><span class="zh">模型選擇須比較不同資料集的區辨能力，以及符合臨床需求的操作點表現。</span></p>
       <ul>
-        <li><span class="en"><b>The threshold is set to rule out negatives safely.</b> The tool's job is to let pathologists deprioritize slides that are not suspicious, so the cut sits where NPV reaches 0.95 on a validation split. The cost is more false alarms (specificity about 0.74–0.92), but for a triage tool an extra look costs far less than a missed cancer.</span><span class="zh"><b>閾值以「安全排除陰性」為準。</b>這個工具的用途，是讓醫師可以放心把不可疑的玻片往後排，所以閾值設在驗證集上 NPV 達 0.95 的位置。代價是誤報較多（Specificity 約 0.74–0.92），但對分流工具來說，多看一眼的成本遠低於漏掉一個癌症。</span></li>
+        <li><span class="en"><b>The threshold is set to rule out negatives safely.</b> The tool's job is to let pathologists deprioritize slides that are not suspicious, so the cut sits where NPV reaches 0.95 on a validation split. Test-set NPV did not consistently meet this target. Higher sensitivity at the selected operating points came with more false positives, increasing the prioritization workload.</span><span class="zh"><b>閾值以「安全排除陰性」為準。</b>這個工具的用途，是讓醫師可以放心把不可疑的玻片往後排，所以閾值設在驗證集上 NPV 達 0.95 的位置。測試集 NPV 並非皆達此目標；在所選操作點下，較高敏感度伴隨較多誤報，增加優先判讀的工作負擔。</span></li>
         <li><span class="en"><b>Two test sets from different sources, to check generalization.</b> About 300 slides from a clinical site and about 1,800 from the public PANDA dataset, which differ in source and in tumor ratio. Results are close on both: sensitivity about 0.95–0.98 and NPV about 0.94–0.95.</span><span class="zh"><b>用兩個來源不同的測試集，驗證泛化能力。</b>臨床院所約 300 張、公開 PANDA 資料集約 1,800 張，資料來源與腫瘤比例都不同。兩邊結果相近：Sensitivity 約 0.95–0.98，NPV 約 0.94–0.95。</span></li>
       </ul>
       <p class="source"><span class="en">Related: <a href="#case-thresholds">threshold strategy</a>, <a href="#case-testset">test-set catalog</a>.</span><span class="zh">相關決策：<a href="#case-thresholds">閾值策略</a>、<a href="#case-testset">測試集清冊</a>。</span></p>
@@ -1070,7 +1069,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   <p class="lead"><span class="en">AUC shows how capable a model is. Where to set the threshold is a product decision about which mistake the user can afford.</span><span class="zh">AUC 說明模型的能力有多好；閾值要設在哪裡，則是產品決策，取決於使用者承擔得起哪一種錯誤。</span></p>
   <div class="case-body">
     <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
-      <p><span class="en">ROC-AUC measures how well a model separates positives from negatives across every possible threshold. With AUC around 0.98 for prostate and 0.96–1.00 across the colon lesion classes, model capability is not the open question. The open question is where to cut: a lower threshold catches more true cases but raises more false alarms; a higher one does the opposite. The right cut depends on what each product is for.</span><span class="zh">ROC-AUC 衡量的是模型在所有可能閾值下區分陽性與陰性的能力。攝護腺 AUC 約 0.98、大腸各類病灶約 0.96–1.00，模型能力已經足夠好。真正要決定的是閾值切在哪裡：調低會抓到更多真正的病例，但誤報也變多；調高則相反。正確的切點，取決於每個產品的用途。</span></p></div></div>
+      <p><span class="en">ROC-AUC measures how well a model separates positives from negatives across every possible threshold. AUC alone does not establish deployment readiness or cross-site generalization. Within a given model, threshold selection introduces a further trade-off: a lower threshold catches more true cases but raises more false alarms; a higher one does the opposite. The right cut depends on what each product is for.</span><span class="zh">ROC-AUC 衡量的是模型在所有可能閾值下區分陽性與陰性的能力。單靠 AUC 無法確認部署適用性或跨院泛化能力。對同一模型，閾值選擇還涉及以下取捨：調低會抓到更多真正的病例，但誤報也變多；調高則相反。正確的切點，取決於每個產品的用途。</span></p></div></div>
     <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
       <div class="compare">
         <div>
@@ -1078,7 +1077,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
           <h4><span class="en">Screening: set the threshold low</span><span class="zh">篩檢用途：閾值調低</span></h4>
           <dl>
             <dt><span class="en">Costlier mistake: missing a cancer</span><span class="zh">代價較高的錯誤：漏掉癌症</span></dt><dd><span class="en">Like a health-check screen, the tool's job is to rule out negatives safely. A false alarm only costs the pathologist an extra look.</span><span class="zh">就像健檢篩檢，工具的任務是安全地排除陰性。誤報只是讓病理醫師多看一眼。</span></dd>
-            <dt><span class="en">Result: high sensitivity and NPV</span><span class="zh">結果：高 Sensitivity 與 NPV</span></dt><dd><span class="en">Prostate's threshold is set for NPV ≥ 0.95, accepting more false positives.</span><span class="zh">攝護腺閾值以 NPV ≥ 0.95 設定，接受較多的偽陽性。</span></dd>
+            <dt><span class="en">Result: high sensitivity and NPV</span><span class="zh">結果：高 Sensitivity 與 NPV</span></dt><dd><span class="en">Prostate thresholds target NPV ≥ 0.95 on a validation fold; achieved NPV must be checked on independent test data.</span><span class="zh">攝護腺閾值以驗證集 NPV ≥ 0.95 為目標，實際 NPV 須在獨立測試資料確認。</span></dd>
           </dl>
         </div>
         <div class="risk">
@@ -1092,7 +1091,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
       </div></div></div>
     <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
       <p><span class="en">A low threshold sends more slides for a closer look; a high one lets some minor defects through to the human check that already exists. Both directions are deliberate, and thresholds stay adjustable per site, because the right balance also depends on each lab's case mix and staffing.</span><span class="zh">閾值低，會有更多玻片需要多看一眼；閾值高，部分輕微瑕疵會交給既有的人工檢查把關。兩個方向都是刻意的選擇，而且閾值保留各院可調整的空間，因為最適合的平衡點也取決於各院的病例組成與人力。</span></p></div></div>
-    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">AUC tells you whether the model is good enough. The threshold is set by which mistake the user can least afford.</span><span class="zh">AUC 告訴你模型夠不夠好；閾值則由使用者最承擔不起哪一種錯誤來決定。</span></p></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">AUC measures discrimination; validation across relevant datasets and operating points informs model and threshold selection.</span><span class="zh">AUC 衡量區辨能力；模型與閾值的選擇須結合相關資料集及操作點的驗證。</span></p></div>
   </div>
   <nav class="pager" aria-label="Case studies"></nav>
 </article>
@@ -1270,17 +1269,17 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
       <ul>
         <li><span class="en"><b>Slides:</b> one row per slide, 2,115 in all: dataset, case, stain, scanner, file type, ground truth and how it was confirmed, and each model version's call and score.</span><span class="zh"><b>玻片：</b>每張玻片一列，共 2,115 張：資料集、病例、染色、掃片機、檔案格式、ground truth 及其確認方式，以及每個模型版本的判定與分數。</span></li>
         <li><span class="en"><b>Models:</b> each version's threshold, how the cut was chosen (NPV ≥ 0.95 on a validation fold) and the inference date.</span><span class="zh"><b>模型：</b>每個版本的閾值、閾值的決定方式（在驗證集上 NPV ≥ 0.95）與推論日期。</span></li>
-        <li><span class="en"><b>Summary:</b> composition and performance computed from the slide rows, with a check that flags blank or invalid fields.</span><span class="zh"><b>摘要：</b>由玻片資料自動計算組成與效能，並有檢查欄位標出空白或不合法的值。</span></li>
+        <li><span class="en"><b>Summary:</b> composition and confusion-matrix metrics computed from slide rows, with AUC reported by ML R&amp;D and checks for blank or invalid fields.</span><span class="zh"><b>摘要：</b>由玻片資料自動計算組成與混淆矩陣指標，AUC 由 ML RD 填入，並檢查空白或不合法的欄位。</span></li>
       </ul></div></div>
     <div class="block"><div class="label"><span class="en">What it enables</span><span class="zh">帶來的改變</span></div><div>
       <ul>
-        <li><span class="en"><b>Every reported number has a source.</b> Each AUC, sensitivity and specificity traces to a test set, a model version and a threshold.</span><span class="zh"><b>每個數字都有出處。</b>每個 AUC、Sensitivity、Specificity 都能對應到測試集、模型版本與閾值。</span></li>
-        <li><span class="en"><b>Evaluate model trade-offs across datasets and operating points.</b> In a paired slide-level evaluation, the two model versions showed different relative AUC performance across clinical-site and public datasets. At their selected operating thresholds, the model with higher sensitivity also produced more false positives. For a tool that marks suspicious studies as Urgent, model selection must consider missed tumors, unnecessary prioritization and cross-site generalization, rather than AUC alone.</span><span class="zh"><b>跨資料集與操作點評估模型取捨。</b>在相同玻片的配對評估中，兩個模型版本在臨床院所與公開資料集上的 AUC 相對表現並不一致。在各自選定的操作閾值下，敏感度較高的模型也產生較多誤報。對會將可疑病例設為 Urgent 的工具，模型選擇應同時考量腫瘤漏報、不必要的優先處理及跨院所泛化能力，而非只看 AUC。</span></li>
-        <li><span class="en"><b>Claims stay within what the data supports.</b> The clinical-site set uses one scanner type and the scanner is unknown for over half of the public set, so neither supports a claim of robustness across scanners.</span><span class="zh"><b>宣稱不超出資料能支持的範圍。</b>臨床院所資料集只有單一掃片機，公開資料集有超過一半不知道掃片機，兩者都無法支持「跨掃片機穩定」的宣稱。</span></li>
+        <li><span class="en"><b>Every reported number has a source.</b> AUC traces to a test set, model version and prediction scores; sensitivity, specificity and NPV additionally require the operating threshold.</span><span class="zh"><b>每個數字都有出處。</b>AUC 對應測試集、模型版本與預測分數；Sensitivity、Specificity 與 NPV 則另須記錄操作閾值。</span></li>
+        <li><span class="en"><b>Evaluate model trade-offs across datasets and operating points.</b> In a paired slide-level evaluation, the two model versions showed different relative AUC performance across clinical-site and public datasets. At their selected operating thresholds, the model with higher sensitivity also produced more false positives. For a tool that marks suspicious studies as Urgent, model selection must consider missed tumors, unnecessary prioritization and cross-site generalization, rather than AUC alone. The reversal in AUC rankings on the larger public dataset raises a generalization question; possible overfitting or domain shift requires further investigation, including training-data overlap, label quality and matched-sensitivity comparisons.</span><span class="zh"><b>跨資料集與操作點評估模型取捨。</b>在相同玻片的配對評估中，兩個模型版本在臨床院所與公開資料集上的 AUC 相對表現並不一致。在各自選定的操作閾值下，敏感度較高的模型也產生較多誤報。對會將可疑病例設為 Urgent 的工具，模型選擇應同時考量腫瘤漏報、不必要的優先處理及跨院所泛化能力，而非只看 AUC。較大型公開資料集上的 AUC 排名反轉，顯示泛化能力值得進一步驗證；是否涉及過度擬合或資料域差異，仍須檢查訓練資料重疊、標註品質，並在相同敏感度下比較模型。</span></li>
+        <li><span class="en"><b>Claims stay within what the data supports.</b> The clinical-site set records one scanner manufacturer and the scanner is unknown for over half of the public set, so neither supports a claim of robustness across scanners.</span><span class="zh"><b>宣稱不超出資料能支持的範圍。</b>臨床院所資料集僅記錄單一掃片機品牌，公開資料集有超過一半不知道掃片機，兩者都無法支持「跨掃片機穩定」的宣稱。</span></li>
       </ul></div></div>
     <div class="block"><div class="label"><span class="en">How it's maintained</span><span class="zh">維護方式</span></div><div>
       <p><span class="en">Every new model run adds its calls and scores to the slide rows and a threshold row to the model list. PM owns the structure and the composition fields; ML R&amp;D fills in model results and AUCs.</span><span class="zh">每次新的模型推論都要把判定與分數補進玻片資料，並在模型清單新增閾值紀錄。PM 負責清冊結構與組成欄位，ML RD 負責填入模型結果與 AUC。</span></p></div></div>
-    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">A model number can't be compared unless the test set, model version and threshold are written next to it.</span><span class="zh">模型數字旁邊沒有寫測試集、模型版本和閾值，就不能拿來比較。</span></p></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Compare models on shared evaluation data; document model versions, score definitions and operating thresholds where applicable.</span><span class="zh">以共同驗證資料比較模型，並記錄模型版本、分數定義及適用的操作閾值。</span></p></div>
   </div>
   <nav class="pager" aria-label="Case studies"></nav>
 </article>
@@ -1345,7 +1344,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   </div>
 </article>
 
-<!-- ============ EARLIER WORK (from Portfolio 2025) ============ -->
+<!-- ============ EARLIER WORK ============ -->
 <article class="view" id="view-earlier">
   <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
   <p class="eyebrow"><span class="en">Earlier work · 2020–2025</span><span class="zh">更早的作品 · 2020–2025</span></p>
@@ -1562,7 +1561,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
     <dt><span class="en">AI product development</span><span class="zh">AI 產品開發</span></dt>
     <dd><span class="en">Computer vision · Deep learning product management · Edge AI · Model data &amp; annotation · Model evaluation &amp; threshold strategy · Human-in-the-loop workflows</span><span class="zh">電腦視覺 · 深度學習產品管理 · Edge AI · 模型資料與標註 · 模型驗證與閾值策略 · 人機協作流程</span></dd>
     <dt><span class="en">Agentic AI workflows</span><span class="zh">Agentic AI 工作流</span></dt>
-    <dd><span class="en">Context engineering · Agent harness design · PM skill routing · Git-based persistent memory · Human approval boundaries · Multi-agent architecture design (conceptual)</span><span class="zh">Context engineering · Agent harness 設計 · PM 技能路由 · Git 持久化記憶 · 人工核准邊界 · 多 Agent 架構設計（概念設計）</span></dd>
+    <dd><span class="en">Context engineering · Agent harness design · PM skill routing · Git-based persistent memory · Human approval boundaries</span><span class="zh">Context engineering · Agent harness 設計 · PM 技能路由 · Git 持久化記憶 · 人工核准邊界</span></dd>
     <dt><span class="en">Technical implementation</span><span class="zh">技術實作</span></dt>
     <dd><span class="en">AI-assisted development · Node.js / JavaScript · Git / GitHub · Automated testing</span><span class="zh">AI 輔助開發 · Node.js / JavaScript · Git / GitHub · 自動化測試</span></dd>
     <dt><span class="en">Product management &amp; tools</span><span class="zh">產品管理與工具</span></dt>
@@ -1681,26 +1680,14 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   }
   window.addEventListener('hashchange', function () { route(false); });
 
-  /* resume PDFs: saved through the downloads capability; plain links if it is unavailable */
-  function dlReady() { return (window.claude && window.claude.use) ? window.claude.use('downloads') : Promise.resolve(null); }
   document.querySelectorAll('.resume-dl button[data-file]').forEach(function (btn) {
-    var dlMsg = btn.closest('.resume-dl').querySelector('.dl-msg');
-    function say(en, zh) { if (dlMsg) dlMsg.textContent = root.getAttribute('data-lang') === 'zh' ? zh : en; }
     btn.addEventListener('click', function () {
-      var file = btn.getAttribute('data-file');
-      dlReady().then(function (dl) {
-        if (!dl) { window.open(file, '_blank'); return; }
-        return fetch(file).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.blob(); })
-          .then(function (blob) { return dl.save({ filename: file, data: blob }); })
-          .then(function () { say('Saved.', '已下載。'); })
-          .catch(function (err) {
-            var code = err && err.code;
-            if (code === 'declined') { say('', ''); return; }
-            if (code === 'rate_limited') { say('Please try again in a moment.', '請稍後再試一次。'); return; }
-            if (code === 'host_unavailable') { say('Open this page in a browser or on a computer to download.', '請改用瀏覽器或電腦開啟此頁下載。'); return; }
-            say('Download is unavailable here.', '此處無法下載。');
-          });
-      });
+      var a = document.createElement('a');
+      a.href = btn.getAttribute('data-file');
+      a.download = btn.getAttribute('data-file');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     });
   });
   route(true);
