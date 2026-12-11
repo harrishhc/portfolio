@@ -80,7 +80,7 @@ test('specification pagers follow case order in both directions', async ({page})
     }
   }
 });
-test('all specification headings and scenarios switch language', async ({page}) => {
+test('ticket headings retain source format and scenario bodies switch language', async ({page}) => {
   for (const [index, route] of specRoutes.entries()) {
     await page.goto('/#' + route);
     const view = page.locator('#view-' + route);
@@ -89,8 +89,28 @@ test('all specification headings and scenarios switch language', async ({page}) 
       const other = lang === 'en' ? 'zh' : 'en';
       await expect(view.locator('.' + other + ':visible')).toHaveCount(0);
       await expect(view.locator('h1 .' + lang)).toBeVisible();
-      await expect(view.locator('.spec-scenario h4 .' + lang + ':visible')).toHaveCount([9, 16, 5, 6][index]);
-      await expect(view.locator('.spec-scenario p b .' + lang + ':visible')).toHaveCount(3 * [9, 16, 5, 6][index]);
+      await expect(view.locator('.ticket-section h3').filter({hasText: /^Functional Requirements$/})).toHaveCount(index === 1 ? 2 : 1);
+      await expect(view.locator('.spec-scenario h4:visible').filter({hasText: /^Scenario [0-9]{2}$/})).toHaveCount([9, 16, 5, 6][index]);
+      await expect(view.locator('.spec-scenario p > .' + lang + ':visible')).toHaveCount(3 * [9, 16, 5, 6][index]);
+    }
+  }
+});
+
+test('biopsy product pages link to their own specifications', async ({page}) => {
+  const products = {
+    colon: ['spec-colon-phrases', 'spec-colon-history'],
+    prostate: ['spec-prostate-panel', 'spec-prostate-baseline']
+  };
+  for (const [product, routes] of Object.entries(products)) {
+    await page.goto('/#product-' + product);
+    const links = page.locator('.view.active .related-specs a');
+    await expect(links).toHaveCount(routes.length);
+    for (const route of routes) {
+      await page.locator('.view.active .related-specs a[href="#' + route + '"]').click();
+      await expect(page.locator('.view.active')).toHaveAttribute('id', 'view-' + route);
+      await expect(page.locator('.view.active h2').first()).toContainText('Biopsy]');
+      await page.goBack();
+      await expect(page.locator('#view-product-' + product)).toBeVisible();
     }
   }
 });
