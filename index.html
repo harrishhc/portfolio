@@ -412,6 +412,11 @@ p, html[data-lang="zh"] p,
 .source, html[data-lang="zh"] .source,
 .diagram figcaption, .meta.single dd, html[data-lang="zh"] .meta.single dd,
 .facts dd, html[data-lang="zh"] .facts dd, footer.site p { max-width: none; }
+.view[data-kind="spec"] h4 { margin: 1.4em 0 .5em; }
+.view[data-kind="spec"] h4:first-child { margin-top: 0; }
+.view[data-kind="spec"] .spec-scenario + .spec-scenario { margin-top: 1.5em; }
+.view[data-kind="spec"] .spec-scenario p { margin: .25em 0; }
+.view[data-kind="spec"] table.data :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -512,6 +517,14 @@ p, html[data-lang="zh"] p,
     </a>
   </div>
 
+  <div class="section-head"><h2><span class="en">Product Specifications</span><span class="zh">產品規格</span></h2></div>
+  <div class="products" id="spec-cards">
+    <a class="product" href="#spec-prostate-panel"><h3><span class="en">Prostate Biopsy AI Panel &amp; Worklist</span><span class="zh">攝護腺切片 AI 面板與工作清單</span></h3><p><span class="en">Read the study summary before opening a slide, then inspect its classification and suspicious regions.</span><span class="zh">先在工作清單查看病例摘要，再開片檢視個別玻片的分類與可疑區域。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
+    <a class="product" href="#spec-colon-phrases"><h3><span class="en">Colon Biopsy Clinical Quick Phrases</span><span class="zh">大腸切片臨床常用語句</span></h3><p><span class="en">Two specifications connect a read-only Viewer with personal phrase management in AI Settings.</span><span class="zh">兩份規格銜接 Viewer 的唯讀語句與 AI Settings 的個人語句管理。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
+    <a class="product" href="#spec-colon-history"><h3><span class="en">Colon Biopsy History</span><span class="zh">大腸切片 AI 檢視紀錄</span></h3><p><span class="en">Trace who first viewed each AI result while keeping diagnostic text and detailed interactions out of the log.</span><span class="zh">追溯每筆 AI 結果由誰首次檢視，紀錄不含診斷文字與詳細操作行為。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
+    <a class="product" href="#spec-prostate-baseline"><h3><span class="en">Prostate Biopsy ML Cancer Binary Classification Baseline</span><span class="zh">攝護腺切片癌症二元分類模型基準</span></h3><p><span class="en">Define patient-level separation, a locked test set and subgroup reporting before evaluating a baseline model.</span><span class="zh">在評估基準模型前，定義病人層級切分、鎖定測試集與子群報告。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
+  </div>
+
   <div class="section-head">
     <h2><span class="en">Working system</span><span class="zh">工作系統</span></h2>
     <span class="tag">Context engineering · Harness</span>
@@ -548,6 +561,402 @@ p, html[data-lang="zh"] p,
     <div><b><span class="en">Where AI falls short, process and people fill in</span><span class="zh">AI 做不到的，交給流程和人</span></b><span class="en">Don't expect the model to be perfect on its own. Workflow and rules cover its gaps, and people make the key calls: QC flags go through review, and pathologists make the final call on colon and prostate.</span><span class="zh">不期待模型單獨做到完美，而是用流程和規則補足，關鍵判斷留給人：QC 有複核流程、大腸與攝護腺由醫師做最終判斷等等。</span><a class="eg" href="#case-model-knows"><span class="en">Example: prostate AI as a triage flag, with the pathologist deciding →</span><span class="zh">例：攝護腺 AI 只做分流提示，最終由醫師判斷 →</span></a></div>
   </div>
 </section>
+
+<article class="view" id="view-spec-prostate-panel" data-kind="spec">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
+  <h1 tabindex="-1"><span class="en">Prostate Biopsy AI Panel &amp; Worklist</span><span class="zh">攝護腺切片 AI 面板與工作清單</span></h1>
+  <p class="lead"><span class="en">Read the study summary before opening a slide, then inspect its classification and suspicious regions.</span><span class="zh">先在工作清單查看病例摘要，再開片檢視個別玻片的分類與可疑區域。</span></p>
+  <p><span class="en">Portfolio reconstruction based on historical PRDs, tickets and product decisions.</span><span class="zh">依據歷史 PRD、Ticket 與產品決策重建的作品集版本。</span></p>
+  <h2 class="section-head"><span class="en">Demo specification · Viewer V2 and Worklist</span><span class="zh">展示版規格 · Viewer V2 與工作清單</span></h2>
+  <section class="block"><h3 class="label"><span class="en">User story</span><span class="zh">使用者故事</span></h3><div>
+    <p><span class="en">As a pathologist, I want to see the study’s AI summary before opening a slide, then inspect the individual slide’s result and suspicious regions so I can prioritize cases and review tissue of interest.</span><span class="zh">身為病理醫師，我希望開片前先確認病例的 AI 摘要，再於 Viewer 檢視單張玻片的判定與可疑區域，以安排判讀順序並檢視可疑組織。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Business goal</span><span class="zh">商業目標</span></h3><div>
+    <p><span class="en">The proposed collaboration with Hospital XX in Germany pairs hospital-provided data with an AI model developed by aetherAI for the hospital. Phase one integrates binary cancer classification and suspicious regions into the existing aetherSlide reading workflow.</span><span class="zh">與德國 xx醫院洽談合作，由院方提供資料，aetherAI 開發模型並提供給院方。第一階段將癌症二元分類與可疑區域顯示整合進既有 aetherSlide 判讀流程。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Definitions</span><span class="zh">名詞定義</span></h3><div>
+    <p><span class="en">A study is a case containing one or more parts or slides. AI Summary is the study-level result in the Worklist. A suspicious region identifies tissue for review without delineating a precise lesion boundary. History records a user viewing an AI result.</span><span class="zh">Study 是病例，可包含多個 Part 與 Slide。AI Summary 是工作清單中的病例層級結果。可疑區域指出需檢視的組織，無法據以判定精確病灶邊界。History 記錄使用者檢視 AI 結果的行為。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Functional requirements</span><span class="zh">功能需求</span></h3><div>
+    <h4>FR-01 · <span class="en">AI panel</span><span class="zh">AI 面板</span></h4>
+    <p><span class="en">Add an aetherAI-Biopsy-Prostate app tab in Viewer V2. Show the app name and version in its header, History at the top right, and separate Result and Heatmap sections.</span><span class="zh">Viewer V2 提供 aetherAI-Biopsy-Prostate 分頁。頁首顯示 App 名稱與版本，右上角提供 History 按鈕，面板包含 Result 與 Heatmap 區塊。</span></p>
+    <h4>FR-02 · <span class="en">Slide result</span><span class="zh">玻片判定</span></h4>
+    <p><span class="en">AI Result displays “Suspicious for cancer” or “Not suspicious for cancer” for the current slide. Omit model and confidence scores.</span><span class="zh">AI Result 顯示目前玻片的「Suspicious for cancer」或「Not suspicious for cancer」，不顯示模型分數或信心分數。</span></p>
+    <h4>FR-03 · <span class="en">Heatmap</span><span class="zh">熱圖</span></h4>
+    <p><span class="en">Reuse the existing heatmap control. Show any available output by default for either binary result. Label the yellow (#FFFF00) legend “Suspicious region” and toggle visibility with the eye icon. Without output, disable the legend and show “This category was not detected.” on hover. No persistent explanatory text is required.</span><span class="zh">沿用既有熱圖機制。兩種分類結果只要有熱圖就預設顯示。圖例名稱為 Suspicious region，顏色為黃色（#FFFF00），以眼睛圖示切換顯示。有結果但無熱圖時停用圖例，游標移入顯示「This category was not detected.」，不另加常駐說明。</span></p>
+    <h4>FR-04 · <span class="en">History</span><span class="zh">檢視紀錄</span></h4>
+    <p><span class="en">On entering the AI app tab, record the first view per user and AI result. List the current slide’s records newest first with Action (result viewed), AI Summary (slide result at that time), Time and By User. Repeat visits leave the timestamp intact. A new result inferred by a different app version can receive a new record while preserving earlier records. Heatmap toggles add no records. Anyone authorized to view the slide result can see its History. Existing inference execution logs are outside scope.</span><span class="zh">切換至 AI App 分頁時，以使用者與 AI 結果為單位記錄首次檢視。列出目前玻片紀錄，由新至舊顯示 Action（結果檢視）、AI Summary（當時單張玻片結果）、Time、By User。重複檢視保留原時間。不同 App 版本重新推論產生新結果時，可新增紀錄並保留舊紀錄。切換熱圖不新增紀錄。有權檢視該玻片結果者可看 History；既有推論執行紀錄不在範圍內。</span></p>
+    <h4>FR-05 · <span class="en">Worklist AI Summary</span><span class="zh">工作清單 AI 摘要</span></h4>
+    <p><span class="en">Reuse the shared AI Summary field. Any suspicious H&amp;E slide makes the study suspicious. With available results and no suspicious H&amp;E slide, show “Not suspicious for cancer”. Leave the field blank until a result exists.</span><span class="zh">沿用共用 AI Summary 欄位。任一 H&amp;E 玻片可疑，病例即顯示 Suspicious for cancer。已有結果且無可疑 H&amp;E 玻片則顯示 Not suspicious for cancer。尚無結果時留白。</span></p>
+    <h4>FR-06 · <span class="en">Worklist priority</span><span class="zh">工作清單優先順序</span></h4>
+    <p><span class="en">When a new inference result arrives and any H&amp;E slide is suspicious, promote a Normal study to Urgent. Preserve every other priority and allow users to raise or lower priority manually.</span><span class="zh">收到新推論結果且病例中任一 H&amp;E 玻片可疑時，將 Normal 升為 Urgent。其他優先狀態不變，使用者仍可手動調高或調低。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Error handling</span><span class="zh">錯誤處理</span></h3><div>
+    <p><span class="en">Use the existing aetherSlide AI app error handling mechanism.</span><span class="zh">沿用既有 aetherSlide AI App 錯誤處理機制。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Design</span><span class="zh">設計</span></h3><div>
+    <p><span class="en">Reuse the Viewer V2 AI panel. The PRD specifies a single yellow overlay at 40% opacity with no region outline. Figma details await confirmation.</span><span class="zh">沿用 Viewer V2 AI 面板。PRD 指定單一黃色、40% 不透明度且無區域外框。Figma 細節待確認。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Assumptions and scope</span><span class="zh">假設與範圍</span></h3><div>
+    <p><span class="en">Phase one covers binary classification using existing study and slide grouping. The demo excludes Gleason grading, lesion quantification, report generation, Verify, and extra Processing, Unavailable or Partial states. The intended use is research use only (RUO), without an additional RUO label in the UI.</span><span class="zh">第一階段僅提供二元分類，沿用平台的病例與玻片分組。展示版不含 Gleason 分級、病灶量化、報告生成、Verify 或 Processing、Unavailable、Partial 額外狀態。產品定位為研究用途（RUO），介面不另加 RUO 標籤。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Classification and heatmap thresholds</span><span class="zh">分類與熱圖閾值</span></h3><div>
+    <p><span class="en">The PRD sets a lower threshold for the heatmap than for classification. Even a slide classified as “Not suspicious for cancer” can produce a heatmap. The UI checks for actual heatmap output independently of the classification. This is a display requirement; no measured thresholds or validation results are asserted.</span><span class="zh">PRD 設定熱圖閾值低於分類閾值。因此判定為 Not suspicious for cancer 的玻片仍可能有熱圖。介面依實際熱圖產出決定顯示狀態。此為顯示規格，未提供實測閾值或驗證結果。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Acceptance criteria</span><span class="zh">驗收標準</span></h3><div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 01</span><span class="zh">情境 01</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A slide has a binary result</span><span class="zh">玻片已有二元判定</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the pathologist opens the app tab</span><span class="zh">醫師開啟 App 分頁</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">AI Result displays that slide’s classification without a score.</span><span class="zh">AI Result 顯示該玻片的分類且無分數。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 02</span><span class="zh">情境 02</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">Either binary result has heatmap output</span><span class="zh">任一分類結果有熱圖</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the panel opens</span><span class="zh">開啟面板</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the yellow suspicious region is visible by default.</span><span class="zh">預設顯示黃色可疑區域。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 03</span><span class="zh">情境 03</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A slide has no heatmap</span><span class="zh">玻片無熱圖</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the user hovers over the disabled legend</span><span class="zh">游標移入已停用的圖例</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the tooltip reads “This category was not detected.”</span><span class="zh">顯示「This category was not detected.」。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 04</span><span class="zh">情境 04</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A first view is recorded</span><span class="zh">已有首次檢視紀錄</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the user toggles the eye icon</span><span class="zh">使用者切換眼睛圖示</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">visibility changes and the history count stays the same.</span><span class="zh">熱圖顯示狀態改變，紀錄數不變。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 05</span><span class="zh">情境 05</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A permitted user has a slide with several view records</span><span class="zh">有權限者開啟一張有多筆紀錄的玻片</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">they open History</span><span class="zh">查看 History</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">Action, AI Summary at viewing, Time and By User appear newest first for that slide.</span><span class="zh">依時間由新至舊顯示該玻片的 Action、當時的 AI Summary、Time 與 By User。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 06</span><span class="zh">情境 06</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A study has multiple slides</span><span class="zh">病例含多張玻片</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">any H&amp;E result is suspicious</span><span class="zh">任一 H&amp;E 玻片判定可疑</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the Worklist shows “Suspicious for cancer”.</span><span class="zh">工作清單顯示 Suspicious for cancer。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 07</span><span class="zh">情境 07</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A study has no result</span><span class="zh">病例原無結果</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the first result arrives and no H&amp;E slide is suspicious</span><span class="zh">收到首筆結果且無可疑 H&amp;E 玻片</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the previously blank summary reads “Not suspicious for cancer”.</span><span class="zh">原本空白的摘要顯示 Not suspicious for cancer。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 08</span><span class="zh">情境 08</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">Studies have different priorities</span><span class="zh">病例各有不同優先狀態</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">a new result arrives with a suspicious H&amp;E slide</span><span class="zh">收到新結果且有可疑 H&amp;E 玻片</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">only Normal becomes Urgent and users can subsequently adjust priority in either direction.</span><span class="zh">僅 Normal 自動升為 Urgent，之後仍可手動調高或調低。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 09</span><span class="zh">情境 09</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A user has viewed this result</span><span class="zh">使用者已看過該結果</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">they revisit the same result</span><span class="zh">再次檢視相同結果</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the original row and first-view timestamp remain unchanged.</span><span class="zh">不新增紀錄，首次檢視時間不變。</span></p>
+    </div>
+  </div></section>
+  <div class="pager"></div>
+</article>
+
+<article class="view" id="view-spec-colon-phrases" data-kind="spec">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
+  <h1 tabindex="-1"><span class="en">Colon Biopsy Clinical Quick Phrases</span><span class="zh">大腸切片臨床常用語句</span></h1>
+  <p class="lead"><span class="en">Two specifications connect a read-only Viewer with personal phrase management in AI Settings.</span><span class="zh">兩份規格銜接 Viewer 的唯讀語句與 AI Settings 的個人語句管理。</span></p>
+  <p><span class="en">Portfolio reconstruction based on historical PRDs, tickets and product decisions.</span><span class="zh">依據歷史 PRD、Ticket 與產品決策重建的作品集版本。</span></p>
+  <h2 class="section-head"><span class="en">Viewer · Using quick phrases</span><span class="zh">Viewer · 取用常用語句</span></h2>
+  <section class="block"><h3 class="label"><span class="en">User story</span><span class="zh">使用者故事</span></h3><div>
+    <p><span class="en">As a pathologist reviewing an AI result, I want to look up and copy a preset phrase to reduce repeated typing.</span><span class="zh">身為病理醫師，我希望檢視 AI 結果時能快速查找並複製預設語句，以減少重複輸入。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Business goal</span><span class="zh">商業目標</span></h3><div>
+    <p><span class="en">Make phrases easy to retrieve, separate maintenance from reviewing AI results, and support clinical reading without generating case-specific diagnostic text.</span><span class="zh">提升語句取用效率，將維護與 AI 結果檢視分開，維持 AI 輔助判讀定位，避免生成個案診斷文字。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Current behavior</span><span class="zh">原有行為</span></h3><div>
+    <p><span class="en">The original Viewer allowed template editing. Switching options could leave a “(modified)” state, complicating maintenance and making it difficult to reconcile the text with the final report. The revised specification gives physicians ownership of their phrases.</span><span class="zh">原版 Viewer 可直接編輯範本。切換選項可能出現「(modified)」，增加維護複雜度，也難以核對最終報告。後續規格改由醫師維護自己的常用語句。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Functional requirements</span><span class="zh">功能需求</span></h3><div>
+    <h4>FR-01 · <span class="en">Phrase interface</span><span class="zh">語句介面</span></h4>
+    <p><span class="en">Replace Template in Normal Viewer V2 with a dropdown and one read-only free-text field. Manage the text in AI Settings.</span><span class="zh">以選單與單一唯讀文字欄位取代 Normal Viewer V2 的 Template。語句由 AI Settings 管理。</span></p>
+    <h4>FR-02 · <span class="en">Categories</span><span class="zh">語句分類</span></h4>
+    <p><span class="en">Offer ten fixed AI categories: Adenocarcinoma, NET, HGD, Traditional Serrated Adenoma, SSL with Dysplasia, SSL, Hyperplastic Polyp, Villous Adenoma, Tubulovillous Adenoma and Tubular Adenoma. Also offer the fixed Others option and up to five custom phrase templates.</span><span class="zh">提供十個固定 AI 分類：Adenocarcinoma、NET、HGD、Traditional Serrated Adenoma、SSL with Dysplasia、SSL、Hyperplastic Polyp、Villous Adenoma、Tubulovillous Adenoma、Tubular Adenoma。另提供固定 Others 與最多五個自訂語句範本。</span></p>
+    <h4>FR-03 · <span class="en">Initial selection</span><span class="zh">預設選取</span></h4>
+    <p><span class="en">Select the category matching the AI result. Map “None of above” to Others. Display the current user’s saved text for that category.</span><span class="zh">預設選取與 AI 結果對應的分類。「None of above」對應 Others，顯示目前使用者在該分類儲存的文字。</span></p>
+    <h4>FR-04 · <span class="en">Switching phrases</span><span class="zh">切換語句</span></h4>
+    <p><span class="en">Allow switching to any option. Display its text without a “(modified)” state or inline editing.</span><span class="zh">可切換至任一選項並顯示對應文字。不出現「(modified)」，Viewer 不提供編輯。</span></p>
+    <h4>FR-05 · <span class="en">Copy</span><span class="zh">複製</span></h4>
+    <p><span class="en">Copy places the displayed text on the clipboard. The user pastes it into the laboratory information system (LIS) manually. The Viewer never sends it automatically.</span><span class="zh">Copy 將顯示的文字複製到剪貼簿，由使用者自行貼至實驗室資訊系統（LIS）。Viewer 不自動傳送。</span></p>
+    <h4>FR-06 · <span class="en">Personal phrases</span><span class="zh">個人語句</span></h4>
+    <p><span class="en">Show only the signed-in user’s phrases.</span><span class="zh">僅顯示登入者自己的語句。</span></p>
+    <h4>FR-07 · <span class="en">Recording boundaries</span><span class="zh">紀錄範圍</span></h4>
+    <p><span class="en">Do not log selected options, phrase contents or historical text. The independent History feature records the first view of the AI result.</span><span class="zh">不記錄所選項目、語句內容或歷史文字。首次檢視 AI 結果的時間由獨立 History 功能記錄。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Design</span><span class="zh">設計</span></h3><div>
+    <p><span class="en">The earlier Figma design included Verify, a Manually Modify Result modal, and separate Diagnosis and Microscopic Description fields. The revised design uses one read-only free-text field and Copy.</span><span class="zh">原 Figma 設計含 Verify、Manually Modify Result 視窗，以及 Diagnosis、Microscopic Description 雙欄位。後續設計改為單一唯讀文字欄與 Copy。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Assumptions and scope</span><span class="zh">假設與範圍</span></h3><div>
+    <p><span class="en">Physicians maintain their own phrases. The system neither supplies nor generates case-specific diagnostic text. Final diagnosis entry and recording take place in the LIS. Scope is Normal Viewer V2 and excludes Verify, Withdraw, locking and automatic LIS integration.</span><span class="zh">醫師自行維護語句，系統不提供或生成個案診斷文字。正式診斷於 LIS 輸入並記錄。適用 Normal Viewer V2，不包含 Verify、Withdraw、鎖定與自動串接 LIS。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Acceptance criteria</span><span class="zh">驗收標準</span></h3><div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 01</span><span class="zh">情境 01</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A result matches a fixed category</span><span class="zh">結果對應固定分類</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the user opens the Viewer</span><span class="zh">開啟 Viewer</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the matching category and the user’s saved text appear.</span><span class="zh">預設選取該分類並顯示個人已儲存的語句。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 02</span><span class="zh">情境 02</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">The result is “None of above”</span><span class="zh">結果為 None of above</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the panel opens</span><span class="zh">開啟面板</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">Others is selected.</span><span class="zh">預設選取 Others。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 03</span><span class="zh">情境 03</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">The user has saved another phrase</span><span class="zh">使用者已儲存另一個語句</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">they switch to it</span><span class="zh">切換至該項目</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">its text appears without “(modified)”.</span><span class="zh">顯示對應內容且無「(modified)」。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 04</span><span class="zh">情境 04</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A phrase is visible</span><span class="zh">語句已顯示</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the user attempts to type in the field</span><span class="zh">嘗試在欄位內輸入</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">its read-only text remains unchanged.</span><span class="zh">欄位唯讀，內容維持原樣。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 05</span><span class="zh">情境 05</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A phrase is visible</span><span class="zh">語句已顯示</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the user clicks Copy</span><span class="zh">點擊 Copy</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the clipboard contains the displayed text ready for manual pasting.</span><span class="zh">剪貼簿包含顯示的文字，可手動貼上。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 06</span><span class="zh">情境 06</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">Two users have different text for one category</span><span class="zh">兩人於同一分類設定不同文字</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">each opens that category</span><span class="zh">分別開啟該分類</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">each sees only their own phrase.</span><span class="zh">各自只看見自己的語句。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 07</span><span class="zh">情境 07</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A user accesses phrases</span><span class="zh">使用者正在取用語句</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">they select and copy one</span><span class="zh">選取並複製文字</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">neither the selected option nor its contents enter the history.</span><span class="zh">歷史紀錄不含所選項目與內容。</span></p>
+    </div>
+  </div></section>
+  <h2 class="section-head"><span class="en">AI Settings · Managing quick phrases</span><span class="zh">AI Settings · 管理常用語句</span></h2>
+  <section class="block"><h3 class="label"><span class="en">User story</span><span class="zh">使用者故事</span></h3><div>
+    <p><span class="en">As a pathologist, I want to manage personal phrases and use them when reviewing AI results in the Viewer.</span><span class="zh">身為病理醫師，我希望管理自己的常用語句，並於 Viewer 檢視 AI 結果時使用。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Business goal</span><span class="zh">商業目標</span></h3><div>
+    <p><span class="en">Personalize phrase management, move maintenance from the Viewer to AI Settings and support initial setup by a field application engineer (FAE).</span><span class="zh">提供個人化語句管理，將維護從 Viewer 移至 AI Settings，並支援應用工程師（FAE）初始設定。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Functional requirements</span><span class="zh">功能需求</span></h3><div>
+    <h4>FR-01 · <span class="en">Entry point</span><span class="zh">功能入口</span></h4>
+    <p><span class="en">Provide phrase management in aetherAI Colon Biopsy AI Settings.</span><span class="zh">於 aetherAI Colon Biopsy 的 AI Settings 提供常用語句管理。</span></p>
+    <h4>FR-02 · <span class="en">Fixed phrases</span><span class="zh">固定語句</span></h4>
+    <p><span class="en">Provide the ten Viewer categories plus Others. All eleven start with blank content by default.</span><span class="zh">提供 Viewer 的十個分類與 Others，共十一項，預設內容皆為空白。</span></p>
+    <h4>FR-03 · <span class="en">Editing</span><span class="zh">語句編輯</span></h4>
+    <p><span class="en">Each phrase has one free-text field of up to 500 characters. Users can edit and save personal text. Fixed category names cannot be edited.</span><span class="zh">每項提供單一文字欄位，上限 500 字元。使用者可編輯與儲存個人文字，固定分類名稱不可修改。</span></p>
+    <h4>FR-04 · <span class="en">Custom templates</span><span class="zh">自訂範本</span></h4>
+    <p><span class="en">Allow up to five custom templates. Adding one does not create an AI model class.</span><span class="zh">最多新增五個自訂範本；新增範本不會建立新的 AI 模型分類。</span></p>
+    <h4>FR-05 · <span class="en">Personal settings</span><span class="zh">個人設定</span></h4>
+    <p><span class="en">Each user manages only their own phrases. Edits do not affect other users.</span><span class="zh">各使用者僅能管理自己的語句，修改不影響他人。</span></p>
+    <h4>FR-06 · <span class="en">Viewer integration</span><span class="zh">Viewer 整合</span></h4>
+    <p><span class="en">The Viewer reads phrases saved in AI Settings.</span><span class="zh">Viewer 讀取 AI Settings 已儲存的語句。</span></p>
+    <h4>FR-07 · <span class="en">FAE initial setup</span><span class="zh">FAE 初始設定</span></h4>
+    <p><span class="en">Support a one-time FAE import of defaults for the eleven fixed phrases for all users at the hospital. Individuals can edit them afterward. The import mechanism and rules for overwriting existing text remain undefined.</span><span class="zh">FAE 可一次性將十一項固定語句預設內容匯入院內所有使用者，匯入後各人仍可編輯。實際匯入機制與既有內容覆寫規則待定。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Error handling</span><span class="zh">錯誤處理</span></h3><div>
+    <p><span class="en">At the five-template limit, prevent adding a sixth.</span><span class="zh">達到五個自訂範本上限時，禁止新增第六個。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Design</span><span class="zh">設計</span></h3><div>
+    <p><span class="en">Replace the original three-field Figma design with one free-text field per phrase.</span><span class="zh">將原 Figma 三欄設計調整為每項語句單一文字欄位。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Assumptions and scope</span><span class="zh">假設與範圍</span></h3><div>
+    <p><span class="en">Fixed names, five custom templates and 500 characters per phrase define the editing boundaries. Personal phrases are private. The FAE handles initial setup and physicians handle daily maintenance.</span><span class="zh">編輯範圍為固定分類名稱不可改、最多五個自訂範本、每項最多 500 字元。個人語句不跨帳號共享，FAE 負責初始設定，醫師負責日常維護。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Acceptance criteria</span><span class="zh">驗收標準</span></h3><div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 01</span><span class="zh">情境 01</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">No FAE import has occurred</span><span class="zh">未執行 FAE 匯入</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">a user opens settings for the first time</span><span class="zh">首次開啟設定</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">all eleven fixed phrases are blank.</span><span class="zh">十一項固定語句內容皆空白。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 02</span><span class="zh">情境 02</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A user edits a phrase within the limit</span><span class="zh">使用者於字數內修改語句</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">they save and reopen it</span><span class="zh">儲存並再次開啟</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">their saved text appears.</span><span class="zh">顯示修改後內容。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 03</span><span class="zh">情境 03</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A fixed category exists</span><span class="zh">已有固定分類</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the user edits its phrase</span><span class="zh">編輯其語句</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the category name cannot be changed.</span><span class="zh">分類名稱不可改。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 04</span><span class="zh">情境 04</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A phrase exceeds 500 characters</span><span class="zh">語句超過 500 字元</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the user tries to save</span><span class="zh">嘗試儲存</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the over-limit text cannot be saved.</span><span class="zh">超限內容不可儲存。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 05</span><span class="zh">情境 05</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A user has fewer than five custom templates</span><span class="zh">自訂範本未滿五個</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">they add one</span><span class="zh">新增一個</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the new template is available to that user.</span><span class="zh">新範本可供該使用者使用。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 06</span><span class="zh">情境 06</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">Five custom templates already exist</span><span class="zh">已有五個自訂範本</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the user attempts to add a sixth</span><span class="zh">嘗試新增第六個</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the sixth template is blocked.</span><span class="zh">系統阻止新增。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 07</span><span class="zh">情境 07</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">Two users have personal phrases</span><span class="zh">兩人各有個人語句</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">one saves an edit</span><span class="zh">一人修改並儲存</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the other user’s text is unchanged.</span><span class="zh">另一人的文字不變。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 08</span><span class="zh">情境 08</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A user saved text in Settings</span><span class="zh">已在設定儲存文字</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">they select its category in the Viewer</span><span class="zh">在 Viewer 選取其分類</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the saved text appears.</span><span class="zh">顯示已儲存的內容。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 09</span><span class="zh">情境 09</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">The hospital has defaults for all eleven fixed phrases</span><span class="zh">院方備有十一項固定語句的預設內容</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the FAE performs initial import</span><span class="zh">FAE 執行初始匯入</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">all hospital users receive the defaults and can edit their own copies.</span><span class="zh">院內所有使用者取得預設語句，且仍可編輯自己的內容。</span></p>
+    </div>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Regulatory considerations and product decisions</span><span class="zh">法規考量與產品決策</span></h3><div>
+    <p><span class="en">The original Production Phase shipped. I subsequently revised the specification to separate AI-assisted reading from report authorship. The physician owns the wording and records the final diagnosis in the LIS. Release of the revised quick-phrase design has not been confirmed.</span><span class="zh">原始 Production Phase 已上線。之後我重新調整規格，將 AI 輔助判讀與撰寫報告分開。語句由醫師維護，正式診斷由醫師於 LIS 記錄。後續常用語句版本的發布狀態尚未確認。</span></p>
+    <table class="data"><thead><tr><th scope="col"><span class="en">Original Production Phase (released)</span><span class="zh">原始 Production Phase（已上線）</span></th><th scope="col"><span class="en">Revised quick-phrase specification</span><span class="zh">後續常用語句規格</span></th></tr></thead><tbody>
+      <tr><td><span class="en">Diagnosis and Microscopic Description fields</span><span class="zh">Diagnosis 與 Microscopic Description 雙欄位</span></td><td><span class="en">One free-text field</span><span class="zh">單一文字欄位</span></td></tr>
+      <tr><td><span class="en">AI-prefilled diagnostic text</span><span class="zh">AI 自動預填診斷文字</span></td><td><span class="en">User-maintained phrases</span><span class="zh">使用者維護常用語句</span></td></tr>
+      <tr><td><span class="en">Editable in the Viewer</span><span class="zh">Viewer 直接編輯</span></td><td><span class="en">Read-only in the Viewer</span><span class="zh">Viewer 唯讀</span></td></tr>
+      <tr><td><span class="en">Verify and lock</span><span class="zh">Verify 與鎖定</span></td><td><span class="en">Copy to clipboard</span><span class="zh">複製到剪貼簿</span></td></tr>
+      <tr><td><span class="en">Withdraw</span><span class="zh">Withdraw</span></td><td><span class="en">Removed</span><span class="zh">移除</span></td></tr>
+      <tr><td><span class="en">Diagnostic content snapshot</span><span class="zh">診斷內容快照</span></td><td><span class="en">No phrase content recorded</span><span class="zh">不記錄語句內容</span></td></tr>
+      <tr><td><span class="en">Combined reading and report generation</span><span class="zh">整合判讀與報告生成</span></td><td><span class="en">AI-assisted reading and phrase reference</span><span class="zh">AI 輔助判讀與語句參考</span></td></tr>
+    </tbody></table>
+  </div></section>
+  <div class="pager"></div>
+</article>
+
+<article class="view" id="view-spec-colon-history" data-kind="spec">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
+  <h1 tabindex="-1"><span class="en">Colon Biopsy History</span><span class="zh">大腸切片 AI 檢視紀錄</span></h1>
+  <p class="lead"><span class="en">Trace who first viewed each AI result while keeping diagnostic text and detailed interactions out of the log.</span><span class="zh">追溯每筆 AI 結果由誰首次檢視，紀錄不含診斷文字與詳細操作行為。</span></p>
+  <p><span class="en">Portfolio reconstruction based on historical PRDs, tickets and product decisions.</span><span class="zh">依據歷史 PRD、Ticket 與產品決策重建的作品集版本。</span></p>
+  <h2 class="section-head"><span class="en">Normal Viewer V2 · First-view history</span><span class="zh">Normal Viewer V2 · 首次檢視紀錄</span></h2>
+  <section class="block"><h3 class="label"><span class="en">User story</span><span class="zh">使用者故事</span></h3><div>
+    <p><span class="en">As a healthcare administrator, I want to determine whether a user viewed an AI result so I can trace AI use without interrupting reading or retaining diagnostic content.</span><span class="zh">身為醫療機構管理者，我希望確認使用者是否看過 AI 結果，以追溯 AI 使用情況，同時維持既有判讀流程且不保存診斷內容。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Business goal</span><span class="zh">商業目標</span></h3><div>
+    <p><span class="en">Provide a traceable record of AI use, capturing whether and when a result was first viewed. Keep usage history separate from the formal diagnosis.</span><span class="zh">提供可追溯的 AI 使用紀錄，確認是否檢視及首次檢視時間，並與正式診斷紀錄分開。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Current behavior</span><span class="zh">原有行為</span></h3><div>
+    <p><span class="en">The platform already records inference execution time and software version. Those logs are outside this specification.</span><span class="zh">平台已記錄 AI 推論執行時間與軟體版本，既有紀錄不在本規格範圍內。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Functional requirements</span><span class="zh">功能需求</span></h3><div>
+    <h4>FR-01 · <span class="en">First view</span><span class="zh">首次檢視</span></h4>
+    <p><span class="en">Create a record the first time a given user views a given AI result.</span><span class="zh">同一位使用者首次檢視同一 AI 結果時建立一筆紀錄。</span></p>
+    <h4>FR-02 · <span class="en">Record fields</span><span class="zh">紀錄欄位</span></h4>
+    <p><span class="en">Capture study ID and slide ID, time of viewing, viewer account and the AI result as it was at the time of viewing.</span><span class="zh">記錄 Study ID 與 Slide ID、AI 結果檢視時間、檢視者帳號，以及當時之 AI Result。</span></p>
+    <h4>FR-03 · <span class="en">Record identity</span><span class="zh">紀錄單位</span></h4>
+    <p><span class="en">Key each record by AI result and viewing user. Repeat visits neither add rows nor update the first-view time. Re-inference producing a new result creates a distinct result identity.</span><span class="zh">以 AI 結果與檢視者為單位。重複檢視不新增紀錄，也不更新首次檢視時間。重新推論產生的新結果視為不同結果。</span></p>
+    <h4>FR-04 · <span class="en">Excluded data</span><span class="zh">排除資料</span></h4>
+    <p><span class="en">Exclude selected heatmap layers, selected phrase options, phrase text, detailed event types and interaction duration.</span><span class="zh">不記錄所選熱圖圖層、常用語句項目、語句內容、詳細事件類型與互動時長。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Assumptions and scope</span><span class="zh">假設與範圍</span></h3><div>
+    <p><span class="en">History is an AI usage record for Normal Viewer V2, independent of quick phrases. The LIS holds the formal diagnosis. Existing logs cover inference time and version. CSV export, interaction content and dwell time are outside scope.</span><span class="zh">History 是 Normal Viewer V2 的 AI 使用紀錄，獨立於常用語句功能。正式診斷於 LIS 留存。推論時間與版本由既有系統記錄。本規格不含 CSV 匯出、操作內容與停留時間。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Data design considerations</span><span class="zh">資料設計考量</span></h3><div>
+    <p><span class="en">Interaction duration lacks a reliable start and end. Detailed event types lack a defined use case and fine-grained tracking can raise unnecessary surveillance concerns. Capture whether the result was viewed and the first time it was viewed.</span><span class="zh">互動時長缺乏明確起訖點，詳細事件類型也缺乏明確用途。逐步追蹤可能引發不必要的監控疑慮，因此聚焦於是否檢視與首次檢視時間。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Acceptance criteria</span><span class="zh">驗收標準</span></h3><div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 01</span><span class="zh">情境 01</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A user has never viewed a result</span><span class="zh">使用者未檢視過該結果</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">they open it</span><span class="zh">開啟該結果</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">one row captures study and slide IDs, time, account and the AI result at that moment.</span><span class="zh">建立一筆含病例與玻片 ID、時間、帳號及當時之 AI Result 的紀錄。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 02</span><span class="zh">情境 02</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">A first-view row exists</span><span class="zh">已有首次檢視紀錄</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the same person reopens the same result</span><span class="zh">同一人再次開啟同一結果</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">neither the row count nor first-view time changes.</span><span class="zh">紀錄數與首次檢視時間不變。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 03</span><span class="zh">情境 03</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">One user has viewed a result</span><span class="zh">一位使用者已檢視結果</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">a second user first views it</span><span class="zh">第二位使用者首次檢視</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">each user has a separate first-view record.</span><span class="zh">兩人各有一筆首次檢視紀錄。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 04</span><span class="zh">情境 04</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">Re-inference produced a new result for the same slide</span><span class="zh">同一玻片重新推論產生新結果</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">a previous viewer opens it</span><span class="zh">原檢視者開啟新結果</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">the new result receives its own first-view record.</span><span class="zh">為新結果建立獨立的首次檢視紀錄。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 05</span><span class="zh">情境 05</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">An AI result is open</span><span class="zh">已開啟 AI 結果</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the user switches heatmap layers or phrases</span><span class="zh">切換熱圖圖層或語句</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">selected layers, phrase options and phrase text stay out of the log.</span><span class="zh">紀錄不含所選圖層、語句項目與文字。</span></p>
+    </div>
+  </div></section>
+  <div class="pager"></div>
+</article>
+
+<article class="view" id="view-spec-prostate-baseline" data-kind="spec">
+  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
+  <h1 tabindex="-1"><span class="en">Prostate Biopsy ML Cancer Binary Classification Baseline</span><span class="zh">攝護腺切片癌症二元分類模型基準</span></h1>
+  <p class="lead"><span class="en">Define patient-level separation, a locked test set and subgroup reporting before evaluating a baseline model.</span><span class="zh">在評估基準模型前，定義病人層級切分、鎖定測試集與子群報告。</span></p>
+  <p><span class="en">Portfolio reconstruction based on historical PRDs, tickets and product decisions.</span><span class="zh">依據歷史 PRD、Ticket 與產品決策重建的作品集版本。</span></p>
+  <h2 class="section-head"><span class="en">ML specification · Baseline validation</span><span class="zh">機器學習規格 · 基準模型驗證</span></h2>
+  <section class="block"><h3 class="label"><span class="en">Objective</span><span class="zh">目標</span></h3><div>
+    <p><span class="en">Establish a binary cancer classification baseline on prostate biopsy data from Hospital XX in Germany and evaluate first-phase performance on cancer slides.</span><span class="zh">使用德國 xx醫院提供的攝護腺切片資料建立癌症二元分類基準，評估第一階段模型辨識癌症玻片的表現。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Business goal</span><span class="zh">商業目標</span></h3><div>
+    <p><span class="en">Focus phase one on cancer detection. Evaluate an existing model on the hospital’s data and create a comparable baseline for later optimization and product integration.</span><span class="zh">第一階段聚焦癌症辨識，評估既有模型於 xx醫院資料上的表現，建立可比較的基準，供後續優化與產品整合。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Dataset definition</span><span class="zh">資料集定義</span></h3><div>
+    <p><span class="en">Hospital labels T and TS are positive. N is negative. Evaluate T and TS separately.</span><span class="zh">院方標籤 T 與 TS 為陽性，N 為陰性；T 與 TS 須分別評估。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Model input</span><span class="zh">模型輸入</span></h3><div>
+    <p><span class="en">Use only H&amp;E whole-slide images (WSIs) as model inputs. Use AMACR and Ma903 immunohistochemistry (IHC) to confirm labels. Exclude IHC as independent training samples to prevent data leakage.</span><span class="zh">模型僅使用 H&amp;E 全玻片影像（WSI）。AMACR 與 Ma903 免疫組織化學染色（IHC）僅用於確認標籤，不可作為獨立訓練樣本混入，以避免資料洩漏。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Functional requirements</span><span class="zh">功能需求</span></h3><div>
+    <h4>FR-01 · <span class="en">Patient-level split</span><span class="zh">病人層級切分</span></h4>
+    <p><span class="en">Keep every core and slide from one patient in the same partition. Training, validation and test partitions must share no patients. If patient IDs are missing, clarify them with Hospital XX in Germany before splitting. Core-level substitution is prohibited.</span><span class="zh">同一病人的所有穿刺組織與玻片必須在同一組。訓練、驗證、測試之間不得有病人重疊。若缺少 Patient ID，應向 xx醫院確認，不得改以 Core 切分。</span></p>
+    <h4>FR-02 · <span class="en">Independent test set</span><span class="zh">獨立測試集</span></h4>
+    <p><span class="en">Reserve and lock an independent patient-level test set. Exclude it from training, hyperparameter tuning and model selection.</span><span class="zh">保留且鎖定獨立的病人層級測試集，不得用於訓練、超參數調整或模型選擇。</span></p>
+    <h4>FR-03 · <span class="en">Cross-validation</span><span class="zh">交叉驗證</span></h4>
+    <p><span class="en">Use patient-grouped stratified K-fold cross-validation on development data, maintaining patient separation in every fold. A single training/validation split is insufficient.</span><span class="zh">開發資料採依病人分組的分層 K 折交叉驗證，每折維持病人隔離，不只依賴單次訓練／驗證切分。</span></p>
+    <h4>FR-04 · <span class="en">Dataset stratification</span><span class="zh">資料集分層</span></h4>
+    <p><span class="en">Account for T, TS and N when allocating patients. Include TS in training and avoid concentrating all TS in the test set. Report T- and TS-group sensitivity separately.</span><span class="zh">分組時考量 T、TS、N 分布。不可將所有 TS 排除於訓練，也不可全部集中於測試集。分別報告 T 與 TS 子群敏感度。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Evaluation metrics</span><span class="zh">評估指標</span></h3><div>
+    <p><span class="en">Report AUROC, sensitivity, specificity, confidence intervals and a confusion matrix with TP, TN, FP and FN. Report sensitivity for T and TS separately. Pair sensitivity and specificity with their operating threshold. Accuracy alone is insufficient.</span><span class="zh">報告 AUROC、敏感度、特異度、信賴區間，以及含 TP、TN、FP、FN 的混淆矩陣。分別報告 T 與 TS 敏感度，並標明敏感度與特異度所對應的操作閾值。不可僅用準確率評估。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Deliverables</span><span class="zh">交付項目</span></h3><div>
+    <p><span class="en">Deliver a cancer binary classification baseline, dataset split and per-partition distributions, and a model evaluation report with the confusion matrix, metrics, confidence intervals, T/TS subgroup evaluation and operating threshold.</span><span class="zh">交付癌症二元分類基準、資料切分與各組分布，以及包含混淆矩陣、評估指標、信賴區間、T／TS 子群評估與操作閾值的模型報告。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Assumptions and scope</span><span class="zh">假設與範圍</span></h3><div>
+    <p><span class="en">The hospital supplies T, TS and N labels. IHC supports label confirmation only. Deliberately balanced samples do not estimate real-world clinical prevalence. Gleason grading is excluded. These are validation requirements; training and experimental results are unconfirmed.</span><span class="zh">T、TS、N 標籤由 xx醫院提供，IHC 僅用於確認標籤。刻意平衡的樣本不能代表真實臨床盛行率。範圍不含 Gleason 分級。此為驗證規格，未確認模型訓練或實驗已完成。</span></p>
+  </div></section>
+  <section class="block"><h3 class="label"><span class="en">Acceptance criteria</span><span class="zh">驗收標準</span></h3><div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 01</span><span class="zh">情境 01</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">Patient identifiers are available</span><span class="zh">已取得病人識別碼</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the partitions are audited</span><span class="zh">稽核資料分組</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">no patient occurs across training, validation or test partitions.</span><span class="zh">訓練、驗證、測試之間沒有病人重疊。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 02</span><span class="zh">情境 02</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">H&amp;E and IHC slides are available</span><span class="zh">有 H&amp;E 與 IHC 玻片</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">model inputs are assembled</span><span class="zh">整理模型輸入</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">inputs contain H&amp;E only and IHC serves solely to confirm labels.</span><span class="zh">僅納入 H&amp;E，IHC 僅供確認標籤。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 03</span><span class="zh">情境 03</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">Patient groups are defined</span><span class="zh">已定義病人分組</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the evaluation protocol is reviewed</span><span class="zh">審查評估流程</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">a locked independent test set is reserved and development uses patient-grouped stratified K-fold.</span><span class="zh">保留鎖定的獨立測試集，開發資料採病人分組的分層 K 折。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 04</span><span class="zh">情境 04</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">T, TS and N labels are present</span><span class="zh">已有 T、TS、N 標籤</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the evaluation report is reviewed</span><span class="zh">審查評估報告</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">it lists each partition’s label distribution and separate T and TS sensitivities.</span><span class="zh">列出各分組標籤分布及 T、TS 個別敏感度。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 05</span><span class="zh">情境 05</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">Baseline evaluation is reported</span><span class="zh">提交基準評估</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">reviewers inspect the metrics</span><span class="zh">審查指標</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">they can find AUROC, TP/TN/FP/FN, confidence intervals and sensitivity and specificity at the stated operating threshold.</span><span class="zh">可找到 AUROC、TP／TN／FP／FN、信賴區間，以及指定操作閾值下的敏感度與特異度。</span></p>
+    </div>
+    <div class="spec-scenario"><h4><span class="en">Scenario 06</span><span class="zh">情境 06</span></h4>
+      <p><b><span class="en">Given</span><span class="zh">前提</span></b> <span class="en">The dataset was deliberately balanced</span><span class="zh">資料集刻意平衡</span></p>
+      <p><b><span class="en">When</span><span class="zh">當</span></b> <span class="en">the report describes its composition</span><span class="zh">報告描述樣本組成</span></p>
+      <p><b><span class="en">Then</span><span class="zh">則</span></b> <span class="en">it explains why sample frequencies cannot represent real clinical prevalence.</span><span class="zh">說明樣本比例無法代表真實臨床盛行率的原因。</span></p>
+    </div>
+  </div></section>
+  <div class="pager"></div>
+</article>
 
 <!-- ============ PRODUCT: AETHERBOT ============ -->
 <article class="view" id="view-product-bot" data-kind="product">
@@ -1687,11 +2096,16 @@ p, html[data-lang="zh"] p,
     items.forEach(function (v, i) {
       var p = v.querySelector('.pager');
       if (!p) return;
+      if (kind === 'spec') {
+        p.innerHTML = link(items[(i + items.length - 1) % items.length], 'prev') + link(items[(i + 1) % items.length], 'next');
+        return;
+      }
       p.innerHTML = (items[i - 1] ? link(items[i - 1], 'prev') : '<span></span>') + (items[i + 1] ? link(items[i + 1], 'next') : '');
     });
   }
   buildPagers('product');
   buildPagers('case');
+  buildPagers('spec');
 
   /* hash routing: #work (home), #about, #product-..., #case-... */
   function route(initial) {

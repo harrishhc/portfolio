@@ -54,3 +54,43 @@ test('resume downloads', async ({page}) => {
     }
   }
 });
+
+const specRoutes = [
+  'spec-prostate-panel', 'spec-colon-phrases', 'spec-colon-history', 'spec-prostate-baseline'
+];
+test('specification cards open every case and return home', async ({page}) => {
+  await page.goto('/#work');
+  for (const route of specRoutes) {
+    await page.locator('#spec-cards a[href="#' + route + '"]').click();
+    const view = page.locator('#view-' + route);
+    await expect(view).toBeVisible();
+    await view.locator('.back').click();
+    await expect(page.locator('#view-work')).toBeVisible();
+  }
+});
+test('specification pagers follow case order in both directions', async ({page}) => {
+  await page.goto('/#' + specRoutes[0]);
+  for (const direction of ['next', 'prev']) {
+    const step = direction === 'next' ? 1 : -1;
+    let current = 0;
+    for (let i = 0; i < specRoutes.length; i++) {
+      await page.locator('.view.active .pager .' + direction).click();
+      current = (current + step + specRoutes.length) % specRoutes.length;
+      await expect(page.locator('#view-' + specRoutes[current])).toBeVisible();
+    }
+  }
+});
+test('all specification headings and scenarios switch language', async ({page}) => {
+  for (const [index, route] of specRoutes.entries()) {
+    await page.goto('/#' + route);
+    const view = page.locator('#view-' + route);
+    for (const lang of ['zh', 'en']) {
+      await page.locator('#btn-' + lang).click();
+      const other = lang === 'en' ? 'zh' : 'en';
+      await expect(view.locator('.' + other + ':visible')).toHaveCount(0);
+      await expect(view.locator('h1 .' + lang)).toBeVisible();
+      await expect(view.locator('.spec-scenario h4 .' + lang + ':visible')).toHaveCount([9, 16, 5, 6][index]);
+      await expect(view.locator('.spec-scenario p b .' + lang + ':visible')).toHaveCount(3 * [9, 16, 5, 6][index]);
+    }
+  }
+});
