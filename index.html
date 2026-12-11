@@ -1426,6 +1426,7 @@ p, html[data-lang="zh"] p,
     <p><span class="en">Stakeholder interviews first, to understand needs, goals, vision and the image to convey; then a redesign of the whole site, improving usability and user flow and giving it a new identity fit for an international enterprise, with responsive web design. Team: UX/UI designers (2), researcher/PM (1).</span><span class="zh">先進行利害關係人訪談，了解需求、目標、願景與想傳達的形象；再全面改版網站，改善易用性與使用流程，建立符合國際企業的新形象，並採響應式設計。團隊：UX／UI 設計 2、研究員／PM 1。</span></p>
     <figure><img src="img/earlier-giant.jpg" alt="GIANT Group website redesign: home page hero" loading="lazy" width="1400" height="688"></figure>
   </section>
+  <nav class="pager" aria-label="Products and working system"></nav>
 </article>
 
 <!-- ============ RESUME (online view, same content as the PDFs) ============ -->
@@ -1675,7 +1676,7 @@ p, html[data-lang="zh"] p,
   /* prev / next links, built from DOM order within each kind */
   function buildPagers(kind) {
     var items = Array.prototype.slice.call(document.querySelectorAll('.view[data-kind="' + kind + '"]'));
-    if (kind === 'product') items.push(document.getElementById('view-system'));
+    if (kind === 'product') items.push(document.getElementById('view-system'), document.getElementById('view-earlier'));
     function link(v, dir) {
       var id = v.id.replace('view-', '');
       var label = dir === 'next'
