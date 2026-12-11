@@ -509,7 +509,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
     <a class="product" href="#system">
       <span class="tag"><span class="en">How I run my portfolio with AI agents</span><span class="zh">我如何用 AI agent 管理產品組合</span></span>
       <h3>AI Product Organization</h3>
-      <p><span class="en">A Git-based operating system: shared rules, one memory repo per product, and a tested runtime, so AI agents can do product work across my portfolio without losing context between sessions or tools.</span><span class="zh">一套以 Git 為基礎的工作系統：共用規則、每個產品一個記憶 repo、經過測試的 runtime，讓 AI agent 處理整個產品組合時，不會在對話或工具之間遺失脈絡。</span></p>
+      <p><span class="en">A Git-based AI product management system with bounded context retrieval, persistent product memory, PM skill routing and a tested Node.js runtime.</span><span class="zh">一套以 Git 為基礎的 AI 產品管理系統，具備限定範圍的脈絡讀取、持久化產品記憶、PM 技能路由與自動化測試的 Node.js runtime。</span></p>
       <span class="more"><span class="en">View system →</span><span class="zh">查看系統 →</span></span>
     </a>
   </div>
@@ -1275,7 +1275,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
     <div class="block"><div class="label"><span class="en">What it enables</span><span class="zh">帶來的改變</span></div><div>
       <ul>
         <li><span class="en"><b>Every reported number has a source.</b> Each AUC, sensitivity and specificity traces to a test set, a model version and a threshold.</span><span class="zh"><b>每個數字都有出處。</b>每個 AUC、Sensitivity、Specificity 都能對應到測試集、模型版本與閾值。</span></li>
-        <li><span class="en"><b>Versions are compared at the threshold the product actually uses, not only by AUC.</b> On the clinical-site set, the newer version has the higher AUC (0.994 vs 0.984), but at each version's own threshold it flags 54 of 158 benign slides as suspicious, against 12. For a tool that sets suspicious studies to Urgent, that difference is what users would feel.</span><span class="zh"><b>版本比較看產品實際使用的閾值，而不只看 AUC。</b>在臨床院所資料集上，新版 AUC 較高（0.994 vs 0.984），但在各自的閾值下，新版把 158 張良性玻片中的 54 張判為可疑，舊版是 12 張。對會把可疑病例設為 Urgent 的工具來說，使用者真正感受到的是這個差異。</span></li>
+        <li><span class="en"><b>Model comparisons require comparable evaluation conditions.</b> AUC values reported on different test sets do not establish that one model version improved over another. For a tool that marks suspicious studies as Urgent, compare sensitivity, specificity and false-positive workload on a shared evaluation set at clinically relevant operating points.</span><span class="zh"><b>模型比較需要可比的驗證條件。</b>不同測試集的 AUC 無法直接證明模型版本有所改善。對會將可疑病例設為 Urgent 的工具，應在共同驗證集與符合臨床需求的操作點下，比較敏感度、特異度及誤報造成的工作負擔。</span></li>
         <li><span class="en"><b>Claims stay within what the data supports.</b> The clinical-site set uses one scanner type and the scanner is unknown for over half of the public set, so neither supports a claim of robustness across scanners.</span><span class="zh"><b>宣稱不超出資料能支持的範圍。</b>臨床院所資料集只有單一掃片機，公開資料集有超過一半不知道掃片機，兩者都無法支持「跨掃片機穩定」的宣稱。</span></li>
       </ul></div></div>
     <div class="block"><div class="label"><span class="en">How it's maintained</span><span class="zh">維護方式</span></div><div>
@@ -1293,14 +1293,14 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   <p class="eyebrow"><span class="en">Working system · Context engineering &amp; harness</span><span class="zh">工作系統 · Context engineering 與 harness</span></p>
   <h1 tabindex="-1">AI Product Organization</h1>
   <p class="lead"><span class="en">A Git-based operating system in which AI agents do product work across my portfolio, while the product knowledge outlives any single model or chat.</span><span class="zh">一套以 Git 為基礎的工作系統：AI agent 在其中處理我負責的所有產品，而產品知識不會隨著某個模型或某段對話消失。</span></p>
-  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en">LLM coding agents (Claude Code, Codex) following one set of tool-neutral working rules; a Node.js runtime with automated tests; Git as both memory and audit trail.</span><span class="zh">LLM agent（Claude Code、Codex）遵循同一套不綁定工具的工作規則；Node.js runtime 搭配自動化測試；Git 同時作為記憶與稽核紀錄。</span></dd></div></dl>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en">Provider-neutral agent instructions designed for compatibility with Claude Code and Codex; a Node.js runtime with automated tests; Git as persistent memory and an audit trail.</span><span class="zh">不綁定工具的 agent 工作規則，設計上相容 Claude Code 與 Codex；Node.js runtime 搭配自動化測試；Git 作為持久化記憶與稽核紀錄。</span></dd></div></dl>
 
   <div class="tiers" style="margin-top:36px">
     <div><div class="kicker"><span class="en">Rules</span><span class="zh">規則</span></div><b>PDM Core</b><span class="en">Roles, authority, autonomy limits, evidence rules, and a methodology library. Shared by every product.</span><span class="zh">角色、決策權、自主邊界、證據規則與方法論庫。所有產品共用。</span></div>
     <div><div class="kicker"><span class="en">Memory</span><span class="zh">記憶</span></div><b><span class="en">One repo per product</span><span class="zh">每個產品一個 repo</span></b><span class="en">Product context (settled facts), work state (what is in progress), and a short brief generated from both.</span><span class="zh">產品脈絡（已確定事實）、工作狀態（做到哪裡），以及由兩者自動產生的簡短摘要。</span></div>
     <div><div class="kicker"><span class="en">Execution</span><span class="zh">執行</span></div><b>Runtime</b><span class="en">Picks the right skill for each task, tracks portfolio status and decisions, and runs tests that guard the architecture.</span><span class="zh">依任務選用合適的技能、追蹤產品組合狀態與決策紀錄，並以測試守住系統架構。</span></div>
   </div>
-  <p class="flow-cap"><span class="en">Roles: I am the decision-maker; AI agents are the assistant team, with a PDM agent coordinating research, design, QA and engineering agents shared across products.</span><span class="zh">角色：我是決策者，AI agent 是助理團隊；由 PDM agent 統籌，研究、設計、QA、工程 agent 跨產品共用。</span></p>
+  <p class="flow-cap"><span class="en">Implementation scope: I retain final decision authority. The PDM agent and its PM skill library are the implemented workflow. Research, design, QA and engineering agents are architectural roles, not independently implemented specialist workflows.</span><span class="zh">實作範圍：我保有最終決策權。目前已實作的是 PDM agent 與 PM 技能庫；研究、設計、QA 與工程 agent 屬於架構角色設計，尚未實作為獨立的專業工作流程。</span></p>
 
   <div class="case-body">
     <div class="block"><div class="label"><span class="en">Problem</span><span class="zh">問題</span></div><div>
@@ -1559,18 +1559,14 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   </div>
 
   <dl class="facts" style="margin-top:36px">
-    <dt><span class="en">Strengths</span><span class="zh">專長</span></dt>
-    <dd><div class="chips">
-      <span><span class="en">AI product management</span><span class="zh">AI 產品管理</span></span>
-      <span><span class="en">Model data &amp; annotation</span><span class="zh">模型資料與標註管理</span></span>
-      <span><span class="en">Model validation &amp; thresholds</span><span class="zh">模型驗證與閾值策略</span></span>
-      <span><span class="en">Human-in-the-loop workflows</span><span class="zh">人機協作流程設計</span></span>
-      <span><span class="en">Agile / Scrum (PSM I)</span><span class="zh">Agile / Scrum（PSM I）</span></span>
-      <span><span class="en">UX research &amp; usability testing</span><span class="zh">UX 研究與易用性測試</span></span>
-      <span><span class="en">AI-assisted PM workflow</span><span class="zh">AI 輔助 PM 工作流</span></span>
-    </div></dd>
-    <dt><span class="en">Tools</span><span class="zh">工具</span></dt>
-    <dd>Figma · ClickUp · Jira · GitHub · Firebase · MySQL</dd>
+    <dt><span class="en">AI product development</span><span class="zh">AI 產品開發</span></dt>
+    <dd><span class="en">Computer vision · Deep learning product management · Edge AI · Model data &amp; annotation · Model evaluation &amp; threshold strategy · Human-in-the-loop workflows</span><span class="zh">電腦視覺 · 深度學習產品管理 · Edge AI · 模型資料與標註 · 模型驗證與閾值策略 · 人機協作流程</span></dd>
+    <dt><span class="en">Agentic AI workflows</span><span class="zh">Agentic AI 工作流</span></dt>
+    <dd><span class="en">Context engineering · Agent harness design · PM skill routing · Git-based persistent memory · Human approval boundaries · Multi-agent architecture design (conceptual)</span><span class="zh">Context engineering · Agent harness 設計 · PM 技能路由 · Git 持久化記憶 · 人工核准邊界 · 多 Agent 架構設計（概念設計）</span></dd>
+    <dt><span class="en">Technical implementation</span><span class="zh">技術實作</span></dt>
+    <dd><span class="en">AI-assisted development · Node.js / JavaScript · Git / GitHub · Automated testing</span><span class="zh">AI 輔助開發 · Node.js / JavaScript · Git / GitHub · 自動化測試</span></dd>
+    <dt><span class="en">Product management &amp; tools</span><span class="zh">產品管理與工具</span></dt>
+    <dd><span class="en">Agile / Scrum (PSM I) · UX research &amp; usability testing · Figma · ClickUp · Jira · Firebase · MySQL</span><span class="zh">Agile / Scrum（PSM I）· UX 研究與易用性測試 · Figma · ClickUp · Jira · Firebase · MySQL</span></dd>
     <dt><span class="en">Working system</span><span class="zh">工作系統</span></dt>
     <dd><span class="en">My own <a href="#system">AI Product Organization</a>, a Git-based setup in which AI agents help run product work.</span><span class="zh">自建的 <a href="#system">AI Product Organization</a>，一套以 Git 為基礎、讓 AI agent 協助推進產品工作的系統。</span></dd>
     <dt><span class="en">Base</span><span class="zh">所在地</span></dt>
