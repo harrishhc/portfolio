@@ -418,10 +418,11 @@ p, html[data-lang="zh"] p,
 .view[data-kind="spec"] .spec-scenario p { margin: .25em 0; }
 .view[data-kind="spec"] table.data :is(th, td) { white-space: normal; overflow-wrap: anywhere; }
 .ticket-section { margin: 2em 0; }
-.ticket-section ul, .ticket-section ol, .related-specs ul { padding-inline-start: 1.5em; }
-.ticket-section li + li, .related-specs li + li { margin-top: .35em; }
-.related-specs { margin: 1.5em 0; }
-.related-specs h2 { font-size: 1.1em; }
+.ticket-section ul, .ticket-section ol { padding-inline-start: 1.5em; }
+.ticket-section li + li { margin-top: .35em; }
+.spec-section-heading { scroll-margin-top: 80px; }
+.spec-return-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.spec-return-footer { margin-top: 32px; }
 </style>
 </head>
 <body>
@@ -568,7 +569,10 @@ p, html[data-lang="zh"] p,
 </section>
 
 <article class="view" id="view-spec-prostate-panel" data-kind="spec">
-  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <div class="spec-return-links">
+    <a class="back" href="#product-prostate-specifications">← <span class="en">Back to Prostate Biopsy</span><span class="zh">返回攝護腺切片產品頁</span></a>
+    <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  </div>
   <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Prostate Biopsy AI Panel &amp; Worklist</span><span class="zh">攝護腺切片 AI 面板與工作清單</span></h1>
   <p class="lead"><span class="en">Read the study summary before opening a slide, then inspect its classification and suspicious regions.</span><span class="zh">先在工作清單查看病例摘要，再開片檢視個別玻片的分類與可疑區域。</span></p>
@@ -718,10 +722,14 @@ p, html[data-lang="zh"] p,
     <p><span class="en">Determine visibility from the presence of heatmap output independently of the classification.</span><span class="zh">UI 應根據模型實際是否產出 Heatmap 決定顯示狀態，而不是根據 Classification Result。</span></p>
   </section>
   <div class="pager"></div>
+  <div class="spec-return-footer"><a class="back" href="#product-prostate-specifications">← <span class="en">Back to Prostate Biopsy</span><span class="zh">返回攝護腺切片產品頁</span></a></div>
 </article>
 
 <article class="view" id="view-spec-colon-phrases" data-kind="spec">
-  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <div class="spec-return-links">
+    <a class="back" href="#product-colon-specifications">← <span class="en">Back to Colon Biopsy</span><span class="zh">返回大腸切片產品頁</span></a>
+    <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  </div>
   <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Colon Biopsy Clinical Quick Phrases</span><span class="zh">大腸切片臨床常用語句</span></h1>
   <p class="lead"><span class="en">Two specifications connect a read-only Viewer with personal phrase management in AI Settings.</span><span class="zh">兩份規格銜接 Viewer 的唯讀語句與 AI Settings 的個人語句管理。</span></p>
@@ -968,10 +976,14 @@ p, html[data-lang="zh"] p,
     </tbody></table>
   </section>
   <div class="pager"></div>
+  <div class="spec-return-footer"><a class="back" href="#product-colon-specifications">← <span class="en">Back to Colon Biopsy</span><span class="zh">返回大腸切片產品頁</span></a></div>
 </article>
 
 <article class="view" id="view-spec-colon-history" data-kind="spec">
-  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <div class="spec-return-links">
+    <a class="back" href="#product-colon-specifications">← <span class="en">Back to Colon Biopsy</span><span class="zh">返回大腸切片產品頁</span></a>
+    <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  </div>
   <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Colon Biopsy History</span><span class="zh">大腸切片 AI 檢視紀錄</span></h1>
   <p class="lead"><span class="en">Trace who first viewed each AI result while keeping diagnostic text and detailed interactions out of the log.</span><span class="zh">追溯每筆 AI 結果由誰首次檢視，紀錄不含診斷文字與詳細操作行為。</span></p>
@@ -1062,10 +1074,14 @@ p, html[data-lang="zh"] p,
     </ul>
   </section>
   <div class="pager"></div>
+  <div class="spec-return-footer"><a class="back" href="#product-colon-specifications">← <span class="en">Back to Colon Biopsy</span><span class="zh">返回大腸切片產品頁</span></a></div>
 </article>
 
 <article class="view" id="view-spec-prostate-baseline" data-kind="spec">
-  <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  <div class="spec-return-links">
+    <a class="back" href="#product-prostate-specifications">← <span class="en">Back to Prostate Biopsy</span><span class="zh">返回攝護腺切片產品頁</span></a>
+    <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  </div>
   <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Prostate Biopsy ML Cancer Binary Classification Baseline</span><span class="zh">攝護腺切片癌症二元分類模型基準</span></h1>
   <p class="lead"><span class="en">Define patient-level separation, a locked test set and subgroup reporting before evaluating a baseline model.</span><span class="zh">在評估基準模型前，定義病人層級切分、鎖定測試集與子群報告。</span></p>
@@ -1202,6 +1218,7 @@ p, html[data-lang="zh"] p,
     </ol>
   </section>
   <div class="pager"></div>
+  <div class="spec-return-footer"><a class="back" href="#product-prostate-specifications">← <span class="en">Back to Prostate Biopsy</span><span class="zh">返回攝護腺切片產品頁</span></a></div>
 </article>
 
 <!-- ============ PRODUCT: AETHERBOT ============ -->
@@ -1517,12 +1534,6 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><span class="en">Product · Diagnostic AI</span><span class="zh">產品 · 診斷輔助 AI</span></p>
   <h1 tabindex="-1">aetherAI Biopsy · Colon</h1>
   <p class="lead"><span class="en">An AI workflow for routine colon biopsies: case triage, lesion heatmaps and pre-filled reports inside the digital pathology platform.</span><span class="zh">為常規大腸切片設計的 AI 流程：在數位病理平台內完成病例分流、病灶熱圖與報告預填。</span></p>
-  <section class="related-specs"><h2><span class="en">Product Specifications</span><span class="zh">產品規格</span></h2>
-    <ul>
-      <li><a href="#spec-colon-phrases"><span class="en">Clinical Quick Phrases · Viewer &amp; AI Settings</span><span class="zh">臨床常用語句 · Viewer 與 AI Settings</span></a></li>
-      <li><a href="#spec-colon-history"><span class="en">Viewing History</span><span class="zh">AI 檢視紀錄</span></a></li>
-    </ul>
-  </section>
   <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Weakly supervised learning:</b> models train end to end on entire whole-slide images with slide-level labels only, so pathologists never outline lesions. Backbones are pre-trained on pathology images, and the training method builds on the company's published research on gigapixel images (<a href="https://doi.org/10.1038/s41467-022-30746-1">Nature Communications 2022</a>). Several models, each at a different magnification, pick up different kinds of tissue features, and a decision layer combines their results into the final category. <b>Class activation maps (CAM)</b> show which regions drove each call, both for pathologists reviewing a case and for checking what the model actually looks at.</span><span class="zh"><b>弱監督學習（weak supervision）：</b>模型以整張全玻片影像端到端訓練，只需玻片層級標註，病理醫師不必圈選病灶。骨幹以病理影像預訓練，訓練方法延伸自公司已發表的 gigapixel 研究（<a href="https://doi.org/10.1038/s41467-022-30746-1">Nature Communications 2022</a>）。多個模型分別在不同放大倍率下偵測不同類型的組織特徵，再由判斷邏輯整合各模型結果，推得最終分類。<b>類別活化圖（CAM）</b>呈現每個判斷依據的區域，既供病理醫師檢視，也用來確認模型實際關注的位置。</span></dd></div></dl>
 
   <ol class="flow" aria-label="Colon biopsy workflow">
@@ -1572,6 +1583,14 @@ p, html[data-lang="zh"] p,
     </div></div>
   </div>
 
+  <section class="related related-specs">
+    <h2 class="spec-section-heading" id="product-colon-specifications" tabindex="-1"><span class="en">Product Specification Examples</span><span class="zh">產品規格範例</span></h2>
+    <div class="cases">
+      <a class="case" href="#spec-colon-phrases"><h3><span class="en">Clinical Quick Phrases · Viewer &amp; AI Settings</span><span class="zh">臨床常用語句 · Viewer 與 AI Settings</span></h3></a>
+      <a class="case" href="#spec-colon-history"><h3><span class="en">Viewing History</span><span class="zh">AI 檢視紀錄</span></h3></a>
+    </div>
+  </section>
+
   <div class="related">
     <h2><span class="en">Decisions in this product</span><span class="zh">這個產品裡的決策</span></h2>
     <div class="cases">
@@ -1588,12 +1607,6 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><span class="en">Product · Diagnostic AI</span><span class="zh">產品 · 診斷輔助 AI</span></p>
   <h1 tabindex="-1">aetherAI Biopsy · Prostate</h1>
   <p class="lead"><span class="en">Triage for high-volume, multi-core prostate needle biopsies on H&amp;E slides.</span><span class="zh">為大量、多針的攝護腺穿刺切片（H&amp;E 染色）提供分流。</span></p>
-  <section class="related-specs"><h2><span class="en">Product Specifications</span><span class="zh">產品規格</span></h2>
-    <ul>
-      <li><a href="#spec-prostate-panel"><span class="en">AI Panel &amp; Worklist</span><span class="zh">AI 面板與工作清單</span></a></li>
-      <li><a href="#spec-prostate-baseline"><span class="en">ML Cancer Binary Classification Baseline</span><span class="zh">癌症二元分類模型基準</span></a></li>
-    </ul>
-  </section>
   <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Weakly supervised learning,</b> as in colon: models train on whole-slide images with slide-level labels only, on the company's own backbone pre-trained on pathology images. Two approaches were compared: a Gleason-pattern classification model and an embedding fine-tuned binary model. Heatmaps show the suspicious regions behind each result. Thresholds were selected to target NPV ≥ 0.95 on a validation fold; test-set performance must be verified separately. The threshold strategy reflects the product's goal of identifying negative slides.</span><span class="zh"><b>弱監督學習</b>，與大腸相同：模型以全玻片影像訓練，只用玻片層級標註，骨幹採用公司以病理影像預訓練的模型。比較了兩種做法：Gleason 型態分類模型，以及 embedding 微調的二元分類模型。熱圖呈現每個結果背後的可疑區域。閾值以驗證集 NPV ≥ 0.95 為目標，測試集表現須另行確認。閾值策略反映產品辨識陰性玻片的目標。</span></dd></div></dl>
 
   <ol class="flow" aria-label="Prostate biopsy workflow">
@@ -1640,6 +1653,14 @@ p, html[data-lang="zh"] p,
       </ul>
     </div></div>
   </div>
+
+  <section class="related related-specs">
+    <h2 class="spec-section-heading" id="product-prostate-specifications" tabindex="-1"><span class="en">Product Specification Examples</span><span class="zh">產品規格範例</span></h2>
+    <div class="cases">
+      <a class="case" href="#spec-prostate-panel"><h3><span class="en">AI Panel &amp; Worklist</span><span class="zh">AI 面板與工作清單</span></h3></a>
+      <a class="case" href="#spec-prostate-baseline"><h3><span class="en">ML Cancer Binary Classification Baseline</span><span class="zh">癌症二元分類模型基準</span></h3></a>
+    </div>
+  </section>
 
   <div class="related">
     <h2><span class="en">Decisions in this product</span><span class="zh">這個產品裡的決策</span></h2>
@@ -2368,14 +2389,19 @@ p, html[data-lang="zh"] p,
   /* hash routing: #work (home), #about, #product-..., #case-... */
   function route(initial) {
     var h = (location.hash || '').replace('#', '') || 'work';
-    var view = document.getElementById('view-' + h) || document.getElementById('view-work');
+    var anchor = document.getElementById(h);
+    var section = anchor && anchor.matches('.spec-section-heading') ? anchor : null;
+    var view = section ? section.closest('.view') : document.getElementById('view-' + h) || document.getElementById('view-work');
     document.querySelectorAll('.view').forEach(function (v) { v.classList.toggle('active', v === view); });
     var key = view.id === 'view-about' ? 'about' : view.id === 'view-resume' ? 'resume' : 'work';
     document.querySelectorAll('nav.main a').forEach(function (a) {
       if (a.getAttribute('data-nav') === key) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    if (!initial) {
+    if (section) {
+      section.scrollIntoView();
+      section.focus({ preventScroll: true });
+    } else if (!initial) {
       window.scrollTo(0, 0);
       var h1 = view.querySelector('h1');
       if (h1) h1.focus({ preventScroll: true });

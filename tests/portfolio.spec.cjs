@@ -64,7 +64,7 @@ test('specification cards open every case and return home', async ({page}) => {
     await page.locator('#spec-cards a[href="#' + route + '"]').click();
     const view = page.locator('#view-' + route);
     await expect(view).toBeVisible();
-    await view.locator('.back').click();
+    await view.locator('a[href="#work"]').click();
     await expect(page.locator('#view-work')).toBeVisible();
   }
 });
@@ -105,11 +105,17 @@ test('biopsy product pages link to their own specifications', async ({page}) => 
     await page.goto('/#product-' + product);
     const links = page.locator('.view.active .related-specs a');
     await expect(links).toHaveCount(routes.length);
+    const section = page.locator('#product-' + product + '-specifications');
+    await expect(page.locator('.view.active .related-specs + .related h2')).toContainText('Decisions in this product');
     for (const route of routes) {
       await page.locator('.view.active .related-specs a[href="#' + route + '"]').click();
       await expect(page.locator('.view.active')).toHaveAttribute('id', 'view-' + route);
       await expect(page.locator('.view.active h2').first()).toContainText('Biopsy]');
-      await page.goBack();
+      const returns = page.locator('.view.active a[href="#product-' + product + '-specifications"]');
+      await expect(returns).toHaveCount(2);
+      await returns.nth(routes.indexOf(route)).click();
+      await expect(section).toBeFocused();
+      await expect(section).toBeInViewport();
       await expect(page.locator('#view-product-' + product)).toBeVisible();
     }
   }
