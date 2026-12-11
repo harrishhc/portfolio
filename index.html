@@ -403,6 +403,15 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
 .lead, html[data-lang="zh"] .lead, .meta.single dd, .flow-cap, .facts dd, html[data-lang="zh"] .facts dd { max-width: none; }
 .system-architecture { margin: 24px 0 12px; }
 .system-architecture svg { display:block; width:100%; height:auto; }
+/* Text follows the available width of its containing layout. */
+p, html[data-lang="zh"] p,
+.lead, html[data-lang="zh"] .lead,
+.block ul, html[data-lang="zh"] .block ul,
+.proj ul, html[data-lang="zh"] .proj ul,
+.principle p, html[data-lang="zh"] .principle p,
+.source, html[data-lang="zh"] .source,
+.diagram figcaption, .meta.single dd, html[data-lang="zh"] .meta.single dd,
+.facts dd, html[data-lang="zh"] .facts dd, footer.site p { max-width: none; }
 </style>
 </head>
 <body>
@@ -1361,6 +1370,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
 
     <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Keep what the AI knows in files you can read, version and correct, and fix the rules when it fails, not just the output.</span><span class="zh">AI 知道的事要存在能讀、能版控、能修正的檔案裡；AI 出錯時，修正規則，而不只是修正那一次的產出。</span></p></div>
   </div>
+  <nav class="pager" aria-label="Products and working system"></nav>
 </article>
 
 <!-- ============ EARLIER WORK ============ -->
@@ -1665,6 +1675,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   /* prev / next links, built from DOM order within each kind */
   function buildPagers(kind) {
     var items = Array.prototype.slice.call(document.querySelectorAll('.view[data-kind="' + kind + '"]'));
+    if (kind === 'product') items.push(document.getElementById('view-system'));
     function link(v, dir) {
       var id = v.id.replace('view-', '');
       var label = dir === 'next'
