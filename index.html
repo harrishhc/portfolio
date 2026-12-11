@@ -8,8 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a quiet single-column reading site; the one bold moment is a stained-slide QC illustration in the hero.
-   Palette from H&E staining: hematoxylin (indigo ink) and eosin (pink accent). */
+
 :root {
   --bg: #F7F5FA;
   --surface: #FFFFFF;
@@ -401,6 +400,9 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   .cv-rows .job-head h3 { font-size: 9.4pt; }
   .cv-skills { font-size: 9.4pt; grid-template-columns: 93pt minmax(0, 1fr); gap: 2pt 0; }
 }
+.lead, html[data-lang="zh"] .lead, .meta.single dd, .flow-cap, .facts dd, html[data-lang="zh"] .facts dd { max-width: none; }
+.system-architecture { margin: 24px 0 12px; }
+.system-architecture svg { display:block; width:100%; height:auto; }
 </style>
 </head>
 <body>
@@ -430,7 +432,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
     <span class="zh">好用的&nbsp;AI&nbsp;產品，來自對實務流程的理解，與恰當的人機分工。</span>
   </h1>
   <p class="lead">
-    <span class="en">I'm Harris, an AI product manager with 9+ years across AI, B2B SaaS, consumer software and hardware. Most recently I owned six digital pathology product lines at AetherAI, from deep learning model validation to robotic automated QC and clinical workflow design, weighing the benefits and risks of AI from both the patient's and the pathologist's point of view. Before that I delivered a computer vision solution for fleet management and managed consumer apps with millions of monthly users.</span>
+    <span class="en">I'm Harris, an AI product manager with 9+ years across AI, B2B SaaS, consumer software and hardware. Most recently I owned six digital pathology product lines at aetherAI, from deep learning model validation to robotic automated QC and clinical workflow design, weighing the benefits and risks of AI from both the patient's and the pathologist's point of view. Before that I delivered a computer vision solution for fleet management and managed consumer apps with millions of monthly users.</span>
     <span class="zh">我是 Harris，擁有 9 年以上 AI、B2B SaaS、消費性軟體與硬體的產品經驗。最近在雲象科技負責 6 條數位病理產品線，從深度學習模型驗證，到機器人自動化品管與臨床流程設計；從病人與醫師的角度，權衡 AI 應用的效益與風險。在那之前，我交付過車隊管理的電腦視覺解決方案，也負責過月活躍用戶達數百萬的消費性 App。</span>
   </p>
   <div class="cta">
@@ -509,7 +511,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
     <a class="product" href="#system">
       <span class="tag"><span class="en">How I run my portfolio with AI agents</span><span class="zh">我如何用 AI agent 管理產品組合</span></span>
       <h3>AI Product Organization</h3>
-      <p><span class="en">A Git-based operating system: shared rules, one memory repo per product, and a tested runtime, so AI agents can do product work across my portfolio without losing context between sessions or tools.</span><span class="zh">一套以 Git 為基礎的工作系統：共用規則、每個產品一個記憶 repo、經過測試的 runtime，讓 AI agent 處理整個產品組合時，不會在對話或工具之間遺失脈絡。</span></p>
+      <p><span class="en">A Git-based AI product management system with shared operating rules, a dedicated memory repository for each product, and a tested runtime, designed to preserve product context across sessions and AI tools.</span><span class="zh">一套以 Git 為基礎的 AI 產品管理系統：共用工作規則、每個產品獨立的記憶 repo，以及經過測試的 runtime，讓產品脈絡能跨對話與 AI 工具持續保存。</span></p>
       <span class="more"><span class="en">View system →</span><span class="zh">查看系統 →</span></span>
     </a>
   </div>
@@ -916,7 +918,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   <p class="eyebrow"><span class="en">Product · Diagnostic AI</span><span class="zh">產品 · 診斷輔助 AI</span></p>
   <h1 tabindex="-1">aetherAI Biopsy · Prostate</h1>
   <p class="lead"><span class="en">Triage for high-volume, multi-core prostate needle biopsies on H&amp;E slides.</span><span class="zh">為大量、多針的攝護腺穿刺切片（H&amp;E 染色）提供分流。</span></p>
-  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Weakly supervised learning,</b> as in colon: models train on whole-slide images with slide-level labels only, on the company's own backbone pre-trained on pathology images. Two approaches were compared: a Gleason-pattern classification model and an embedding fine-tuned binary model. Heatmaps show the suspicious regions behind each result. The threshold is set for NPV ≥ 0.95, because the tool's job is to safely rule out negative slides.</span><span class="zh"><b>弱監督學習</b>，與大腸相同：模型以全玻片影像訓練，只用玻片層級標註，骨幹採用公司以病理影像預訓練的模型。比較了兩種做法：Gleason 型態分類模型，以及 embedding 微調的二元分類模型。熱圖呈現每個結果背後的可疑區域。閾值以 NPV ≥ 0.95 決定，因為這個工具的任務是安全地排除陰性玻片。</span></dd></div></dl>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Weakly supervised learning,</b> as in colon: models train on whole-slide images with slide-level labels only, on the company's own backbone pre-trained on pathology images. Two approaches were compared: a Gleason-pattern classification model and an embedding fine-tuned binary model. Heatmaps show the suspicious regions behind each result. Thresholds were selected to target NPV ≥ 0.95 on a validation fold; test-set performance must be verified separately. The threshold strategy reflects the product's goal of identifying negative slides.</span><span class="zh"><b>弱監督學習</b>，與大腸相同：模型以全玻片影像訓練，只用玻片層級標註，骨幹採用公司以病理影像預訓練的模型。比較了兩種做法：Gleason 型態分類模型，以及 embedding 微調的二元分類模型。熱圖呈現每個結果背後的可疑區域。閾值以驗證集 NPV ≥ 0.95 為目標，測試集表現須另行確認。閾值策略反映產品辨識陰性玻片的目標。</span></dd></div></dl>
 
   <ol class="flow" aria-label="Prostate biopsy workflow">
     <li><b><span class="en">Analyze</span><span class="zh">分析</span></b><span class="en">Every slide in the study is analyzed before anyone opens it.</span><span class="zh">病例中每張玻片都在開片前完成分析。</span></li>
@@ -946,9 +948,9 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
     <div class="block"><div class="label"><span class="en">What it doesn't</span><span class="zh">刻意不做</span></div><div>
       <p><span class="en">The heatmap is not a lesion boundary, and the result is not a Gleason grade. Results are for reference; the pathologist makes the call.</span><span class="zh">熱圖不是病灶邊界，結果也不是 Gleason 分級。結果僅供參考，最終判讀由病理醫師決定。</span></p></div></div>
     <div class="block"><div class="label"><span class="en">Performance</span><span class="zh">模型效能</span></div><div>
-      <p><span class="en">The model is capable enough (AUC around 0.98). The real product decision is where to set the threshold.</span><span class="zh">模型本身的能力已經足夠（AUC 約 0.98），產品真正要決定的是閾值切在哪裡。</span></p>
+      <p><span class="en">Model selection requires comparing discrimination across datasets and performance at clinically relevant operating points.</span><span class="zh">模型選擇須比較不同資料集的區辨能力，以及符合臨床需求的操作點表現。</span></p>
       <ul>
-        <li><span class="en"><b>The threshold is set to rule out negatives safely.</b> The tool's job is to let pathologists deprioritize slides that are not suspicious, so the cut sits where NPV reaches 0.95 on a validation split. The cost is more false alarms (specificity about 0.74–0.92), but for a triage tool an extra look costs far less than a missed cancer.</span><span class="zh"><b>閾值以「安全排除陰性」為準。</b>這個工具的用途，是讓醫師可以放心把不可疑的玻片往後排，所以閾值設在驗證集上 NPV 達 0.95 的位置。代價是誤報較多（Specificity 約 0.74–0.92），但對分流工具來說，多看一眼的成本遠低於漏掉一個癌症。</span></li>
+        <li><span class="en"><b>The threshold is set to rule out negatives safely.</b> The tool's job is to let pathologists deprioritize slides that are not suspicious, so the cut sits where NPV reaches 0.95 on a validation split. Test-set NPV did not consistently meet this target. Higher sensitivity at the selected operating points came with more false positives, increasing the prioritization workload.</span><span class="zh"><b>閾值以「安全排除陰性」為準。</b>這個工具的用途，是讓醫師可以放心把不可疑的玻片往後排，所以閾值設在驗證集上 NPV 達 0.95 的位置。測試集 NPV 並非皆達此目標；在所選操作點下，較高敏感度伴隨較多誤報，增加優先判讀的工作負擔。</span></li>
         <li><span class="en"><b>Two test sets from different sources, to check generalization.</b> About 300 slides from a clinical site and about 1,800 from the public PANDA dataset, which differ in source and in tumor ratio. Results are close on both: sensitivity about 0.95–0.98 and NPV about 0.94–0.95.</span><span class="zh"><b>用兩個來源不同的測試集，驗證泛化能力。</b>臨床院所約 300 張、公開 PANDA 資料集約 1,800 張，資料來源與腫瘤比例都不同。兩邊結果相近：Sensitivity 約 0.95–0.98，NPV 約 0.94–0.95。</span></li>
       </ul>
       <p class="source"><span class="en">Related: <a href="#case-thresholds">threshold strategy</a>, <a href="#case-testset">test-set catalog</a>.</span><span class="zh">相關決策：<a href="#case-thresholds">閾值策略</a>、<a href="#case-testset">測試集清冊</a>。</span></p>
@@ -1070,7 +1072,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   <p class="lead"><span class="en">AUC shows how capable a model is. Where to set the threshold is a product decision about which mistake the user can afford.</span><span class="zh">AUC 說明模型的能力有多好；閾值要設在哪裡，則是產品決策，取決於使用者承擔得起哪一種錯誤。</span></p>
   <div class="case-body">
     <div class="block"><div class="label"><span class="en">Context</span><span class="zh">背景</span></div><div>
-      <p><span class="en">ROC-AUC measures how well a model separates positives from negatives across every possible threshold. With AUC around 0.98 for prostate and 0.96–1.00 across the colon lesion classes, model capability is not the open question. The open question is where to cut: a lower threshold catches more true cases but raises more false alarms; a higher one does the opposite. The right cut depends on what each product is for.</span><span class="zh">ROC-AUC 衡量的是模型在所有可能閾值下區分陽性與陰性的能力。攝護腺 AUC 約 0.98、大腸各類病灶約 0.96–1.00，模型能力已經足夠好。真正要決定的是閾值切在哪裡：調低會抓到更多真正的病例，但誤報也變多；調高則相反。正確的切點，取決於每個產品的用途。</span></p></div></div>
+      <p><span class="en">ROC-AUC measures how well a model separates positives from negatives across every possible threshold. For colon, reported class-level AUCs ranged from 0.96 to 1.00; for prostate, performance varied by model and dataset. AUC alone does not establish deployment readiness or cross-site generalization. Within a given model, threshold selection introduces a further trade-off: a lower threshold catches more true cases but raises more false alarms; a higher one does the opposite. The right cut depends on what each product is for.</span><span class="zh">ROC-AUC 衡量的是模型在所有可能閾值下區分陽性與陰性的能力。大腸各病灶類別的 AUC 為 0.96–1.00；攝護腺則因模型與資料集而異。單靠 AUC 無法確認部署適用性或跨院泛化能力。對同一模型，閾值選擇還涉及以下取捨：調低會抓到更多真正的病例，但誤報也變多；調高則相反。正確的切點，取決於每個產品的用途。</span></p></div></div>
     <div class="block"><div class="label"><span class="en">Decision</span><span class="zh">決策</span></div><div>
       <div class="compare">
         <div>
@@ -1078,7 +1080,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
           <h4><span class="en">Screening: set the threshold low</span><span class="zh">篩檢用途：閾值調低</span></h4>
           <dl>
             <dt><span class="en">Costlier mistake: missing a cancer</span><span class="zh">代價較高的錯誤：漏掉癌症</span></dt><dd><span class="en">Like a health-check screen, the tool's job is to rule out negatives safely. A false alarm only costs the pathologist an extra look.</span><span class="zh">就像健檢篩檢，工具的任務是安全地排除陰性。誤報只是讓病理醫師多看一眼。</span></dd>
-            <dt><span class="en">Result: high sensitivity and NPV</span><span class="zh">結果：高 Sensitivity 與 NPV</span></dt><dd><span class="en">Prostate's threshold is set for NPV ≥ 0.95, accepting more false positives.</span><span class="zh">攝護腺閾值以 NPV ≥ 0.95 設定，接受較多的偽陽性。</span></dd>
+            <dt><span class="en">Result: high sensitivity and NPV</span><span class="zh">結果：高 Sensitivity 與 NPV</span></dt><dd><span class="en">Prostate thresholds target NPV ≥ 0.95 on a validation fold; achieved NPV must be checked on independent test data.</span><span class="zh">攝護腺閾值以驗證集 NPV ≥ 0.95 為目標，實際 NPV 須在獨立測試資料確認。</span></dd>
           </dl>
         </div>
         <div class="risk">
@@ -1092,7 +1094,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
       </div></div></div>
     <div class="block"><div class="label"><span class="en">Trade-off</span><span class="zh">取捨</span></div><div>
       <p><span class="en">A low threshold sends more slides for a closer look; a high one lets some minor defects through to the human check that already exists. Both directions are deliberate, and thresholds stay adjustable per site, because the right balance also depends on each lab's case mix and staffing.</span><span class="zh">閾值低，會有更多玻片需要多看一眼；閾值高，部分輕微瑕疵會交給既有的人工檢查把關。兩個方向都是刻意的選擇，而且閾值保留各院可調整的空間，因為最適合的平衡點也取決於各院的病例組成與人力。</span></p></div></div>
-    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">AUC tells you whether the model is good enough. The threshold is set by which mistake the user can least afford.</span><span class="zh">AUC 告訴你模型夠不夠好；閾值則由使用者最承擔不起哪一種錯誤來決定。</span></p></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">AUC measures discrimination; validation across relevant datasets informs model selection. The operating threshold depends on which mistake the user can least afford.</span><span class="zh">AUC 衡量區辨能力，跨相關資料集驗證有助於選擇模型；操作閾值則取決於使用者最承擔不起哪一種錯誤。</span></p></div>
   </div>
   <nav class="pager" aria-label="Case studies"></nav>
 </article>
@@ -1270,17 +1272,29 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
       <ul>
         <li><span class="en"><b>Slides:</b> one row per slide, 2,115 in all: dataset, case, stain, scanner, file type, ground truth and how it was confirmed, and each model version's call and score.</span><span class="zh"><b>玻片：</b>每張玻片一列，共 2,115 張：資料集、病例、染色、掃片機、檔案格式、ground truth 及其確認方式，以及每個模型版本的判定與分數。</span></li>
         <li><span class="en"><b>Models:</b> each version's threshold, how the cut was chosen (NPV ≥ 0.95 on a validation fold) and the inference date.</span><span class="zh"><b>模型：</b>每個版本的閾值、閾值的決定方式（在驗證集上 NPV ≥ 0.95）與推論日期。</span></li>
-        <li><span class="en"><b>Summary:</b> composition and performance computed from the slide rows, with a check that flags blank or invalid fields.</span><span class="zh"><b>摘要：</b>由玻片資料自動計算組成與效能，並有檢查欄位標出空白或不合法的值。</span></li>
+        <li><span class="en"><b>Summary:</b> composition and confusion-matrix metrics computed from slide rows, with AUC reported by ML R&amp;D and checks for blank or invalid fields.</span><span class="zh"><b>摘要：</b>由玻片資料自動計算組成與混淆矩陣指標，AUC 由 ML RD 填入，並檢查空白或不合法的欄位。</span></li>
       </ul></div></div>
     <div class="block"><div class="label"><span class="en">What it enables</span><span class="zh">帶來的改變</span></div><div>
       <ul>
-        <li><span class="en"><b>Every reported number has a source.</b> Each AUC, sensitivity and specificity traces to a test set, a model version and a threshold.</span><span class="zh"><b>每個數字都有出處。</b>每個 AUC、Sensitivity、Specificity 都能對應到測試集、模型版本與閾值。</span></li>
-        <li><span class="en"><b>Versions are compared at the threshold the product actually uses, not only by AUC.</b> On the clinical-site set, the newer version has the higher AUC (0.994 vs 0.984), but at each version's own threshold it flags 54 of 158 benign slides as suspicious, against 12. For a tool that sets suspicious studies to Urgent, that difference is what users would feel.</span><span class="zh"><b>版本比較看產品實際使用的閾值，而不只看 AUC。</b>在臨床院所資料集上，新版 AUC 較高（0.994 vs 0.984），但在各自的閾值下，新版把 158 張良性玻片中的 54 張判為可疑，舊版是 12 張。對會把可疑病例設為 Urgent 的工具來說，使用者真正感受到的是這個差異。</span></li>
-        <li><span class="en"><b>Claims stay within what the data supports.</b> The clinical-site set uses one scanner type and the scanner is unknown for over half of the public set, so neither supports a claim of robustness across scanners.</span><span class="zh"><b>宣稱不超出資料能支持的範圍。</b>臨床院所資料集只有單一掃片機，公開資料集有超過一半不知道掃片機，兩者都無法支持「跨掃片機穩定」的宣稱。</span></li>
+        <li><span class="en"><b>Every reported number has a source.</b> AUC traces to a test set, model version and prediction scores; sensitivity, specificity and NPV additionally require the operating threshold.</span><span class="zh"><b>每個數字都有出處。</b>AUC 對應測試集、模型版本與預測分數；Sensitivity、Specificity 與 NPV 則另須記錄操作閾值。</span></li>
+        <li><span class="en"><b>Compare models at their operating thresholds, not only by AUC.</b> On UKE, emb-fine-tuned achieved a higher AUC (0.994 vs 0.984), but flagged 54 of 158 benign slides as suspicious, compared with 12 for Gleason grading. For a tool that marks suspicious studies as Urgent, that difference directly affects the prioritization workload.</span><span class="zh"><b>模型比較看操作閾值，而不只看 AUC。</b>在 UKE 資料集上，emb-fine-tuned 的 AUC 較高（0.994 vs 0.984），但在各自的操作閾值下，158 張良性玻片中有 54 張被判為可疑，Gleason grading 則為 12 張。對會將可疑病例設為 Urgent 的工具，這個差異直接影響優先判讀的工作負擔。</span></li>
+        <li><span class="en"><b>Claims stay within what the data supports.</b> The clinical-site set records one scanner manufacturer and the scanner is unknown for over half of the public set, so neither supports a claim of robustness across scanners.</span><span class="zh"><b>宣稱不超出資料能支持的範圍。</b>臨床院所資料集僅記錄單一掃片機品牌，公開資料集有超過一半不知道掃片機，兩者都無法支持「跨掃片機穩定」的宣稱。</span></li>
       </ul></div></div>
+    <div class="block"><div class="label"><span class="en">Model decision</span><span class="zh">模型決策</span></div><div>
+      <figure class="diagram"><svg viewBox="0 0 600 290" role="img" aria-label="Slide-level AUC: Gleason grading 0.984 on UKE and 0.977 on PANDA; embedding fine-tuned 0.994 on UKE and 0.944 on PANDA." style="width:100%;height:auto;display:block">
+      <line x1="65" y1="220" x2="535" y2="220" stroke="var(--muted)" opacity=".22"/><text x="55" y="224" text-anchor="end" font-size="12" fill="var(--muted)">0.94</text><line x1="65" y1="190" x2="535" y2="190" stroke="var(--muted)" opacity=".22"/><text x="55" y="194" text-anchor="end" font-size="12" fill="var(--muted)">0.95</text><line x1="65" y1="160" x2="535" y2="160" stroke="var(--muted)" opacity=".22"/><text x="55" y="164" text-anchor="end" font-size="12" fill="var(--muted)">0.96</text><line x1="65" y1="130" x2="535" y2="130" stroke="var(--muted)" opacity=".22"/><text x="55" y="134" text-anchor="end" font-size="12" fill="var(--muted)">0.97</text><line x1="65" y1="100" x2="535" y2="100" stroke="var(--muted)" opacity=".22"/><text x="55" y="104" text-anchor="end" font-size="12" fill="var(--muted)">0.98</text><line x1="65" y1="70" x2="535" y2="70" stroke="var(--muted)" opacity=".22"/><text x="55" y="74" text-anchor="end" font-size="12" fill="var(--muted)">0.99</text><line x1="65" y1="40" x2="535" y2="40" stroke="var(--muted)" opacity=".22"/><text x="55" y="44" text-anchor="end" font-size="12" fill="var(--muted)">1.00</text>
+      <text x="65" y="22" font-size="13" fill="var(--ink)">Slide-level ROC-AUC</text>
+      <path d="M 170 88 L 440 109" stroke="var(--hema)" stroke-width="3" fill="none"/><path d="M 170 58 L 440 208" stroke="var(--accent)" stroke-width="3" fill="none"/>
+      <circle cx="170" cy="88" r="5" fill="var(--hema)"/><text x="170" y="107" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">0.984</text><circle cx="440" cy="109" r="5" fill="var(--hema)"/><text x="440" y="97" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">0.977</text><circle cx="170" cy="58" r="5" fill="var(--accent)"/><text x="170" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">0.994</text><circle cx="440" cy="208" r="5" fill="var(--accent)"/><text x="440" y="196" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">0.944</text>
+      <g fill="var(--ink)" text-anchor="middle" font-size="14"><text x="170" y="243">UKE</text><text x="440" y="243">PANDA</text></g><g fill="var(--muted)" text-anchor="middle" font-size="12"><text x="170" y="260">312 slides</text><text x="440" y="260">1,803 slides</text></g>
+      <line x1="75" y1="280" x2="100" y2="280" stroke="var(--hema)" stroke-width="3"/><text x="108" y="284" font-size="12" fill="var(--ink)">Gleason grading</text><line x1="300" y1="280" x2="325" y2="280" stroke="var(--accent)" stroke-width="3"/><text x="333" y="284" font-size="12" fill="var(--ink)">emb-fine-tuned</text></svg>
+      <figcaption><span class="en">Slide-level AUC on the same slides within each dataset. The vertical axis is truncated to show differences.</span><span class="zh">各資料集內以相同玻片比較模型 AUC；縱軸截短以呈現差異。</span></figcaption></figure>
+      <p><span class="en">Some UKE data informed model tuning but was not included in training. The improved UKE AUC therefore warranted caution, especially given the lower AUC on the larger PANDA dataset. This raised a hypothesis of tuning-related overfitting, not proof of it.</span><span class="zh">部分 UKE 資料曾用於模型調校，但未納入訓練集。因此 UKE 的 AUC 提升須審慎解讀，尤其較大型的 PANDA 資料集上 AUC 反而下降。這提出了調校過度擬合的假說，但尚非定論。</span></p>
+      <p><span class="en"><b>My recommendation:</b> retain Gleason grading as the baseline and initial POC model. I asked ML R&amp;D to incorporate UKE data into training for the next model iteration and evaluate its performance. A separate held-out evaluation set would be needed to assess generalization without tuning or training overlap.</span><span class="zh"><b>我的建議：</b>保留 Gleason grading 作為 baseline 與初版 POC 模型，並請 ML RD 將 UKE 資料納入下一版模型訓練，再觀察模型表現。後續須保留獨立測試集，避免訓練或調校資料重疊，才能評估泛化能力。</span></p>
+    </div></div>
     <div class="block"><div class="label"><span class="en">How it's maintained</span><span class="zh">維護方式</span></div><div>
       <p><span class="en">Every new model run adds its calls and scores to the slide rows and a threshold row to the model list. PM owns the structure and the composition fields; ML R&amp;D fills in model results and AUCs.</span><span class="zh">每次新的模型推論都要把判定與分數補進玻片資料，並在模型清單新增閾值紀錄。PM 負責清冊結構與組成欄位，ML RD 負責填入模型結果與 AUC。</span></p></div></div>
-    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">A model number can't be compared unless the test set, model version and threshold are written next to it.</span><span class="zh">模型數字旁邊沒有寫測試集、模型版本和閾值，就不能拿來比較。</span></p></div>
+    <div class="principle"><div class="label"><span class="en">Principle</span><span class="zh">原則</span></div><p><span class="en">Compare models on shared evaluation data; document model versions, score definitions and operating thresholds where applicable.</span><span class="zh">以共同驗證資料比較模型，並記錄模型版本、分數定義及適用的操作閾值。</span></p></div>
   </div>
   <nav class="pager" aria-label="Case studies"></nav>
 </article>
@@ -1292,15 +1306,19 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
   <p class="eyebrow"><span class="en">Working system · Context engineering &amp; harness</span><span class="zh">工作系統 · Context engineering 與 harness</span></p>
   <h1 tabindex="-1">AI Product Organization</h1>
-  <p class="lead"><span class="en">A Git-based operating system in which AI agents do product work across my portfolio, while the product knowledge outlives any single model or chat.</span><span class="zh">一套以 Git 為基礎的工作系統：AI agent 在其中處理我負責的所有產品，而產品知識不會隨著某個模型或某段對話消失。</span></p>
-  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en">LLM coding agents (Claude Code, Codex) following one set of tool-neutral working rules; a Node.js runtime with automated tests; Git as both memory and audit trail.</span><span class="zh">LLM agent（Claude Code、Codex）遵循同一套不綁定工具的工作規則；Node.js runtime 搭配自動化測試；Git 同時作為記憶與稽核紀錄。</span></dd></div></dl>
+  <p class="lead"><span class="en">A Git-based AI product management system with shared operating rules, a dedicated memory repository for each product, and a tested runtime, designed to preserve product context across sessions and AI tools.</span><span class="zh">一套以 Git 為基礎的 AI 產品管理系統：共用工作規則、每個產品獨立的記憶 repo，以及經過測試的 runtime，讓產品脈絡能跨對話與 AI 工具持續保存。</span></p>
+  <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en">Provider-neutral agent instructions designed for compatibility with Claude Code and Codex; a Node.js runtime with automated tests; Git as persistent memory and an audit trail.</span><span class="zh">不綁定工具的 agent 工作規則，設計上相容 Claude Code 與 Codex；Node.js runtime 搭配自動化測試；Git 作為持久化記憶與稽核紀錄。</span></dd></div></dl>
 
   <div class="tiers" style="margin-top:36px">
     <div><div class="kicker"><span class="en">Rules</span><span class="zh">規則</span></div><b>PDM Core</b><span class="en">Roles, authority, autonomy limits, evidence rules, and a methodology library. Shared by every product.</span><span class="zh">角色、決策權、自主邊界、證據規則與方法論庫。所有產品共用。</span></div>
     <div><div class="kicker"><span class="en">Memory</span><span class="zh">記憶</span></div><b><span class="en">One repo per product</span><span class="zh">每個產品一個 repo</span></b><span class="en">Product context (settled facts), work state (what is in progress), and a short brief generated from both.</span><span class="zh">產品脈絡（已確定事實）、工作狀態（做到哪裡），以及由兩者自動產生的簡短摘要。</span></div>
-    <div><div class="kicker"><span class="en">Execution</span><span class="zh">執行</span></div><b>Runtime</b><span class="en">Picks the right skill for each task, tracks portfolio status and decisions, and runs tests that guard the architecture.</span><span class="zh">依任務選用合適的技能、追蹤產品組合狀態與決策紀錄，並以測試守住系統架構。</span></div>
+    <div><div class="kicker"><span class="en">Execution</span><span class="zh">執行</span></div><b>Runtime</b><span class="en">Routes tasks to relevant PM skills, retrieves bounded context, derives portfolio status from product records, and tracks decisions. Automated tests guard runtime behavior and architectural constraints.</span><span class="zh">依任務路由 PM 技能、取得限定範圍的脈絡、從產品紀錄推導產品組合狀態，並追蹤決策紀錄。自動化測試檢查 runtime 行為與架構限制。</span></div>
   </div>
-  <p class="flow-cap"><span class="en">Roles: I am the decision-maker; AI agents are the assistant team, with a PDM agent coordinating research, design, QA and engineering agents shared across products.</span><span class="zh">角色：我是決策者，AI agent 是助理團隊；由 PDM agent 統籌，研究、設計、QA、工程 agent 跨產品共用。</span></p>
+  <figure class="diagram system-architecture"><div class="diagram-scroll"><svg viewBox="0 0 720 355" role="img" aria-label="Shared PDM Core and Node.js runtime support separate product memory repositories" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<rect x="190" y="10" width="340" height="72" rx="9" fill="var(--hema-soft)" stroke="var(--hema)"/><g text-anchor="middle" fill="var(--ink)"><text x="360" y="32" font-size="17" font-weight="600">PDM Core</text><text x="360" y="52" font-size="13">Shared rules · Authority · Evidence</text><text x="360" y="69" font-size="13">PM methodology library</text></g>
+<path d="M360 82 V103" stroke="var(--muted)" fill="none"/><rect x="190" y="103" width="340" height="63" rx="9" fill="var(--surface)" stroke="var(--hema)"/><g text-anchor="middle" fill="var(--ink)"><text x="360" y="128" font-size="17" font-weight="600">Node.js Runtime</text><text x="360" y="149" font-size="13">Skill routing · Context · Portfolio status</text></g><path d="M360 166 V190 M120 190 H600 M120 190 V211 M360 190 V211 M600 190 V211" stroke="var(--muted)" fill="none"/>
+<rect x="12" y="211" width="216" height="134" rx="8" fill="var(--surface)" stroke="var(--accent)"/><g text-anchor="middle" fill="var(--ink)"><text x="120" y="234" font-size="15" font-weight="600">Product A</text><text x="120" y="253" font-size="13">Memory Repo</text><text x="120" y="274" font-size="12">Product Context</text><text x="120" y="292" font-size="12">Work State</text><text x="120" y="310" font-size="12">Decision Records</text><text x="120" y="328" font-size="12">Active Brief (derived)</text></g><rect x="252" y="211" width="216" height="134" rx="8" fill="var(--surface)" stroke="var(--accent)"/><g text-anchor="middle" fill="var(--ink)"><text x="360" y="234" font-size="15" font-weight="600">Product B</text><text x="360" y="253" font-size="13">Memory Repo</text><text x="360" y="274" font-size="12">Product Context</text><text x="360" y="292" font-size="12">Work State</text><text x="360" y="310" font-size="12">Decision Records</text><text x="360" y="328" font-size="12">Active Brief (derived)</text></g><rect x="492" y="211" width="216" height="134" rx="8" fill="var(--surface)" stroke="var(--accent)"/><g text-anchor="middle" fill="var(--ink)"><text x="600" y="234" font-size="15" font-weight="600">Product C</text><text x="600" y="253" font-size="13">Memory Repo</text><text x="600" y="274" font-size="12">Product Context</text><text x="600" y="292" font-size="12">Work State</text><text x="600" y="310" font-size="12">Decision Records</text><text x="600" y="328" font-size="12">Active Brief (derived)</text></g></svg></div><figcaption><span class="en">Conceptual architecture: shared capabilities and independent product memory. Agent instructions govern behavior; the runtime provides mechanical operations and validation.</span><span class="zh">概念架構：共用能力與獨立產品記憶。Agent 工作規則規範行為；runtime 提供機械式操作與驗證。</span></figcaption></figure>
+  <p class="flow-cap"><span class="en">Implementation scope: I retain final decision authority. The PDM agent and its PM skill library are the implemented workflow. Research, design, QA and engineering agents are architectural roles, not independently implemented specialist workflows.</span><span class="zh">實作範圍：我保有最終決策權。目前已實作的是 PDM agent 與 PM 技能庫；研究、設計、QA 與工程 agent 屬於架構角色設計，尚未實作為獨立的專業工作流程。</span></p>
 
   <div class="case-body">
     <div class="block"><div class="label"><span class="en">Problem</span><span class="zh">問題</span></div><div>
@@ -1316,7 +1334,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
 
     <div class="block"><div class="label">Harness<span class="sub"><span class="en">Rules for how AI works</span><span class="zh">規範 AI 怎麼做事</span></span></div><div>
       <ul>
-        <li><span class="en"><b>Provider-neutral contract.</b> The rules live in one agent file any tool can read, so work can move from one AI tool to another.</span><span class="zh"><b>不綁定特定 AI 工具。</b>規則寫在任何工具都能讀的 agent 檔案裡，工作可以從一個 AI 工具交接到另一個。</span></li>
+        <li><span class="en"><b>Provider-neutral contract.</b> Shared instructions live in AGENTS.md, with a Claude Code adapter, so work can move between compatible AI tools under the same rules.</span><span class="zh"><b>不綁定特定 AI 工具。</b>共用規則寫在 AGENTS.md，並透過 Claude Code adapter，讓工作能在相容的 AI 工具間依同一套規則交接。</span></li>
         <li><span class="en"><b>Autonomy boundary.</b> The default is to keep working; the agent stops only for a fixed list of reasons.</span><span class="zh"><b>自主邊界。</b>預設是繼續工作，只有在明列的情況下才停下來。</span></li>
         <li><span class="en"><b>Authority matrix.</b> Vision, positioning, major scope changes and irreversible calls need my approval; the agent must state its disagreement before I decide.</span><span class="zh"><b>決策權矩陣。</b>願景、定位、重大範疇變更與不可逆決策需要我核准；agent 必須在我決定前說出它的反對意見。</span></li>
         <li><span class="en"><b>Methodology library.</b> A version-pinned library of PM skills that the agent loads for the task at hand, instead of improvising its own method.</span><span class="zh"><b>方法論庫。</b>匯入並鎖定版本的 PM 技能庫，agent 依任務需要載入，而不是自己臨場發明方法。</span></li>
@@ -1345,12 +1363,12 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   </div>
 </article>
 
-<!-- ============ EARLIER WORK (from Portfolio 2025) ============ -->
+<!-- ============ EARLIER WORK ============ -->
 <article class="view" id="view-earlier">
   <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
   <p class="eyebrow"><span class="en">Earlier work · 2020–2025</span><span class="zh">更早的作品 · 2020–2025</span></p>
   <h1 tabindex="-1"><span class="en">Earlier work</span><span class="zh">更早的作品</span></h1>
-  <p class="lead"><span class="en">Products and projects before AetherAI, across B2B SaaS, multi-platform IoT software, a consumer app and UX research.</span><span class="zh">加入雲象科技之前的產品與專案，橫跨 B2B SaaS、IoT 跨平台軟體、消費性 App 與 UX 研究。</span></p>
+  <p class="lead"><span class="en">Products and projects before aetherAI, across B2B SaaS, multi-platform IoT software, a consumer app and UX research.</span><span class="zh">加入雲象科技之前的產品與專案，橫跨 B2B SaaS、IoT 跨平台軟體、消費性 App 與 UX 研究。</span></p>
 
   <section class="proj">
     <p class="tag">SG iMED · <span class="en">Product Manager</span><span class="zh">產品經理</span> · 2024/2 – 2025/7</p>
@@ -1433,7 +1451,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
       <h2><span class="en">Work experience</span><span class="zh">工作經驗</span></h2>
 
       <div class="job">
-        <div class="job-head"><h3><span class="en">AI Product Manager <span class="org">| 雲象科技 AetherAI</span></span><span class="zh">AI 產品經理 <span class="org">| 雲象科技股份有限公司</span></span></h3><time>2026/3 – 2026/11</time></div>
+        <div class="job-head"><h3><span class="en">AI Product Manager <span class="org">| 雲象科技 aetherAI</span></span><span class="zh">AI 產品經理 <span class="org">| 雲象科技股份有限公司</span></span></h3><time>2026/3 – 2026/11</time></div>
         <ul>
           <li><span class="en">Owned multiple product lines on a digital pathology platform, including: AI-assisted detection products that train a convolutional neural network (CNN) with weakly supervised learning and use class activation maps (CAM) to show the regions the model attends to; computer vision combined with deep learning to detect manufacturing defects; label OCR to support data filing; and an automated robotic arm system to reduce production-line labor.</span><span class="zh">負責數位病理平台多條產品線，包括：以弱監督學習訓練卷積神經網路（CNN），並以 CAM 標示模型關注區域，打造輔助偵測產品；以電腦視覺結合深度學習檢測製造瑕疵；以標籤 OCR 協助資料歸檔；以自動化機械手臂系統降低產線人力需求。</span><a class="ev" href="#work"><span class="en">See work →</span><span class="zh">看作品 →</span></a></li>
           <li><span class="en">Coordinated a cross-functional team of about 7 per product line (ML, backend, frontend, QA), and worked with sales and customer support on trade shows and the sales process; for example, drove commercialization of the robotic scanning system: supervised pilot production at the factory and drove hardware fixes, supported trade-show demos in Germany and the US, and ultimately won orders in the US and Germany.</span><span class="zh">每條產品線協調約 7 人跨職能團隊（ML、後端、前端、QA），並與業務、客服團隊協作商展與銷售端流程；以機械手臂掃描系統為例，推動商業化：赴工廠監督試產並推動硬體改善、支援德美展會 demo，最終取得美國與德國訂單。</span><a class="ev" href="#product-bot"><span class="en">See work →</span><span class="zh">看作品 →</span></a></li>
@@ -1559,18 +1577,14 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   </div>
 
   <dl class="facts" style="margin-top:36px">
-    <dt><span class="en">Strengths</span><span class="zh">專長</span></dt>
-    <dd><div class="chips">
-      <span><span class="en">AI product management</span><span class="zh">AI 產品管理</span></span>
-      <span><span class="en">Model data &amp; annotation</span><span class="zh">模型資料與標註管理</span></span>
-      <span><span class="en">Model validation &amp; thresholds</span><span class="zh">模型驗證與閾值策略</span></span>
-      <span><span class="en">Human-in-the-loop workflows</span><span class="zh">人機協作流程設計</span></span>
-      <span><span class="en">Agile / Scrum (PSM I)</span><span class="zh">Agile / Scrum（PSM I）</span></span>
-      <span><span class="en">UX research &amp; usability testing</span><span class="zh">UX 研究與易用性測試</span></span>
-      <span><span class="en">AI-assisted PM workflow</span><span class="zh">AI 輔助 PM 工作流</span></span>
-    </div></dd>
-    <dt><span class="en">Tools</span><span class="zh">工具</span></dt>
-    <dd>Figma · ClickUp · Jira · GitHub · Firebase · MySQL</dd>
+    <dt><span class="en">AI product development</span><span class="zh">AI 產品開發</span></dt>
+    <dd><span class="en">Computer vision · Deep learning product management · Edge AI · Model data &amp; annotation · Model evaluation &amp; threshold strategy · Human-in-the-loop workflows</span><span class="zh">電腦視覺 · 深度學習產品管理 · Edge AI · 模型資料與標註 · 模型驗證與閾值策略 · 人機協作流程</span></dd>
+    <dt><span class="en">Agentic AI workflows</span><span class="zh">Agentic AI 工作流</span></dt>
+    <dd><span class="en">Context engineering · Agent harness design · PM skill routing · Git-based persistent memory · Human approval boundaries</span><span class="zh">Context engineering · Agent harness 設計 · PM 技能路由 · Git 持久化記憶 · 人工核准邊界</span></dd>
+    <dt><span class="en">Technical implementation</span><span class="zh">技術實作</span></dt>
+    <dd><span class="en">AI-assisted development · Node.js / JavaScript · Git / GitHub · Automated testing</span><span class="zh">AI 輔助開發 · Node.js / JavaScript · Git / GitHub · 自動化測試</span></dd>
+    <dt><span class="en">Product management &amp; tools</span><span class="zh">產品管理與工具</span></dt>
+    <dd><span class="en">Agile / Scrum (PSM I) · UX research &amp; usability testing · Figma · ClickUp · Jira · Firebase · MySQL</span><span class="zh">Agile / Scrum（PSM I）· UX 研究與易用性測試 · Figma · ClickUp · Jira · Firebase · MySQL</span></dd>
     <dt><span class="en">Working system</span><span class="zh">工作系統</span></dt>
     <dd><span class="en">My own <a href="#system">AI Product Organization</a>, a Git-based setup in which AI agents help run product work.</span><span class="zh">自建的 <a href="#system">AI Product Organization</a>，一套以 Git 為基礎、讓 AI agent 協助推進產品工作的系統。</span></dd>
     <dt><span class="en">Base</span><span class="zh">所在地</span></dt>
@@ -1583,7 +1597,7 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
     <h2><span class="en">Experience</span><span class="zh">經歷</span></h2>
   </div>
   <ol class="timeline">
-    <li><div class="when">2026/3 – 2026/11</div><div><h3><span class="en">AI Product Manager · AetherAI</span><span class="zh">AI 產品經理 · 雲象科技</span></h3>
+    <li><div class="when">2026/3 – 2026/11</div><div><h3><span class="en">AI Product Manager · aetherAI</span><span class="zh">AI 產品經理 · 雲象科技</span></h3>
       <p><span class="en">Owned multiple product lines on the aetherSlide digital pathology platform, from AI-assisted detection to an automated robotic arm. Worked with three partner hospitals in Taiwan and Germany on data, annotation and validation, and led TFDA regulatory planning.</span><span class="zh">負責 aetherSlide 數位病理的多條產品線，涵蓋從輔助偵測 AI到自動化機械手臂。與台灣及德國 3 家合作醫院推動資料、標註與驗證，並主導 TFDA 法規規劃。</span></p></div></li>
     <li><div class="when">2025/7 – 2026/3</div><div><h3><span class="en">AI Program Manager · 動見科技</span><span class="zh">AI Program Manager · 動見科技</span></h3>
       <p><span class="en">Drove computer-vision AI solutions for domestic and overseas fleet management, from solution definition and feasibility validation to hardware-software delivery. Completed customer validation and secured the company's first order of 2025.</span><span class="zh">推動國內外車隊管理的電腦視覺 AI 解決方案，從方案定義、可行性驗證到軟硬整合交付；完成客戶驗證，取得公司 2025 年第一張訂單。</span></p></div></li>
@@ -1685,26 +1699,14 @@ html[data-lang="en"] .cv-sec > h2 { text-transform: uppercase; letter-spacing: .
   }
   window.addEventListener('hashchange', function () { route(false); });
 
-  /* resume PDFs: saved through the downloads capability; plain links if it is unavailable */
-  function dlReady() { return (window.claude && window.claude.use) ? window.claude.use('downloads') : Promise.resolve(null); }
   document.querySelectorAll('.resume-dl button[data-file]').forEach(function (btn) {
-    var dlMsg = btn.closest('.resume-dl').querySelector('.dl-msg');
-    function say(en, zh) { if (dlMsg) dlMsg.textContent = root.getAttribute('data-lang') === 'zh' ? zh : en; }
     btn.addEventListener('click', function () {
-      var file = btn.getAttribute('data-file');
-      dlReady().then(function (dl) {
-        if (!dl) { window.open(file, '_blank'); return; }
-        return fetch(file).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.blob(); })
-          .then(function (blob) { return dl.save({ filename: file, data: blob }); })
-          .then(function () { say('Saved.', '已下載。'); })
-          .catch(function (err) {
-            var code = err && err.code;
-            if (code === 'declined') { say('', ''); return; }
-            if (code === 'rate_limited') { say('Please try again in a moment.', '請稍後再試一次。'); return; }
-            if (code === 'host_unavailable') { say('Open this page in a browser or on a computer to download.', '請改用瀏覽器或電腦開啟此頁下載。'); return; }
-            say('Download is unavailable here.', '此處無法下載。');
-          });
-      });
+      var a = document.createElement('a');
+      a.href = btn.getAttribute('data-file');
+      a.download = btn.getAttribute('data-file');
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     });
   });
   route(true);
