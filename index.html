@@ -423,6 +423,8 @@ p, html[data-lang="zh"] p,
 .spec-section-heading { scroll-margin-top: 80px; }
 .spec-return-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .spec-return-footer { margin-top: 32px; }
+.ticket-title-label { margin: 3rem 0 .5rem; }
+.ticket-title-label + h2 { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -526,7 +528,8 @@ p, html[data-lang="zh"] p,
   <div class="section-head"><h2><span class="en">Product Specifications</span><span class="zh">產品規格</span></h2></div>
   <div class="products" id="spec-cards">
     <a class="product" href="#spec-prostate-panel"><h3><span class="en">Prostate Biopsy AI Panel &amp; Worklist</span><span class="zh">攝護腺切片 AI 面板與工作清單</span></h3><p><span class="en">Read the study summary before opening a slide, then inspect its classification and suspicious regions.</span><span class="zh">先在工作清單查看病例摘要，再開片檢視個別玻片的分類與可疑區域。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
-    <a class="product" href="#spec-colon-phrases"><h3><span class="en">Colon Biopsy Clinical Quick Phrases</span><span class="zh">大腸切片臨床常用語句</span></h3><p><span class="en">Two specifications connect a read-only Viewer with personal phrase management in AI Settings.</span><span class="zh">兩份規格銜接 Viewer 的唯讀語句與 AI Settings 的個人語句管理。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
+    <a class="product" href="#spec-colon-phrases"><h3><span class="en">Colon Biopsy Quick Phrases · Viewer</span><span class="zh">大腸切片常用語句 · Viewer</span></h3><p><span class="en">Review and copy saved phrases while reading an AI result.</span><span class="zh">檢視 AI 結果時，查看並複製已儲存的語句。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
+    <a class="product" href="#spec-colon-phrase-settings"><h3><span class="en">Colon Biopsy Quick Phrases · AI Settings</span><span class="zh">大腸切片常用語句 · AI Settings</span></h3><p><span class="en">Manage personal phrases for use in the Viewer.</span><span class="zh">管理個人常用語句，供 Viewer 判讀時取用。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
     <a class="product" href="#spec-colon-history"><h3><span class="en">Colon Biopsy History</span><span class="zh">大腸切片 AI 檢視紀錄</span></h3><p><span class="en">Trace who first viewed each AI result while keeping diagnostic text and detailed interactions out of the log.</span><span class="zh">追溯每筆 AI 結果由誰首次檢視，紀錄不含診斷文字與詳細操作行為。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
     <a class="product" href="#spec-prostate-baseline"><h3><span class="en">Prostate Biopsy ML Cancer Binary Classification Baseline</span><span class="zh">攝護腺切片癌症二元分類模型基準</span></h3><p><span class="en">Define patient-level separation, a locked test set and subgroup reporting before evaluating a baseline model.</span><span class="zh">在評估基準模型前，定義病人層級切分、鎖定測試集與子群報告。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
   </div>
@@ -576,7 +579,7 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Prostate Biopsy AI Panel &amp; Worklist</span><span class="zh">攝護腺切片 AI 面板與工作清單</span></h1>
   <p class="lead"><span class="en">Read the study summary before opening a slide, then inspect its classification and suspicious regions.</span><span class="zh">先在工作清單查看病例摘要，再開片檢視個別玻片的分類與可疑區域。</span></p>
-  <p><span class="en">Portfolio reconstruction based on historical PRDs, tickets and product decisions.</span><span class="zh">依據歷史 PRD、Ticket 與產品決策重建的作品集版本。</span></p>
+  <p class="eyebrow ticket-title-label">Ticket Title</p>
   <h2 class="section-head"><span class="en">[DEMO][Prostate Biopsy] Review cancer classification and heatmaps in the Viewer AI Panel</span><span class="zh">[DEMO][Prostate Biopsy] 在 Viewer 檢視 Prostate Biopsy AI Panel 之癌症判定與熱圖</span></h2>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a pathologist, I want to see a study’s AI result in the Worklist before opening a slide, then review each slide’s classification and suspicious regions in the Viewer so I can prioritize cases and examine the flagged tissue.</span><span class="zh">作為病理醫師，我希望在開啟玻片前，先於 Worklist 確認病例的 AI 分析結果，並於 Viewer 檢視個別玻片的癌症判定及可疑區域，以利安排判讀優先順序及檢視可疑組織。</span></p>
@@ -731,9 +734,9 @@ p, html[data-lang="zh"] p,
     <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
   </div>
   <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
-  <h1 tabindex="-1"><span class="en">Colon Biopsy Clinical Quick Phrases</span><span class="zh">大腸切片臨床常用語句</span></h1>
-  <p class="lead"><span class="en">Two specifications connect a read-only Viewer with personal phrase management in AI Settings.</span><span class="zh">兩份規格銜接 Viewer 的唯讀語句與 AI Settings 的個人語句管理。</span></p>
-  <p><span class="en">Portfolio reconstruction based on historical PRDs, tickets and product decisions.</span><span class="zh">依據歷史 PRD、Ticket 與產品決策重建的作品集版本。</span></p>
+  <h1 tabindex="-1"><span class="en">Colon Biopsy Quick Phrases · Viewer</span><span class="zh">大腸切片常用語句 · Viewer</span></h1>
+  <p class="lead"><span class="en">Review and copy saved phrases while reading an AI result.</span><span class="zh">檢視 AI 結果時，查看並複製已儲存的語句。</span></p>
+  <p class="eyebrow ticket-title-label">Ticket Title</p>
   <h2 class="section-head"><span class="en">[Colon Biopsy][Viewer] Clinical Quick Phrases</span><span class="zh">[Colon Biopsy][Viewer] 常用語句</span></h2>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a pathologist reviewing an AI result, I want to look up and copy preset phrases to reduce repeated typing.</span><span class="zh">作為病理醫師，我希望在檢視 AI 分析結果時，快速查看及複製預先設定的常用語句，以減少重複輸入。</span></p>
@@ -856,6 +859,19 @@ p, html[data-lang="zh"] p,
       <p><b>Then</b> <span class="en">neither the selected option nor its contents enter the history.</span><span class="zh">歷史紀錄不含所選項目與內容。</span></p>
     </div>
   </section>
+  <div class="pager"></div>
+  <div class="spec-return-footer"><a class="back" href="#product-colon-specifications">← <span class="en">Back to Colon Biopsy</span><span class="zh">返回大腸切片產品頁</span></a></div>
+</article>
+
+<article class="view" id="view-spec-colon-phrase-settings" data-kind="spec">
+  <div class="spec-return-links">
+    <a class="back" href="#product-colon-specifications">← <span class="en">Back to Colon Biopsy</span><span class="zh">返回大腸切片產品頁</span></a>
+    <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
+  </div>
+  <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
+  <h1 tabindex="-1"><span class="en">Colon Biopsy Quick Phrases · AI Settings</span><span class="zh">大腸切片常用語句 · AI Settings</span></h1>
+  <p class="lead"><span class="en">Manage personal phrases for use in the Viewer.</span><span class="zh">管理個人常用語句，供 Viewer 判讀時取用。</span></p>
+  <p class="eyebrow ticket-title-label">Ticket Title</p>
   <h2 class="section-head"><span class="en">[Colon Biopsy][AI Settings] Manage Clinical Quick Phrases</span><span class="zh">[Colon Biopsy][AI Settings] 常用語句管理</span></h2>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a pathologist, I want to manage personal phrases and use them when reviewing AI results in the Viewer.</span><span class="zh">作為病理醫師，我希望能夠管理自己的常用語句，並於 Viewer 檢視 AI Result 時使用。</span></p>
@@ -987,7 +1003,7 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Colon Biopsy History</span><span class="zh">大腸切片 AI 檢視紀錄</span></h1>
   <p class="lead"><span class="en">Trace who first viewed each AI result while keeping diagnostic text and detailed interactions out of the log.</span><span class="zh">追溯每筆 AI 結果由誰首次檢視，紀錄不含診斷文字與詳細操作行為。</span></p>
-  <p><span class="en">Portfolio reconstruction based on historical PRDs, tickets and product decisions.</span><span class="zh">依據歷史 PRD、Ticket 與產品決策重建的作品集版本。</span></p>
+  <p class="eyebrow ticket-title-label">Ticket Title</p>
   <h2 class="section-head"><span class="en">[Colon Biopsy] Viewing History</span><span class="zh">[Colon Biopsy] 檢視紀錄（History）</span></h2>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a healthcare administrator, I want to know whether a user viewed an AI result so I can trace AI use without interrupting reading or retaining diagnostic text.</span><span class="zh">作為醫療機構管理者，我希望能夠確認 AI 分析結果是否曾被使用者檢視，以利追溯 AI 使用情況，同時不影響醫師的判讀流程，也不保存診斷內容。</span></p>
@@ -1085,7 +1101,7 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><span class="en">Product Specifications</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Prostate Biopsy ML Cancer Binary Classification Baseline</span><span class="zh">攝護腺切片癌症二元分類模型基準</span></h1>
   <p class="lead"><span class="en">Define patient-level separation, a locked test set and subgroup reporting before evaluating a baseline model.</span><span class="zh">在評估基準模型前，定義病人層級切分、鎖定測試集與子群報告。</span></p>
-  <p><span class="en">Portfolio reconstruction based on historical PRDs, tickets and product decisions.</span><span class="zh">依據歷史 PRD、Ticket 與產品決策重建的作品集版本。</span></p>
+  <p class="eyebrow ticket-title-label">Ticket Title</p>
   <h2 class="section-head">[Prostate Biopsy][ML] Cancer Binary Classification Baseline</h2>
   <section class="ticket-section"><h3>Objective</h3>
     <p><span class="en">Establish a binary cancer classification baseline using prostate biopsy data from Hospital XX in Germany and evaluate first-phase performance on cancer slides.</span><span class="zh">利用 xx醫院提供的 Prostate Biopsy 資料，建立癌症二元分類 Baseline，評估模型於癌症玻片辨識的第一階段表現。</span></p>
@@ -1205,17 +1221,6 @@ p, html[data-lang="zh"] p,
       <p><b>When</b> <span class="en">the report describes its composition</span><span class="zh">報告描述樣本組成</span></p>
       <p><b>Then</b> <span class="en">it explains why sample frequencies cannot represent real clinical prevalence.</span><span class="zh">說明樣本比例無法代表真實臨床盛行率的原因。</span></p>
     </div>
-  </section>
-  <section class="ticket-section"><h3>ML Validation Workflow</h3>
-    <p><span class="en">Required evaluation workflow. Execution has not been confirmed.</span><span class="zh">本規格要求以下驗證流程，未確認實驗已執行。</span></p>
-    <ol>
-      <li><span class="en">T / TS / N data from Hospital XX in Germany</span><span class="zh">xx醫院 T / TS / N 資料</span></li>
-      <li>H&amp;E Model Input + IHC Label Confirmation</li>
-      <li>Patient-level Split</li>
-      <li>Training / Validation with Grouped Stratified K-fold</li>
-      <li>Independent Locked Test Set</li>
-      <li>Evaluation Metrics</li>
-    </ol>
   </section>
   <div class="pager"></div>
   <div class="spec-return-footer"><a class="back" href="#product-prostate-specifications">← <span class="en">Back to Prostate Biopsy</span><span class="zh">返回攝護腺切片產品頁</span></a></div>
@@ -1586,7 +1591,8 @@ p, html[data-lang="zh"] p,
   <section class="related related-specs">
     <h2 class="spec-section-heading" id="product-colon-specifications" tabindex="-1"><span class="en">Product Specification Examples</span><span class="zh">產品規格範例</span></h2>
     <div class="cases">
-      <a class="case" href="#spec-colon-phrases"><h3><span class="en">Clinical Quick Phrases · Viewer &amp; AI Settings</span><span class="zh">臨床常用語句 · Viewer 與 AI Settings</span></h3></a>
+      <a class="case" href="#spec-colon-phrases"><h3><span class="en">Clinical Quick Phrases · Viewer</span><span class="zh">臨床常用語句 · Viewer</span></h3></a>
+      <a class="case" href="#spec-colon-phrase-settings"><h3><span class="en">Clinical Quick Phrases · AI Settings</span><span class="zh">臨床常用語句 · AI Settings</span></h3></a>
       <a class="case" href="#spec-colon-history"><h3><span class="en">Viewing History</span><span class="zh">AI 檢視紀錄</span></h3></a>
     </div>
   </section>

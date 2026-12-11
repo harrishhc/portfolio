@@ -56,7 +56,7 @@ test('resume downloads', async ({page}) => {
 });
 
 const specRoutes = [
-  'spec-prostate-panel', 'spec-colon-phrases', 'spec-colon-history', 'spec-prostate-baseline'
+  'spec-prostate-panel', 'spec-colon-phrases', 'spec-colon-phrase-settings', 'spec-colon-history', 'spec-prostate-baseline'
 ];
 test('specification cards open every case and return home', async ({page}) => {
   await page.goto('/#work');
@@ -89,16 +89,17 @@ test('ticket headings retain source format and scenario bodies switch language',
       const other = lang === 'en' ? 'zh' : 'en';
       await expect(view.locator('.' + other + ':visible')).toHaveCount(0);
       await expect(view.locator('h1 .' + lang)).toBeVisible();
-      await expect(view.locator('.ticket-section h3').filter({hasText: /^Functional Requirements$/})).toHaveCount(index === 1 ? 2 : 1);
-      await expect(view.locator('.spec-scenario h4:visible').filter({hasText: /^Scenario [0-9]{2}$/})).toHaveCount([9, 16, 5, 6][index]);
-      await expect(view.locator('.spec-scenario p > .' + lang + ':visible')).toHaveCount(3 * [9, 16, 5, 6][index]);
+      await expect(view.locator('.ticket-title-label + h2')).toHaveCount(1);
+      await expect(view.locator('.ticket-section h3').filter({hasText: /^Functional Requirements$/})).toHaveCount(1);
+      await expect(view.locator('.spec-scenario h4:visible').filter({hasText: /^Scenario [0-9]{2}$/})).toHaveCount([9, 7, 9, 5, 6][index]);
+      await expect(view.locator('.spec-scenario p > .' + lang + ':visible')).toHaveCount(3 * [9, 7, 9, 5, 6][index]);
     }
   }
 });
 
 test('biopsy product pages link to their own specifications', async ({page}) => {
   const products = {
-    colon: ['spec-colon-phrases', 'spec-colon-history'],
+    colon: ['spec-colon-phrases', 'spec-colon-phrase-settings', 'spec-colon-history'],
     prostate: ['spec-prostate-panel', 'spec-prostate-baseline']
   };
   for (const [product, routes] of Object.entries(products)) {
@@ -113,7 +114,7 @@ test('biopsy product pages link to their own specifications', async ({page}) => 
       await expect(page.locator('.view.active h2').first()).toContainText('Biopsy]');
       const returns = page.locator('.view.active a[href="#product-' + product + '-specifications"]');
       await expect(returns).toHaveCount(2);
-      await returns.nth(routes.indexOf(route)).click();
+      await returns.nth(routes.indexOf(route) % 2).click();
       await expect(section).toBeFocused();
       await expect(section).toBeInViewport();
       await expect(page.locator('#view-product-' + product)).toBeVisible();
