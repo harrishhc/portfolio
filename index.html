@@ -719,7 +719,7 @@ p, html[data-lang="zh"] p,
       <p><b>Then</b> <span class="en">the original row and first-view timestamp remain unchanged.</span><span class="zh">不新增紀錄，首次檢視時間不變。</span></p>
     </div>
   </section>
-  <section class="ticket-section"><h3>PRD 補充：Classification 與 Heatmap Threshold</h3>
+  <section class="ticket-section"><h3>PRD Addendum: Classification and Heatmap Threshold</h3>
     <p><span class="en">The heatmap threshold is lower than the classification threshold.</span><span class="zh">Heatmap Threshold 低於 Classification Threshold。</span></p>
     <p><span class="en">A slide classified as “Not suspicious for cancer” can therefore still have a heatmap.</span><span class="zh">因此，即使 AI Result 為 Not suspicious for cancer，仍可能有 Heatmap 產出。</span></p>
     <p><span class="en">Determine visibility from the presence of heatmap output independently of the classification.</span><span class="zh">UI 應根據模型實際是否產出 Heatmap 決定顯示狀態，而不是根據 Classification Result。</span></p>
@@ -979,7 +979,7 @@ p, html[data-lang="zh"] p,
       <p><b>Then</b> <span class="en">all hospital users receive the defaults and can edit their own copies.</span><span class="zh">院內所有使用者取得預設語句，且仍可編輯自己的內容。</span></p>
     </div>
   </section>
-  <section class="ticket-section"><h3>PRD 補充：法規與功能取捨</h3>
+  <section class="ticket-section"><h3>PRD Addendum: Regulatory and Feature Trade-offs</h3>
 <p><span class="en">The original Production Phase shipped. I subsequently revised the specification to separate AI-assisted reading from report authorship. The physician owns the wording and records the final diagnosis in the LIS. Release of the revised quick-phrase design has not been confirmed.</span><span class="zh">原始 Production Phase 已上線。之後我重新調整規格，將 AI 輔助判讀與撰寫報告分開。語句由醫師維護，正式診斷由醫師於 LIS 記錄。後續常用語句版本的發布狀態尚未確認。</span></p>
     <table class="data"><thead><tr><th scope="col"><span class="en">Original Production Phase (released)</span><span class="zh">原始 Production Phase（已上線）</span></th><th scope="col"><span class="en">Revised quick-phrase specification</span><span class="zh">後續常用語句規格</span></th></tr></thead><tbody>
       <tr><td><span class="en">Diagnosis and Microscopic Description fields</span><span class="zh">Diagnosis 與 Microscopic Description 雙欄位</span></td><td><span class="en">One free-text field</span><span class="zh">單一文字欄位</span></td></tr>

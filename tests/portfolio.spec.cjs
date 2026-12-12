@@ -91,6 +91,7 @@ test('ticket headings retain source format and scenario bodies switch language',
       await expect(view.locator('h1 .' + lang)).toBeVisible();
       await expect(view.locator('.ticket-title-label + h2')).toHaveCount(1);
       await expect(view.locator('.ticket-section h3').filter({hasText: /^Functional Requirements$/})).toHaveCount(1);
+      await expect(view.locator('.ticket-section > h3').filter({hasText: /[\u3400-\u9fff]/})).toHaveCount(0);
       await expect(view.locator('.spec-scenario h4:visible').filter({hasText: /^Scenario [0-9]{2}$/})).toHaveCount([9, 7, 9, 5, 6][index]);
       await expect(view.locator('.spec-scenario p > .' + lang + ':visible')).toHaveCount(3 * [9, 7, 9, 5, 6][index]);
     }
