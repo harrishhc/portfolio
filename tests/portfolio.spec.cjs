@@ -58,14 +58,14 @@ test('resume downloads', async ({page}) => {
 const specRoutes = [
   'spec-prostate-panel', 'spec-colon-phrases', 'spec-colon-phrase-settings', 'spec-colon-history', 'spec-prostate-baseline'
 ];
-test('specification cards open every case and return home', async ({page}) => {
-  await page.goto('/#work');
+test('specification cards open every case', async ({page}) => {
   for (const route of specRoutes) {
+    await page.goto('/#work');
     await page.locator('#spec-cards a[href="#' + route + '"]').click();
     const view = page.locator('#view-' + route);
     await expect(view).toBeVisible();
-    await view.locator('a[href="#work"]').click();
-    await expect(page.locator('#view-work')).toBeVisible();
+    await expect(view.locator(':scope > a.back')).toHaveCount(1);
+    await expect(view.locator(':scope > a.back[href="#work"]')).toHaveCount(0);
   }
 });
 test('specification pagers follow case order in both directions', async ({page}) => {
