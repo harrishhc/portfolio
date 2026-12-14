@@ -423,10 +423,7 @@ p, html[data-lang="zh"] p,
 .spec-section-heading { scroll-margin-top: 80px; }
 .spec-return-footer { margin-top: 32px; }
 .term { white-space: nowrap; }
-.ticket-header { margin-top: 36px; }
-.ticket-header .eyebrow { margin: 0 0 8px; }
-.view .ticket-header h2 { font-size: clamp(20px, 3vw, 24px); font-weight: 600; line-height: 1.4; text-wrap: balance; }
-.ticket-header + .ticket-section { margin-top: 24px; }
+.ticket-title p { text-wrap: balance; }
 .ticket-section > h3 { font-size: 18px; margin-bottom: 6px; }
 </style>
 </head>
@@ -570,10 +567,9 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><a href="#product-prostate">Biopsy · Prostate</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Prostate Biopsy AI Panel &amp; Worklist</span><span class="zh">攝護腺切片 <span class="term">AI 面板</span>與工作清單</span></h1>
   <p class="lead"><span class="en">Read the study summary before opening a slide, then inspect its classification and suspicious regions.</span><span class="zh">先在工作清單查看病例摘要，再開片檢視個別玻片的分類與可疑區域。</span></p>
-  <header class="ticket-header">
-    <p class="eyebrow">DEMO</p>
-    <h2><span class="en">Review cancer classification and heatmaps in the Viewer AI Panel</span><span class="zh">在 Viewer 的 AI Panel 檢視癌症判定與熱圖</span></h2>
-  </header>
+  <section class="ticket-section ticket-title"><h3>Ticket Title</h3>
+    <p><span class="en">[DEMO][Prostate Biopsy] Review cancer classification and heatmaps in the Viewer AI Panel</span><span class="zh">[DEMO][Prostate Biopsy] 在 Viewer 檢視 Prostate Biopsy AI Panel 之癌症判定與熱圖</span></p>
+  </section>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a pathologist, I want to see a study’s AI result in the Worklist before opening a slide, then review each slide’s classification and suspicious regions in the Viewer so I can prioritize cases and examine the flagged tissue.</span><span class="zh">作為病理醫師，我希望在開啟玻片前，先於 Worklist 確認病例的 AI 分析結果，並於 Viewer 檢視個別玻片的癌症判定及可疑區域，以利安排判讀優先順序及檢視可疑組織。</span></p>
   </section>
@@ -726,10 +722,9 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><a href="#product-colon">Biopsy · Colon</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Colon Biopsy Quick Phrases · Viewer</span><span class="zh">大腸切片常用語句 · Viewer</span></h1>
   <p class="lead"><span class="en">Review and copy saved phrases while reading an AI result.</span><span class="zh">檢視 AI 結果時，查看並複製已儲存的語句。</span></p>
-  <header class="ticket-header">
-    <p class="eyebrow">Viewer</p>
-    <h2><span class="en">Clinical Quick Phrases</span><span class="zh">常用語句</span></h2>
-  </header>
+  <section class="ticket-section ticket-title"><h3>Ticket Title</h3>
+    <p><span class="en">[Colon Biopsy][Viewer] Clinical Quick Phrases</span><span class="zh">[Colon Biopsy][Viewer] 常用語句</span></p>
+  </section>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a pathologist reviewing an AI result, I want to look up and copy preset phrases to reduce repeated typing.</span><span class="zh">作為病理醫師，我希望在檢視 AI 分析結果時，快速查看及複製預先設定的常用語句，以減少重複輸入。</span></p>
   </section>
@@ -860,10 +855,9 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><a href="#product-colon">Biopsy · Colon</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Colon Biopsy Quick Phrases · AI Settings</span><span class="zh">大腸切片常用語句 · AI Settings</span></h1>
   <p class="lead"><span class="en">Manage personal phrases for use in the Viewer.</span><span class="zh">管理個人常用語句，供 Viewer 判讀時取用。</span></p>
-  <header class="ticket-header">
-    <p class="eyebrow">AI Settings</p>
-    <h2><span class="en">Manage Clinical Quick Phrases</span><span class="zh">常用語句管理</span></h2>
-  </header>
+  <section class="ticket-section ticket-title"><h3>Ticket Title</h3>
+    <p><span class="en">[Colon Biopsy][AI Settings] Manage Clinical Quick Phrases</span><span class="zh">[Colon Biopsy][AI Settings] 常用語句管理</span></p>
+  </section>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a pathologist, I want to manage personal phrases and use them when reviewing AI results in the Viewer.</span><span class="zh">作為病理醫師，我希望能夠管理自己的常用語句，並於 Viewer 檢視 AI Result 時使用。</span></p>
   </section>
@@ -991,9 +985,9 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><a href="#product-colon">Biopsy · Colon</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Colon Biopsy History</span><span class="zh">大腸切片 AI 檢視紀錄</span></h1>
   <p class="lead"><span class="en">Trace who first viewed each AI result while keeping diagnostic text and detailed interactions out of the log.</span><span class="zh">追溯每筆 AI 結果由誰首次檢視，紀錄不含診斷文字與詳細操作行為。</span></p>
-  <header class="ticket-header">
-    <h2><span class="en">Viewing History</span><span class="zh">檢視紀錄（History）</span></h2>
-  </header>
+  <section class="ticket-section ticket-title"><h3>Ticket Title</h3>
+    <p><span class="en">[Colon Biopsy] Viewing History</span><span class="zh">[Colon Biopsy] 檢視紀錄（History）</span></p>
+  </section>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a healthcare administrator, I want to know whether a user viewed an AI result so I can trace AI use without interrupting reading or retaining diagnostic text.</span><span class="zh">作為醫療機構管理者，我希望能夠確認 AI 分析結果是否曾被使用者檢視，以利追溯 AI 使用情況，同時不影響醫師的判讀流程，也不保存診斷內容。</span></p>
   </section>
@@ -1087,10 +1081,9 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><a href="#product-prostate">Biopsy · Prostate</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Prostate Biopsy ML Cancer Binary Classification Baseline</span><span class="zh">攝護腺切片癌症二元分類模型基準</span></h1>
   <p class="lead"><span class="en">Define patient-level separation, a locked test set and subgroup reporting before evaluating a baseline model.</span><span class="zh">在評估基準模型前，定義病人層級切分、鎖定測試集與子群報告。</span></p>
-  <header class="ticket-header">
-    <p class="eyebrow">ML</p>
-    <h2>Cancer Binary Classification Baseline</h2>
-  </header>
+  <section class="ticket-section ticket-title"><h3>Ticket Title</h3>
+    <p>[Prostate Biopsy][ML] Cancer Binary Classification Baseline</p>
+  </section>
   <section class="ticket-section"><h3>Objective</h3>
     <p><span class="en">Establish a binary cancer classification baseline using prostate biopsy data from Hospital XX in Germany and evaluate first-phase performance on cancer slides.</span><span class="zh">利用 xx醫院提供的 Prostate Biopsy 資料，建立癌症二元分類 Baseline，評估模型於癌症玻片辨識的第一階段表現。</span></p>
   </section>
