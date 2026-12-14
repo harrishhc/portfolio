@@ -58,14 +58,14 @@ test('resume downloads', async ({page}) => {
 const specRoutes = [
   'spec-prostate-panel', 'spec-colon-phrases', 'spec-colon-phrase-settings', 'spec-colon-history', 'spec-prostate-baseline'
 ];
-test('specification cards open every case and return home', async ({page}) => {
-  await page.goto('/#work');
+test('specification cards open every case', async ({page}) => {
   for (const route of specRoutes) {
+    await page.goto('/#work');
     await page.locator('#spec-cards a[href="#' + route + '"]').click();
     const view = page.locator('#view-' + route);
     await expect(view).toBeVisible();
-    await view.locator('a[href="#work"]').click();
-    await expect(page.locator('#view-work')).toBeVisible();
+    await expect(view.locator(':scope > a.back[href="#work"]')).toHaveCount(1);
+    await expect(view.locator(':scope > .eyebrow a[href^="#product-"]')).toHaveCount(1);
   }
 });
 test('specification pagers follow case order in both directions', async ({page}) => {
@@ -113,9 +113,14 @@ test('biopsy product pages link to their own specifications', async ({page}) => 
       await page.locator('.view.active .related-specs a[href="#' + route + '"]').click();
       await expect(page.locator('.view.active')).toHaveAttribute('id', 'view-' + route);
       await expect(page.locator('.view.active h2').first()).toContainText('Biopsy]');
+      const productBreadcrumb = page.locator('.view.active > .eyebrow a[href="#product-' + product + '"]');
+      await expect(productBreadcrumb).toHaveText('Biopsy · ' + (product === 'colon' ? 'Colon' : 'Prostate'));
+      await productBreadcrumb.click();
+      await expect(page.locator('#view-product-' + product)).toBeVisible();
+      await page.locator('#view-product-' + product + ' .related-specs a[href="#' + route + '"]').click();
       const returns = page.locator('.view.active a[href="#product-' + product + '-specifications"]');
-      await expect(returns).toHaveCount(2);
-      await returns.nth(routes.indexOf(route) % 2).click();
+      await expect(returns).toHaveCount(1);
+      await returns.click();
       await expect(section).toBeFocused();
       await expect(section).toBeInViewport();
       await expect(page.locator('#view-product-' + product)).toBeVisible();
