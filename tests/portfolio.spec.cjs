@@ -58,10 +58,18 @@ test('resume downloads', async ({page}) => {
 const specRoutes = [
   'spec-prostate-panel', 'spec-colon-phrases', 'spec-colon-phrase-settings', 'spec-colon-history', 'spec-prostate-baseline'
 ];
-test('specification cards open every case', async ({page}) => {
+test('work lists products without a standalone specifications grid', async ({page}) => {
+  await page.goto('/#work');
+  const work = page.locator('#view-work');
+  await expect(work).toBeVisible();
+  await expect(work.locator('#spec-cards, a[href^="#spec-"]')).toHaveCount(0);
+  await expect(work.locator('a[href="#product-qc"] h3')).toHaveText('Slide QC');
+  await expect(page.locator('#view-product-qc h1')).toHaveText('Slide QC');
+  await expect(page.locator('#view-product-prostate h1')).toHaveText('Biopsy · Prostate');
+});
+test('specification deep links preserve return navigation', async ({page}) => {
   for (const route of specRoutes) {
-    await page.goto('/#work');
-    await page.locator('#spec-cards a[href="#' + route + '"]').click();
+    await page.goto('/#' + route);
     const view = page.locator('#view-' + route);
     await expect(view).toBeVisible();
     await expect(view.locator(':scope > a.back[href="#work"]')).toHaveCount(1);
@@ -80,7 +88,7 @@ test('specification pagers follow case order in both directions', async ({page})
     }
   }
 });
-test('ticket headings retain source format and scenario bodies switch language', async ({page}) => {
+test('ticket headings separate metadata and scenario bodies switch language', async ({page}) => {
   for (const [index, route] of specRoutes.entries()) {
     await page.goto('/#' + route);
     const view = page.locator('#view-' + route);
@@ -89,7 +97,9 @@ test('ticket headings retain source format and scenario bodies switch language',
       const other = lang === 'en' ? 'zh' : 'en';
       await expect(view.locator('.' + other + ':visible')).toHaveCount(0);
       await expect(view.locator('h1 .' + lang)).toBeVisible();
-      await expect(view.locator('.ticket-title-label + h2')).toHaveCount(1);
+      const title = view.locator('.ticket-header h2');
+      await expect(title).toBeVisible();
+      await expect(title).not.toContainText('[');
       await expect(view.locator('.ticket-section h3').filter({hasText: /^Functional Requirements$/})).toHaveCount(1);
       await expect(view.locator('.ticket-section > h3').filter({hasText: /[\u3400-\u9fff]/})).toHaveCount(0);
       await expect(view.locator('.spec-scenario h4:visible').filter({hasText: /^Scenario [0-9]{2}$/})).toHaveCount([9, 7, 9, 5, 6][index]);
@@ -112,7 +122,7 @@ test('biopsy product pages link to their own specifications', async ({page}) => 
     for (const route of routes) {
       await page.locator('.view.active .related-specs a[href="#' + route + '"]').click();
       await expect(page.locator('.view.active')).toHaveAttribute('id', 'view-' + route);
-      await expect(page.locator('.view.active h2').first()).toContainText('Biopsy]');
+      await expect(page.locator('.view.active .ticket-header h2')).toHaveText(/\S/);
       const productBreadcrumb = page.locator('.view.active > .eyebrow a[href="#product-' + product + '"]');
       await expect(productBreadcrumb).toHaveText('Biopsy · ' + (product === 'colon' ? 'Colon' : 'Prostate'));
       await productBreadcrumb.click();
