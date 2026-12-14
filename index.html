@@ -422,8 +422,12 @@ p, html[data-lang="zh"] p,
 .ticket-section li + li { margin-top: .35em; }
 .spec-section-heading { scroll-margin-top: 80px; }
 .spec-return-footer { margin-top: 32px; }
-.ticket-title-label { margin: 3rem 0 .5rem; }
-.ticket-title-label + h2 { margin-top: 0; }
+.term { white-space: nowrap; }
+.ticket-header { margin-top: 36px; }
+.ticket-header .eyebrow { margin: 0 0 8px; }
+.view .ticket-header h2 { font-size: clamp(20px, 3vw, 24px); font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.ticket-header + .ticket-section { margin-top: 24px; }
+.ticket-section > h3 { font-size: 18px; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -482,7 +486,7 @@ p, html[data-lang="zh"] p,
     </a>
     <a class="product" href="#product-qc">
       <span class="tag"><span class="en">Lab quality control</span><span class="zh">實驗室品質管控</span></span>
-      <h3>aetherSlide QC</h3>
+      <h3>Slide QC</h3>
       <p><span class="en">Screens every scanned slide for scan and specimen defects, then routes each flagged slide to rescan or recut.</span><span class="zh">在判讀前篩檢每張掃描玻片的掃描與檢體瑕疵，並把被標記的玻片導向重掃或重切。</span></p>
       <span class="more"><span class="en">View product →</span><span class="zh">查看產品 →</span></span>
     </a>
@@ -522,15 +526,6 @@ p, html[data-lang="zh"] p,
       <p><span class="en">AI cameras in fleet vehicles that detect road conditions and driver behavior on the vehicle and warn the driver by voice, then upload event videos for coaching. Won the company’s first order of 2025.</span><span class="zh">裝在車隊車輛上的 AI 攝影機，在車上即時偵測路況與駕駛行為並語音提醒，事件影片上傳雲端供管理者輔導駕駛。取得公司 2025 年第一張訂單。</span></p>
       <span class="more"><span class="en">View product →</span><span class="zh">查看產品 →</span></span>
     </a>
-  </div>
-
-  <div class="section-head"><h2><span class="en">Product Specifications</span><span class="zh">產品規格</span></h2></div>
-  <div class="products" id="spec-cards">
-    <a class="product" href="#spec-prostate-panel"><h3><span class="en">Prostate Biopsy AI Panel &amp; Worklist</span><span class="zh">攝護腺切片 AI 面板與工作清單</span></h3><p><span class="en">Read the study summary before opening a slide, then inspect its classification and suspicious regions.</span><span class="zh">先在工作清單查看病例摘要，再開片檢視個別玻片的分類與可疑區域。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
-    <a class="product" href="#spec-colon-phrases"><h3><span class="en">Colon Biopsy Quick Phrases · Viewer</span><span class="zh">大腸切片常用語句 · Viewer</span></h3><p><span class="en">Review and copy saved phrases while reading an AI result.</span><span class="zh">檢視 AI 結果時，查看並複製已儲存的語句。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
-    <a class="product" href="#spec-colon-phrase-settings"><h3><span class="en">Colon Biopsy Quick Phrases · AI Settings</span><span class="zh">大腸切片常用語句 · AI Settings</span></h3><p><span class="en">Manage personal phrases for use in the Viewer.</span><span class="zh">管理個人常用語句，供 Viewer 判讀時取用。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
-    <a class="product" href="#spec-colon-history"><h3><span class="en">Colon Biopsy History</span><span class="zh">大腸切片 AI 檢視紀錄</span></h3><p><span class="en">Trace who first viewed each AI result while keeping diagnostic text and detailed interactions out of the log.</span><span class="zh">追溯每筆 AI 結果由誰首次檢視，紀錄不含診斷文字與詳細操作行為。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
-    <a class="product" href="#spec-prostate-baseline"><h3><span class="en">Prostate Biopsy ML Cancer Binary Classification Baseline</span><span class="zh">攝護腺切片癌症二元分類模型基準</span></h3><p><span class="en">Define patient-level separation, a locked test set and subgroup reporting before evaluating a baseline model.</span><span class="zh">在評估基準模型前，定義病人層級切分、鎖定測試集與子群報告。</span></p><span class="more"><span class="en">Read specification →</span><span class="zh">閱讀規格 →</span></span></a>
   </div>
 
   <div class="section-head">
@@ -573,10 +568,12 @@ p, html[data-lang="zh"] p,
 <article class="view" id="view-spec-prostate-panel" data-kind="spec">
   <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
   <p class="eyebrow"><a href="#product-prostate">Biopsy · Prostate</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
-  <h1 tabindex="-1"><span class="en">Prostate Biopsy AI Panel &amp; Worklist</span><span class="zh">攝護腺切片 AI 面板與工作清單</span></h1>
+  <h1 tabindex="-1"><span class="en">Prostate Biopsy AI Panel &amp; Worklist</span><span class="zh">攝護腺切片 <span class="term">AI 面板</span>與工作清單</span></h1>
   <p class="lead"><span class="en">Read the study summary before opening a slide, then inspect its classification and suspicious regions.</span><span class="zh">先在工作清單查看病例摘要，再開片檢視個別玻片的分類與可疑區域。</span></p>
-  <p class="eyebrow ticket-title-label">Ticket Title</p>
-  <h2 class="section-head"><span class="en">[DEMO][Prostate Biopsy] Review cancer classification and heatmaps in the Viewer AI Panel</span><span class="zh">[DEMO][Prostate Biopsy] 在 Viewer 檢視 Prostate Biopsy AI Panel 之癌症判定與熱圖</span></h2>
+  <header class="ticket-header">
+    <p class="eyebrow">DEMO</p>
+    <h2><span class="en">Review cancer classification and heatmaps in the Viewer AI Panel</span><span class="zh">在 Viewer 的 AI Panel 檢視癌症判定與熱圖</span></h2>
+  </header>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a pathologist, I want to see a study’s AI result in the Worklist before opening a slide, then review each slide’s classification and suspicious regions in the Viewer so I can prioritize cases and examine the flagged tissue.</span><span class="zh">作為病理醫師，我希望在開啟玻片前，先於 Worklist 確認病例的 AI 分析結果，並於 Viewer 檢視個別玻片的癌症判定及可疑區域，以利安排判讀優先順序及檢視可疑組織。</span></p>
   </section>
@@ -729,8 +726,10 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><a href="#product-colon">Biopsy · Colon</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Colon Biopsy Quick Phrases · Viewer</span><span class="zh">大腸切片常用語句 · Viewer</span></h1>
   <p class="lead"><span class="en">Review and copy saved phrases while reading an AI result.</span><span class="zh">檢視 AI 結果時，查看並複製已儲存的語句。</span></p>
-  <p class="eyebrow ticket-title-label">Ticket Title</p>
-  <h2 class="section-head"><span class="en">[Colon Biopsy][Viewer] Clinical Quick Phrases</span><span class="zh">[Colon Biopsy][Viewer] 常用語句</span></h2>
+  <header class="ticket-header">
+    <p class="eyebrow">Viewer</p>
+    <h2><span class="en">Clinical Quick Phrases</span><span class="zh">常用語句</span></h2>
+  </header>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a pathologist reviewing an AI result, I want to look up and copy preset phrases to reduce repeated typing.</span><span class="zh">作為病理醫師，我希望在檢視 AI 分析結果時，快速查看及複製預先設定的常用語句，以減少重複輸入。</span></p>
   </section>
@@ -861,8 +860,10 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><a href="#product-colon">Biopsy · Colon</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Colon Biopsy Quick Phrases · AI Settings</span><span class="zh">大腸切片常用語句 · AI Settings</span></h1>
   <p class="lead"><span class="en">Manage personal phrases for use in the Viewer.</span><span class="zh">管理個人常用語句，供 Viewer 判讀時取用。</span></p>
-  <p class="eyebrow ticket-title-label">Ticket Title</p>
-  <h2 class="section-head"><span class="en">[Colon Biopsy][AI Settings] Manage Clinical Quick Phrases</span><span class="zh">[Colon Biopsy][AI Settings] 常用語句管理</span></h2>
+  <header class="ticket-header">
+    <p class="eyebrow">AI Settings</p>
+    <h2><span class="en">Manage Clinical Quick Phrases</span><span class="zh">常用語句管理</span></h2>
+  </header>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a pathologist, I want to manage personal phrases and use them when reviewing AI results in the Viewer.</span><span class="zh">作為病理醫師，我希望能夠管理自己的常用語句，並於 Viewer 檢視 AI Result 時使用。</span></p>
   </section>
@@ -990,8 +991,9 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><a href="#product-colon">Biopsy · Colon</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Colon Biopsy History</span><span class="zh">大腸切片 AI 檢視紀錄</span></h1>
   <p class="lead"><span class="en">Trace who first viewed each AI result while keeping diagnostic text and detailed interactions out of the log.</span><span class="zh">追溯每筆 AI 結果由誰首次檢視，紀錄不含診斷文字與詳細操作行為。</span></p>
-  <p class="eyebrow ticket-title-label">Ticket Title</p>
-  <h2 class="section-head"><span class="en">[Colon Biopsy] Viewing History</span><span class="zh">[Colon Biopsy] 檢視紀錄（History）</span></h2>
+  <header class="ticket-header">
+    <h2><span class="en">Viewing History</span><span class="zh">檢視紀錄（History）</span></h2>
+  </header>
   <section class="ticket-section"><h3>User Story</h3>
     <p><span class="en">As a healthcare administrator, I want to know whether a user viewed an AI result so I can trace AI use without interrupting reading or retaining diagnostic text.</span><span class="zh">作為醫療機構管理者，我希望能夠確認 AI 分析結果是否曾被使用者檢視，以利追溯 AI 使用情況，同時不影響醫師的判讀流程，也不保存診斷內容。</span></p>
   </section>
@@ -1085,8 +1087,10 @@ p, html[data-lang="zh"] p,
   <p class="eyebrow"><a href="#product-prostate">Biopsy · Prostate</a> · <span class="en">Product specification</span><span class="zh">產品規格</span></p>
   <h1 tabindex="-1"><span class="en">Prostate Biopsy ML Cancer Binary Classification Baseline</span><span class="zh">攝護腺切片癌症二元分類模型基準</span></h1>
   <p class="lead"><span class="en">Define patient-level separation, a locked test set and subgroup reporting before evaluating a baseline model.</span><span class="zh">在評估基準模型前，定義病人層級切分、鎖定測試集與子群報告。</span></p>
-  <p class="eyebrow ticket-title-label">Ticket Title</p>
-  <h2 class="section-head">[Prostate Biopsy][ML] Cancer Binary Classification Baseline</h2>
+  <header class="ticket-header">
+    <p class="eyebrow">ML</p>
+    <h2>Cancer Binary Classification Baseline</h2>
+  </header>
   <section class="ticket-section"><h3>Objective</h3>
     <p><span class="en">Establish a binary cancer classification baseline using prostate biopsy data from Hospital XX in Germany and evaluate first-phase performance on cancer slides.</span><span class="zh">利用 xx醫院提供的 Prostate Biopsy 資料，建立癌症二元分類 Baseline，評估模型於癌症玻片辨識的第一階段表現。</span></p>
   </section>
@@ -1272,7 +1276,7 @@ p, html[data-lang="zh"] p,
   <div class="related">
     <h2><span class="en">Related</span><span class="zh">相關</span></h2>
     <div class="cases">
-      <a class="case" href="#product-qc"><span class="tag"><span class="en">Product</span><span class="zh">產品</span></span><h3>aetherSlide QC</h3></a>
+      <a class="case" href="#product-qc"><span class="tag"><span class="en">Product</span><span class="zh">產品</span></span><h3>Slide QC</h3></a>
     </div>
   </div>
   <nav class="pager" aria-label="Products"></nav>
@@ -1282,7 +1286,7 @@ p, html[data-lang="zh"] p,
 <article class="view" id="view-product-qc" data-kind="product">
   <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
   <p class="eyebrow"><span class="en">Product · Lab quality control</span><span class="zh">產品 · 實驗室品質管控</span></p>
-  <h1 tabindex="-1">aetherSlide QC</h1>
+  <h1 tabindex="-1">Slide QC</h1>
   <p class="lead"><span class="en">Automated quality control for digital pathology: every slide screened before it is read, and every flagged slide routed to its fix.</span><span class="zh">數位病理的自動化品質管控：每張玻片在判讀前先篩檢，每張被標記的玻片都導向對應的處置。</span></p>
   <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Incomplete scan:</b> classical computer vision (CV) on the macro image, a low-resolution photo of the whole slide.<br><b>Out of focus:</b> CV on the whole-slide image.<br><b>Fold and air bubble:</b> CV hit its ceiling, so we researched and adopted lightweight deep learning (DL) models.<br>Each defect's region is outlined, then graded by type, location and coverage.</span><span class="zh"><b>掃描不完整：</b>在 macro 影像（整張玻片的低解析度全景照）上，以傳統電腦視覺（CV）偵測。<br><b>失焦：</b>在全玻片影像上以 CV 偵測。<br><b>摺疊、氣泡：</b>CV 的表現難以再提升，研究後改採輕量深度學習（DL）模型。<br>每個瑕疵都會標出區域，再依類型、位置與覆蓋面積分級嚴重度。</span></dd></div></dl>
 
@@ -1595,7 +1599,7 @@ p, html[data-lang="zh"] p,
 <article class="view" id="view-product-prostate" data-kind="product">
   <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
   <p class="eyebrow"><span class="en">Product · Diagnostic AI</span><span class="zh">產品 · 診斷輔助 AI</span></p>
-  <h1 tabindex="-1">aetherAI Biopsy · Prostate</h1>
+  <h1 tabindex="-1">Biopsy · Prostate</h1>
   <p class="lead"><span class="en">Triage for high-volume, multi-core prostate needle biopsies on H&amp;E slides.</span><span class="zh">為大量、多針的攝護腺穿刺切片（H&amp;E 染色）提供分流。</span></p>
   <dl class="meta single"><div><dt><span class="en">AI &amp; technology</span><span class="zh">AI 應用</span></dt><dd><span class="en"><b>Weakly supervised learning,</b> as in colon: models train on whole-slide images with slide-level labels only, on the company's own backbone pre-trained on pathology images. Two approaches were compared: a Gleason-pattern classification model and an embedding fine-tuned binary model. Heatmaps show the suspicious regions behind each result. Thresholds were selected to target NPV ≥ 0.95 on a validation fold; test-set performance must be verified separately. The threshold strategy reflects the product's goal of identifying negative slides.</span><span class="zh"><b>弱監督學習</b>，與大腸相同：模型以全玻片影像訓練，只用玻片層級標註，骨幹採用公司以病理影像預訓練的模型。比較了兩種做法：Gleason 型態分類模型，以及 embedding 微調的二元分類模型。熱圖呈現每個結果背後的可疑區域。閾值以驗證集 NPV ≥ 0.95 為目標，測試集表現須另行確認。閾值策略反映產品辨識陰性玻片的目標。</span></dd></div></dl>
 
@@ -1771,7 +1775,7 @@ p, html[data-lang="zh"] p,
           </dl>
         </div>
         <div class="risk">
-          <div class="kicker">aetherSlide QC</div>
+          <div class="kicker">Slide QC</div>
           <h4><span class="en">Workload: set the threshold high</span><span class="zh">減輕人力：閾值調高</span></h4>
           <dl>
             <dt><span class="en">Costlier mistake: a false alarm</span><span class="zh">代價較高的錯誤：誤報</span></dt><dd><span class="en">Labs are short of technicians, and every flag means someone reviews, rescans or pulls a slide.</span><span class="zh">實驗室醫檢師人力短缺，每一個警示都代表有人要複核、重掃或取片。</span></dd>
@@ -1789,7 +1793,7 @@ p, html[data-lang="zh"] p,
 <!-- ============ CASE: decision layer ============ -->
 <article class="view" id="view-case-decision-layer" data-kind="case">
   <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
-  <p class="eyebrow"><a href="#product-qc">aetherSlide QC</a> · <span class="en">Architecture</span><span class="zh">產品架構</span></p>
+  <p class="eyebrow"><a href="#product-qc">Slide QC</a> · <span class="en">Architecture</span><span class="zh">產品架構</span></p>
   <h1 tabindex="-1"><span class="en">Two models, one QC result per slide</span><span class="zh">兩個模型，每張玻片一個 QC 結果</span></h1>
   <p class="lead"><span class="en">Two independent QC models, one go/no-go screen for lab staff.</span><span class="zh">兩個獨立的 QC 模型，對實驗室人員只呈現一個放行／退件畫面。</span></p>
   <div class="case-body">
@@ -1807,7 +1811,7 @@ p, html[data-lang="zh"] p,
 <!-- ============ CASE: metrics + thresholds ============ -->
 <article class="view" id="view-case-metrics" data-kind="case">
   <a class="back" href="#work">← <span class="en">All work</span><span class="zh">所有作品</span></a>
-  <p class="eyebrow"><a href="#product-qc">aetherSlide QC</a> · <span class="en">Evaluation</span><span class="zh">模型評估</span></p>
+  <p class="eyebrow"><a href="#product-qc">Slide QC</a> · <span class="en">Evaluation</span><span class="zh">模型評估</span></p>
   <h1 tabindex="-1"><span class="en">Metrics and thresholds set by what happens next</span><span class="zh">依後續處置，決定每種瑕疵的指標與閾值</span></h1>
   <p class="lead"><span class="en">Each defect leads to a different fix with a different cost, so one accuracy number and one threshold can't serve them all.</span><span class="zh">每種瑕疵對應不同的處置、不同的代價，單一準確率和單一閾值無法同時適用。</span></p>
   <div class="case-body">
